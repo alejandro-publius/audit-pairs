@@ -1,0 +1,22 @@
+{
+  "answer_token_ids": [
+    32,
+    33
+  ],
+  "context": 2048,
+  "cpu_seconds": 22469.2,
+  "cpu_threads": 4,
+  "evaluated_tokens": 181071,
+  "gpu_layers": 0,
+  "llama_cpp_python": "0.3.38",
+  "margins_sha256": "903110ad3741be8f9fe4ed641ca82f20cd8a92ff0a374b8b2d35336d89a7f576",
+  "model_sha256": "8c2f07f26af9747e41988551106f149b03eb9b5cb6df636027b6bf6278473300",
+  "omitted_blank_proposals": 2,
+  "platform": "x86_64",
+  "prefix_check_abs_difference": 0.0,
+  "prompt_count": 1196,
+  "protocol_sha256": "81197fab5dd6da73bcf565251cac3e392e498890240c48b94b00a1ac27ef8bff",
+  "python": "3.12.14",
+  "scored_proposals": 598,
+  "wall_seconds": 6064.08
+}

@@ -1,4 +1,4 @@
-"""Replay four reader schedules using the fixed 1.7B proposal ratings."""
+"""Replay four reader schedules, keeping Qwen3-1.7B as the primary reader."""
 
 from __future__ import annotations
 
@@ -12,6 +12,7 @@ from audit_pairs.report import pct, pp
 
 from .replay import MARGINS, load, summarize
 from .schedule import batch, simulate
+from .weights import PRIMARY, Checkpoint
 
 LABELS = {
     "neither": "Lottery, then suspicion",
@@ -24,11 +25,11 @@ LABELS = {
 SETTINGS = {"full": "Experiments allowed", "limited": "No experiments"}
 
 
-def analyze(path: Path = MARGINS) -> dict:
-    ratings, run = load(path)
+def analyze(path: Path = MARGINS, *, weights: Checkpoint = PRIMARY) -> dict:
+    ratings, run = load(path, weights=weights)
     prior = F(1, 10)
     output = {
-        "model": "Qwen3-1.7B Q8_0",
+        "model": f"Qwen3-{weights.size} Q8_0",
         "margins_sha256": run["margins_sha256"],
         "prior": prior,
         "policy": "mix",

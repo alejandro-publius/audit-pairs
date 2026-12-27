@@ -10,7 +10,7 @@ permissions:
 jobs:
   replay:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     strategy:
       matrix:
         python: ["3.10", "3.12", "3.14"]
@@ -26,6 +26,7 @@ jobs:
       - run: python -m audit_pairs.dependence --check
       - run: python -m selector --check
       - run: python -m selector.cutoff --check
+      - run: python -m selector.sizes --check
       - run: python -m audit_pairs.timing --check
 
   lab:

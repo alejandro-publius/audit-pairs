@@ -62,4 +62,9 @@ do
     --model "local-runs/Qwen3-$size-Q8_0.gguf" \
     --output "local-runs/reader-$size.csv" --threads 4
 done
+python -m selector.sizes --dir local-runs --out local-runs/results
 ~~~
+
+[Results and all reader schedules](../results/sizes.md) · [Independent verification](../docs/crosscheck.md)
+
+Run `python -m selector.sizes --check` to reproduce the published comparison with the saved outputs. This check uses only the standard library. The command above expects all three runs in the same folder, including `margins.csv` for the primary reader.

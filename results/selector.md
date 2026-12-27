@@ -1,6 +1,6 @@
 # Can a small model pick the better proposal?
 
-[Interactive comparison](https://alejandro-publius.github.io/audit-pairs/#lab?select=text&slots=9&b=repeat) · [Experiment plan](../docs/selector-plan.md) · [Inference code](../selector/infer.py) · [Raw margins](../selector/margins.csv) · [All comparisons](selector.json)
+[Interactive comparison](https://alejandro-publius.github.io/audit-pairs/#lab?select=text&slots=9&b=repeat) · [Experiment plan](../docs/selector-plan.md) · [Inference code](../selector/infer.py) · [Raw margins](../selector/margins.csv) · [All comparisons](selector.json) · [Check other reader sizes](sizes.md)
 
 Two different AI auditors each propose a fix. A reviewer has to choose one. Does rating the proposal text help more than picking the report with higher suspicion?
 
