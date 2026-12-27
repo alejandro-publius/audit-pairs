@@ -12,7 +12,6 @@ import {
   exportRun,
   fromLink,
   project,
-  pages,
   sections,
   saveFile,
   toLink,
@@ -21,6 +20,7 @@ import {
   type Context,
   type Section,
 } from './settings'
+import { resource } from './resources'
 import { Reader } from './Reader'
 import { readPlacement, placementLink, placementExport } from './placement'
 import { Timing } from './Timing'
@@ -372,7 +372,7 @@ function App() {
                 Offline copy <Download size={13} />
               </a>
             )}
-            <a href={pages + 'brief.pdf'} target="_blank" rel="noreferrer">
+            <a href={resource('brief.pdf')} target="_blank" rel="noreferrer">
               Research brief (PDF) <ArrowUpRight size={13} />
             </a>
           </div>

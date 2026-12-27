@@ -25,7 +25,9 @@ npm run ui
 
 The test suite opens the site and the standalone file, exercises keyboard controls, checks mobile layout, validates imports and exports, and scans the six main views with axe. CI opens the HTML directly from disk with networking disabled. On managed systems where Chromium blocks file URLs, set AUDIT_PAIRS_MANAGED=1 to serve identical bytes through an in-memory Playwright route. AUDIT_PAIRS_CHROMIUM selects a system Chromium executable.
 
-The build writes the site, a self-contained `audit-pairs.html` and a separate `practice.html` into `dist/`. After the build, `npm run brief` uses Chromium and the same result tables to generate the [two-page research note](https://alejandro-publius.github.io/audit-pairs/brief.pdf) as `dist/brief.pdf`. This step checks that both pages fit.
+The build writes the site, a self-contained `audit-pairs.html` and a separate `practice.html` into `dist/`. After the build, `npm run brief` uses Chromium and the same result tables to generate the [two-page research note](https://alejandro-publius.github.io/audit-pairs/brief.pdf) as `dist/brief.pdf`. This step checks that both pages fit and packs the PDF into the offline file.
+
+**Take just one file offline.** Download `audit-pairs.html` from the footer and open the saved file in a browser. The six views, the synthetic exercise in Methods and the PDF in the footer all work without a network connection. The build embeds only those two attachments. Research citations, source code and shared links still point to the web. Tests verify the embedded bytes against the separate files and open the synthetic exercise while disconnected.
 
 ## Choosing a proposal
 

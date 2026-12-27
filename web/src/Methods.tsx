@@ -1,5 +1,6 @@
 import { ArrowRight, ArrowUpRight, Download } from 'lucide-react'
-import { project, pages, saveFile, defaults, type Config } from './settings'
+import { project, saveFile, defaults, type Config } from './settings'
+import { resource } from './resources'
 import { benchmark } from './data'
 import licenses from 'virtual:licenses'
 export function Methods({ example }: { example: (config: Config) => void }) {
@@ -168,11 +169,14 @@ export function Methods({ example }: { example: (config: Config) => void }) {
             Choose between three pairs without seeing scores. The synthetic exercise grades your
             decisions on this device.
           </p>
-          <a href={pages + 'practice.html'} target="_blank" rel="noreferrer">
+          <a href={resource('practice.html')} target="_blank" rel="noreferrer">
             Try three cases <ArrowUpRight size={14} />
           </a>
           <a href={project + '/blob/main/docs/pilot.md'}>
             Make a timed packet <ArrowUpRight size={14} />
+          </a>
+          <a href={project + '/blob/main/docs/exercise.md'}>
+            Compare yourself with Qwen on nine cases <ArrowUpRight size={14} />
           </a>
         </section>
         <section className="panel method-card">

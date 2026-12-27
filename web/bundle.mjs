@@ -17,4 +17,15 @@ if (
 ) {
   throw new Error('Incomplete offline bundle')
 }
-writeFileSync('dist/audit-pairs.html', html)
+// The synthetic round and the brief also work from one file on disk. Keep
+// user uploads and private benchmark exercise packets out of this allowlist.
+const attachments = ['practice.html']
+if (process.argv.includes('--with-brief')) attachments.push('brief.pdf')
+const files = Object.fromEntries(
+  attachments.map((name) => [name, readFileSync('dist/' + name).toString('base64')]),
+)
+const close = html.lastIndexOf('</body>')
+if (close < 0) throw new Error('Invalid document')
+const assets =
+  '<script id="offline-files" type="application/json">' + JSON.stringify(files) + '</script>'
+writeFileSync('dist/audit-pairs.html', html.slice(0, close) + assets + html.slice(close))

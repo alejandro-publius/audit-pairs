@@ -5,9 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build && node bundle.mjs && cd .. && python -m scripts.practice",
+    "build": "tsc --noEmit && vite build && cd .. && python -m scripts.practice && cd web && node bundle.mjs",
     "test": "vitest run",
-    "brief": "node brief.mjs",
+    "brief": "node brief.mjs && node bundle.mjs --with-brief",
     "ui": "playwright test"
   },
   "dependencies": {

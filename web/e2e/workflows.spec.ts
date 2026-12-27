@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { createHash } from 'node:crypto'
@@ -201,6 +201,31 @@ test('single-file bundle works disconnected without a resource request', async (
   expect(example.assumptions.stage).toBe('both')
   expect(example.illustration.projects).toHaveLength(9)
   expect(requests).toEqual([])
+  await page.getByRole('button', { name: 'Methods' }).click()
+  const checkFile = async (label: string, name: string) => {
+    const link = page.getByRole('link', { name: label, exact: true })
+    await expect(link).toHaveAttribute('href', /^blob:/)
+    const digest = await link.evaluate(async (a: HTMLAnchorElement) => {
+      const body = await (await fetch(a.href)).arrayBuffer()
+      const bytes = await crypto.subtle.digest('SHA-256', body)
+      return [...new Uint8Array(bytes)].map((n) => n.toString(16).padStart(2, '0')).join('')
+    })
+    expect(digest).toBe(
+      createHash('sha256')
+        .update(readFileSync(resolve('dist', name)))
+        .digest('hex'),
+    )
+  }
+  if (existsSync(resolve('dist/brief.pdf'))) await checkFile('Research brief (PDF)', 'brief.pdf')
+  await checkFile('Try three cases', 'practice.html')
+  const opening = context.waitForEvent('page')
+  await page.getByRole('link', { name: 'Try three cases' }).click()
+  const practice = await opening
+  await expect(practice.getByText('Synthetic practice')).toBeVisible()
+  await practice.getByRole('button', { name: 'Start review' }).click()
+  await expect(practice.locator('#first')).toBeVisible()
+  await practice.close()
+  expect(requests.filter((url) => !url.startsWith('blob:'))).toEqual([])
   expect(errors).toEqual([])
 })
 
