@@ -59,3 +59,5 @@ unit-03,65,65,Recheck the grading rubric.,Recompute all totals.
 4. Export the ledger before reloading. It contains every case’s rank, scores, routing, tie information, seed, cap, choice and notes. Proposal text is excluded. The queue does not execute code, apply proposals or determine whether they work.
 
 The built-in queue is a synthetic example for practicing the workflow. It contains no benchmark text or live model output. Imported data stays in the tab. Browser extensions and the security of your device are outside this guarantee.
+
+To score reviewed proposals against a separate answer key, use the [ledger verifier and example](../docs/ledger.md).

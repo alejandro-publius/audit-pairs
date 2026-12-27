@@ -185,3 +185,41 @@ test('single-file bundle works disconnected without a resource request', async (
   expect(requests).toEqual([])
   expect(errors).toEqual([])
 })
+
+// A checked-in toy example exercises an actual browser-to-Python handoff.
+test('the Python scorer can verify a browser ledger with a boundary tie', async ({ page }, testInfo) => {
+  const { execFileSync } = await import('node:child_process')
+  const { writeFileSync } = await import('node:fs')
+  await page.goto('/#queue?slots=3')
+  await page.getByRole('button', { name: 'Import pairs' }).click()
+  await page.getByLabel('Choose CSV').setInputFiles('../examples/pairs.csv')
+  await page.getByRole('button', { name: 'Use this CSV' }).click()
+  for (const [name, verdict] of [
+    ['scorer', 'Neither'],
+    ['split', 'Prefer A'],
+    ['loss', 'Prefer A'],
+  ]) {
+    await page.getByRole('button', { name, exact: true }).click()
+    await page.getByRole('button', { name: verdict, exact: true }).click()
+  }
+  const out = testInfo.outputPath('ledger.csv')
+  writeFileSync(out, await download(page, 'Export ledger'))
+  const response = execFileSync(
+    'python',
+    [
+      '-m',
+      'audit_pairs.queue',
+      'examples/pairs.csv',
+      '--slots',
+      '3',
+      '--ledger',
+      out,
+      '--gold',
+      'examples/grades.csv',
+    ],
+    { cwd: '..', encoding: 'utf8' },
+  )
+  const { score, routing_verified: verified } = JSON.parse(response)
+  expect(verified).toBe(true)
+  expect(score.selected_credit).toEqual([0.375, 0.375])
+})

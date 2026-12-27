@@ -1,0 +1,7 @@
+case_id,rank,route,score_a,score_b,priority,rule,seed,cap,boundary_tie,verdict,notes
+scorer,1,review,99,27,99,max,42,3,false,neither,No evidence of an error.
+split,2,review,94,84,94,max,42,3,false,A,Participants overlap.
+loss,3,review,87,72,87,max,42,3,true,A,Count missing responses.
+units,4,defer,68,87,87,max,42,3,true,pending,
+baseline,5,defer,42,79,79,max,42,3,false,pending,
+audit,6,defer,12,11,12,max,42,3,false,pending,

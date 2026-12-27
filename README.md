@@ -44,7 +44,7 @@ Against repeating Gemini, the strongest published auditor on this task, the diff
 
 - [Inspect a pair](https://alejandro-publius.github.io/audit-pairs/#cases?choice=3-5) to trace credit and review probability back to individual trials.
 - [Import a labeled CSV](https://alejandro-publius.github.io/audit-pairs/) to compare policies on a new panel. Export results, settings and data fingerprint as JSON.
-- [Rank ungraded reports](https://alejandro-publius.github.io/audit-pairs/#queue) under a hard cap. Record decisions and export a CSV ledger. The built-in practice cases are synthetic.
+- [Rank ungraded reports](https://alejandro-publius.github.io/audit-pairs/#queue) under a hard cap. Record decisions, then [verify the ledger against separate grades](docs/ledger.md). The practice cases are synthetic.
 
 All three run locally in the browser. No account, upload, inference endpoint or API key is required. [CSV formats and offline build](web/README.md)
 
