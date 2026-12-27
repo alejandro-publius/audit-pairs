@@ -1,0 +1,50 @@
+{
+  "major": {
+    "best_same_pct": 56,
+    "cross_mean_pct": 39.97222222,
+    "cross_sum_printed": 1439,
+    "gap_printed_pp": 3.08333333,
+    "mechanisms": 17,
+    "omit_one_system_printed_pp": [
+      2.0,
+      4.10714286
+    ],
+    "rounding_and_rubric_pp": [
+      2.77777778,
+      3.28839869
+    ],
+    "rounding_only_pp": [
+      2.08333333,
+      4.08333333
+    ],
+    "same_mean_pct": 36.88888889,
+    "same_sum_printed": 332,
+    "systems": 9,
+    "unique_cross_pairs": 36
+  },
+  "minor": {
+    "best_same_pct": 38,
+    "cross_mean_pct": 29.80555556,
+    "cross_sum_printed": 1073,
+    "gap_printed_pp": 1.47222222,
+    "mechanisms": 16,
+    "omit_one_system_printed_pp": [
+      1.01785714,
+      1.98214286
+    ],
+    "rounding_and_rubric_pp": [
+      1.08506944,
+      1.5625
+    ],
+    "rounding_only_pp": [
+      0.47222222,
+      2.47222222
+    ],
+    "same_mean_pct": 28.33333333,
+    "same_sum_printed": 255,
+    "systems": 9,
+    "unique_cross_pairs": 36
+  },
+  "pdf_sha256": "e4358c76aed8219feaf3ed1b42098fe26a3fdee327561c16adb4720c60d9fed6",
+  "reference": "arXiv:2611.21832v2, Figure D8, p. 31"
+}

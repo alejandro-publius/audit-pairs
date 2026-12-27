@@ -21,7 +21,7 @@ The simulated batch draws one case per paper with an independent 10% chance of s
 
 ## What explains the reversal?
 
-[Gan et al., §5.2](https://arxiv.org/abs/2604.16286v2) suggest combining auditors. This independent follow-up separates three decisions.
+[Gan et al., §5.2](https://arxiv.org/abs/2604.16286v2) suggest combining auditors. [Shenoy et al., Appendix D.6](https://arxiv.org/pdf/2611.21832v2#page=30) measured how much pairs of auditors recover together on complete research transcripts. A [separate calculation from their figure](results/transcripts.md) checks the comparison on those data. Audit Pairs asks what survives three decisions on the Gan benchmark.
 
 1. **Which two reports to commission.** Mix samples two distinct systems uniformly. Repeat draws one system uniformly and takes two distinct reports. The systems are Claude Opus 4.6 with Claude Code, Gemini 3.1 Pro with Cursor, and GPT-5.2 with Codex CLI. Equal expected report counts do not establish equal costs.
 2. **Which projects to open.** In the [batch model](docs/review.md), the mixed versus Gemini ranking reverses between settings even after [omitting each paper in turn](results/batch.md#remove-one-paper-and-rank-again). The reversal survives two alternative tie rules. The [threshold lab](https://alejandro-publius.github.io/audit-pairs/#lab?allocation=threshold&b=repeat) shows how a cutoff learned on other papers can miss a workload target.
