@@ -64,4 +64,4 @@ unit-03,65,65,Recheck the grading rubric.,Recompute all totals.
 
 The built-in queue is a synthetic example for practicing the workflow. It contains no benchmark text or live model output. Imported data stays in the tab. Browser extensions and the security of your device are outside this guarantee.
 
-To score reviewed proposals against a separate answer key, use the [ledger verifier and example](../docs/ledger.md).
+To score reviewed proposals against a separate answer key, use the [ledger verifier and example](../docs/ledger.md). To keep suspicion scores hidden from a reviewer, [prepare a separate offline packet](../docs/pilot.md). The standalone synthetic practice exercise is built by `python -m scripts.practice` as part of the web build. It can run independently of the main app.

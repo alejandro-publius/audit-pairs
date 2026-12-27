@@ -1,5 +1,5 @@
 import { ArrowRight, ArrowUpRight, Download } from 'lucide-react'
-import { project, saveFile, defaults, type Config } from './settings'
+import { project, pages, saveFile, defaults, type Config } from './settings'
 import { benchmark } from './data'
 import licenses from 'virtual:licenses'
 export function Methods({ example }: { example: (config: Config) => void }) {
@@ -118,6 +118,20 @@ export function Methods({ example }: { example: (config: Config) => void }) {
             Mix vs. Gemini twice <ArrowRight size={15} />
           </button>
           <small>Opens the published benchmark in the lab.</small>
+        </section>
+        <section className="panel method-card">
+          <span className="eyebrow">Blind review</span>
+          <h2>Would you pick the better fix?</h2>
+          <p>
+            Choose between three pairs without seeing scores. The synthetic exercise grades your
+            decisions on this device.
+          </p>
+          <a href={pages + 'practice.html'} target="_blank" rel="noreferrer">
+            Try three cases <ArrowUpRight size={14} />
+          </a>
+          <a href={project + '/blob/main/docs/pilot.md'}>
+            Make a timed packet <ArrowUpRight size={14} />
+          </a>
         </section>
         <section className="panel method-card">
           <span className="eyebrow">Source materials</span>

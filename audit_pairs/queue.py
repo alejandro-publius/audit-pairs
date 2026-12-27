@@ -14,6 +14,7 @@ from pathlib import Path
 from .budget import combine_scores
 
 INPUT = ("case_id", "score_a", "score_b")
+PAIRS = INPUT + ("proposal_a", "proposal_b")
 LEDGER = (
     "case_id",
     "rank",

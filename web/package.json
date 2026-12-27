@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build && node bundle.mjs",
+    "build": "tsc --noEmit && vite build && node bundle.mjs && cd .. && python -m scripts.practice",
     "test": "vitest run",
     "ui": "playwright test"
   },
