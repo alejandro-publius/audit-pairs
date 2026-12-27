@@ -16,6 +16,8 @@ import {
   type ReaderConfig,
 } from './placement'
 import './placement.css'
+import { SizeCheck } from './SizeCheck'
+import { sizeStudy } from './sizeStudy'
 
 type Props = {
   config: ReaderConfig
@@ -196,14 +198,27 @@ function Comparison({ run, config: c, change }: Props & { run: Study }) {
       </div>
       {c.slots === 2 && c.stage === 'cutoff' && (
         <p className="place-caveat">
-          Remove one paper at a time and keep the same review share. The effect spans{' '}
+          Omit one paper at a time at the same review share. The 1.7B effect spans{' '}
           <b>
             {pp(min, 2)} to {pp(max, 2)}
           </b>
           .{' '}
           {min < 0 && max > 0
             ? 'Its sign depends on the paper removed.'
-            : 'No single omission reverses its sign.'}
+            : 'No single omission reverses its sign.'}{' '}
+          With all nine papers, switching to 4B gives{' '}
+          <b>{pp(sizeStudy(c).readers.find((r) => r.size === '4B')!.changeAtThisCap.cutoff, 2)}</b>{' '}
+          versus the lottery.{' '}
+          <button
+            className="size-jump"
+            onClick={() => {
+              const target = document.getElementById('size-comparison')
+              target?.focus({ preventScroll: true })
+              target?.scrollIntoView({ block: 'start' })
+            }}
+          >
+            Compare three readers
+          </button>
         </p>
       )}
     </section>
@@ -352,10 +367,11 @@ export function Reader(props: Props) {
         <div className="stack charts">
           <Comparison {...props} run={run} />
           <Example {...props} />
+          <SizeCheck config={props.config} />
           <p className="place-foot">
-            This replay uses saved Qwen3-1.7B ratings for the published benchmark. The model saw one
-            proposed fix at a time and had no access to project code, grades or suspicion scores. No
-            model runs in your browser.{' '}
+            This replay uses saved ratings for the published benchmark. Each reader saw one proposed fix
+            at a time and had no access to project code, grades or suspicion scores. No model runs in
+            your browser.{' '}
             <a href={project + '/blob/main/docs/selector-plan.md'} target="_blank" rel="noreferrer">
               Read the exact prompt
             </a>

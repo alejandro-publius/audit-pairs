@@ -8,11 +8,12 @@ const summary = get('summary')
 const batch = get('batch')
 const dependence = get('dependence')
 const selector = get('selector')
+const sizes = get('sizes')
 const source = 'https://github.com/alejandro-publius/audit-pairs'
 const live = 'https://alejandro-publius.github.io/audit-pairs/'
 const page = (path, label) => '<a href="' + source + '/blob/main/' + path + '">' + label + '</a>'
 const pct = (x) => (x * 100).toFixed(1) + '%'
-const pp = (x) => (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x * 100).toFixed(1)
+const pp = (x, digits = 1) => (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x * 100).toFixed(digits)
 const signed = (lo, hi) => pp(lo) + ' to ' + pp(hi)
 const colors = ['#6846b6', '#a54619']
 const keys = ['mix', 'gemini+gemini']
@@ -244,20 +245,23 @@ function p2() {
       ' and ' +
       pct(slots.suspicion.retained) +
       ', respectively.</p>' +
-      '<p><b>Similar averages hid different choices.</b> The reader’s gap from suspicion was ' +
-      pp(f.by_paper.preference) +
-      ' points on <i>preference</i> and ' +
-      pp(f.by_paper.lazy) +
-      ' on <i>lazy</i>. Nine papers cannot establish that the two rules are equivalent.</p>' +
-      '<p><b>Why reverse the labels?</b> The reader answered yes to ' +
+      '<p><b>Tie-breaking.</b> At two slots, let Qwen ' +
+      '<a href="' +
+      live +
+      '#reader">break review ties</a>, then take the more suspicious report. Compared with drawing lots, credit changed by ' +
+      pp(sizes.schedules['1.7B'].full.curve[2].cutoff_effect, 2) +
+      ' points for 1.7B and ' +
+      pp(sizes.schedules['4B'].full.curve[2].cutoff_effect, 2) +
+      ' for 4B. Both signs survived each single-paper omission.</p>' +
+      '<p><b>Label bias.</b> Qwen3-1.7B answered yes to ' +
       pct(order.a_yes_rate) +
-      ' of proposals when A meant yes and ' +
+      ' when A meant yes and ' +
       pct(order.b_yes_rate) +
-      ' when B meant yes. Its answer changed on ' +
+      ' when B did. It switched on ' +
       order.changed +
       ' of ' +
       order.n +
-      ' proposals. Averaging both yes-minus-no logit margins cancels a fixed letter bias. Style cues can remain.</p>' +
+      ' proposals. Averaging both margins cancels a fixed letter bias.</p>' +
       '<div class="note"><strong>Next test with human reviewers</strong><p>Use the ' +
       page('docs/pilot.md', 'blind review protocol') +
       ' on fresh projects. Hide auditor names, shuffle proposals and fix review time. Compare choices with the suspicion rule. Independently verify whether each chosen fix changes the conclusion.</p></div>' +
@@ -269,7 +273,7 @@ function p2() {
       ' · ' +
       page('docs/selector-plan.md', 'Prompt and plan') +
       ' · ' +
-      page('results/selector.md', 'Reader results') +
+      page('results/sizes.md', 'Three reader sizes') +
       ' · ' +
       page('results/transcripts.md', 'Shenoy et al. comparison') +
       ' · <a href="' +

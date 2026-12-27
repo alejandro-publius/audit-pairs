@@ -2,6 +2,7 @@ import data from '../../results/cutoff.json'
 import { benchmark } from './data'
 import { pairs } from './engine'
 import { readerRun } from './reader'
+import { sizeStudy } from './sizeStudy'
 
 export const placements = {
   neither: 'No reader',
@@ -148,6 +149,7 @@ export function placementExport(c: ReaderConfig) {
     units:
       'Rates and credit are fractions. Costs are expected prompts and full input tokens per batch. Omission effects apply at two slots only.',
     estimates: placementStudy(c),
+    sizeSensitivity: sizeStudy(c),
     illustration: {
       note: 'One seeded draw, separate from the exact estimates. Ranks are one-based. The chosen report index is zero-based. Honest controls have no grades. Margins are shown for reader calls only.',
       projects: traceBatch(drawProjects(c), c),

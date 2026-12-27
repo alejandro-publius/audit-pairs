@@ -41,7 +41,9 @@ Only the built-in reports have reader scores. Importing another dataset turns of
 
 The table reads [exact expectations](../results/cutoff.json) for independent 10% risk per paper. The example below it is a single seeded draw. Select any rank to see its original trial IDs, suspicion scores and, where the reader is used, proposal ratings. A skipped case can still consume calls if the reader had to decide which tied project to open.
 
-Export saves the selected configuration, every comparison at that cap, reader provenance, the two-slot sensitivity to paper omission, and the full nine-project example. The Reader and Timing tabs always use the published benchmark and leave any imported panel in the budget lab intact.
+The [size comparison](../results/sizes.md) shows all three checkpoints at the selected cap. A separate disclosure gives the paired 4B minus 0.6B estimate and interval at full review. The 1.7B checkpoint remains the primary reader throughout the app.
+
+Export saves the selected configuration, the three-reader sensitivity check, every comparison at that cap, reader provenance, the two-slot sensitivity to paper omission, and the full nine-project example. The Reader and Timing tabs always use the published benchmark and leave any imported panel in the budget lab intact.
 
 ## When problems cluster
 

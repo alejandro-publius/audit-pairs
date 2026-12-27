@@ -31,7 +31,7 @@ The simulated batch draws one case per paper with an independent 10% chance of s
 
 | Try it in the lab | What changes |
 | --- | --- |
-| [Use a small model to break a tie](https://alejandro-publius.github.io/audit-pairs/#reader) | With two slots and mixed auditors, Qwen3-1.7B breaks ties for the last slot. Credit rises from 19.76% to 21.54% with experiments. Without experiments it falls 0.47 points. The reviewer picks the more suspicious report in both cases. [Call costs](results/cutoff.md) |
+| [Use a model to break review ties](https://alejandro-publius.github.io/audit-pairs/#reader) | With mixed auditors, two slots and experiments allowed, Qwen3-1.7B gains **1.78 points** over drawing lots. Qwen3-4B loses **1.02 points**. Both signs survive every single-paper omission. Once a case opens, take the more suspicious report. [Three readers](results/sizes.md) · [Call costs](results/cutoff.md) |
 | [Buy 11 reports instead of 18](https://alejandro-publius.github.io/audit-pairs/#timing) | With two extra audits, waiting until triage beats assigning them at random by 0.49 points without experiments and trails by 0.35 with experiments. Both signs depend on individual papers. [Timing results](results/timing.md) |
 | [Cluster the affected projects](https://alejandro-publius.github.io/audit-pairs/#lab?regime=limited&stress=open) | Without experiments, mixing leads Gemini twice by 4.19 points under independence. It trails by 1.67 if all nine projects are affected together in 10% of batches. [Bounds](results/dependence.md) |
 
@@ -78,12 +78,13 @@ python -m audit_pairs --check
 python -m audit_pairs.dependence --check
 python -m selector --check
 python -m selector.cutoff --check
+python -m selector.sizes --check
 python -m audit_pairs.timing --check
 python -m audit_pairs.batch --regime limited --slots 2 --policy mix
 python -m audit_pairs.budget --budget 0.25 --prevalence 0.10 --policy mix
 ```
 
-Drop `--check` to regenerate each analysis. Run `python -m audit_pairs.source` to independently download and verify the six upstream CSVs. [Repeat the model runs](selector/README.md) separately. The [exact rank calculation](docs/review.md) is checked against exhaustive enumeration on small batches. The browser implementation is checked against [exact Python outputs](scripts/reference.py).
+Drop `--check` to regenerate each analysis. For an [independent check](docs/crosscheck.md), run `python -m scripts.crosscheck --download`. It reads the six original CSVs and recomputes the rankings and intervals by a second method. [Repeat the model runs](selector/README.md) separately. The [exact rank calculation](docs/review.md) is checked against exhaustive enumeration on small batches. The browser implementation is checked against [exact Python outputs](scripts/reference.py).
 
 ## Scope and attribution
 

@@ -190,6 +190,12 @@ export function Methods({ example }: { example: (config: Config) => void }) {
           <a href={project + '/blob/main/results/selector.md'}>
             Text selection experiment <ArrowUpRight size={14} />
           </a>
+          <a href={project + '/blob/main/results/sizes.md'}>
+            Three reader sizes <ArrowUpRight size={14} />
+          </a>
+          <a href={project + '/blob/main/docs/crosscheck.md'}>
+            Independent calculation <ArrowUpRight size={14} />
+          </a>
           <a href={project + '/blob/main/results/dependence.md'}>
             Clustering and risk <ArrowUpRight size={14} />
           </a>

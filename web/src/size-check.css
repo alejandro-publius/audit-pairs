@@ -1,0 +1,139 @@
+.size-jump {
+  font: inherit;
+  font-weight: 600;
+  color: #53329d;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#size-comparison {
+  scroll-margin-top: 90px;
+}
+.size-check .panel-head {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.size-check .place-lead {
+  margin-bottom: 16px;
+}
+.size-check table {
+  table-layout: fixed;
+}
+.size-check tr > * {
+  text-align: center;
+  padding-inline: 9px;
+  vertical-align: middle;
+}
+.size-check tr > :first-child {
+  text-align: left;
+  padding-left: 22px;
+  width: 25%;
+}
+.size-check th small {
+  display: inline-block;
+  margin-left: 8px;
+  color: var(--a);
+  font-weight: 590;
+  font-size: 11px;
+}
+.size-check td {
+  font-size: 13px;
+  font-weight: 550;
+}
+.size-check th svg {
+  margin-right: 4px;
+  vertical-align: -2px;
+}
+.size-check .active {
+  background-color: #f7f5fc;
+}
+.size-check thead .active {
+  background-color: var(--lilac);
+  color: var(--a);
+}
+.size-check .gain {
+  color: var(--a);
+}
+.size-check .loss {
+  color: var(--b);
+}
+.size-bar {
+  height: 4px;
+  position: relative;
+  margin: 7px auto 1px;
+  border-radius: 3px;
+  background: #ebe8e4;
+  max-width: 168px;
+}
+.size-bar::after {
+  content: '';
+  position: absolute;
+  left: calc(50% - 0.5px);
+  width: 1px;
+  height: 10px;
+  top: -3px;
+  background: #89818c;
+}
+.size-bar span {
+  position: absolute;
+  background: currentColor;
+  height: 4px;
+  left: 50%;
+  border-radius: 0 2px 2px 0;
+}
+.loss .size-bar span {
+  left: auto;
+  right: 50%;
+  border-radius: 2px 0 0 2px;
+}
+.size-check details {
+  font-size: 12px;
+  line-height: 1.65;
+}
+.size-check details div {
+  display: grid;
+  gap: 8px;
+  padding: 0 22px 18px;
+  color: var(--muted);
+}
+.size-check details b {
+  color: var(--ink);
+}
+.size-check summary {
+  padding: 14px 22px;
+  font-weight: 560;
+  cursor: pointer;
+}
+.size-check summary:hover {
+  color: var(--a);
+}
+@media (max-width: 670px) {
+  .size-check details div,
+  .size-check summary {
+    padding-inline: 14px;
+  }
+  .size-check tr > * {
+    padding-inline: 4px;
+  }
+  .size-check tr > :first-child {
+    padding-left: 14px;
+  }
+  .size-check th small {
+    display: block;
+    margin-left: 0;
+  }
+  .size-check td,
+  .size-check tbody th {
+    font-size: 12px;
+  }
+}
+@media (max-width: 420px) {
+  .size-check th svg {
+    display: none;
+  }
+  .size-check thead .active {
+    box-shadow: inset 0 -2px var(--a);
+  }
+  .size-check thead th {
+    font-size: 10.5px;
+  }
+}
