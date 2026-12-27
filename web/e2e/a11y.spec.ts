@@ -5,6 +5,7 @@ for (const pageName of [
   'lab',
   'lab?stress=open&regime=limited',
   'lab?select=text&slots=9',
+  'timing',
   'cases?select=text',
   'cases',
   'queue',

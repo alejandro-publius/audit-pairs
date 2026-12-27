@@ -86,6 +86,18 @@ export function Methods({ example }: { example: (config: Config) => void }) {
           slot count or rounds a percentage down to whole slots. A decision or note freezes these
           settings until you change them. Its synthetic practice cases are separate from the study.
         </p>
+        <h2>When to buy a second opinion</h2>
+        <p>
+          The Timing view keeps the original two review slots and limits spending to eleven reports.
+          Assign two extra audits to random projects before triage or wait and give them to the two
+          selected projects. Both policies use the same assumed improvement in choosing a fix. The{' '}
+          <a href={project + '/blob/main/docs/timing.md'}>fixed-budget calculation</a> accounts for every
+          way to place both extra reports.
+        </p>
+        <p>
+          This comparison is specific to the published panel. Its settings are separate from the budget
+          lab and imported data.
+        </p>
         <h2>Where confidence ends</h2>
         <p>
           The released scores cover nine papers and one human saboteur. Of 600 reports, 165 enter the

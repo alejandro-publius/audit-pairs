@@ -2,9 +2,9 @@
 
 [**Open the review lab**](https://alejandro-publius.github.io/audit-pairs/) · [Download the offline app](https://alejandro-publius.github.io/audit-pairs/audit-pairs.html) · [Two-page brief](https://alejandro-publius.github.io/audit-pairs/brief.pdf) · [Reproduce](#reproduce)
 
-**You can review two of nine research projects. Should you run the same AI auditor twice, or ask two different auditors?**
+**You can review two of nine research projects. Should each get two Gemini audits or reports from two different systems?**
 
-In a replay of [Redwood Research’s Auditing Sabotage Bench](https://www.redwoodresearch.org/blog/research-sabotage-in-ml-codebases), the answer changed when auditors lost the ability to run experiments.
+This replay of 600 reports from [Redwood Research’s Auditing Sabotage Bench](https://www.redwoodresearch.org/blog/research-sabotage-in-ml-codebases) found a reversal. Two Gemini runs offered more fix credit when auditors could run experiments. Mixing auditors did better without that access.
 
 | Two reviews per batch | Mix auditors | Repeat a random auditor | Run Gemini twice |
 | --- | ---: | ---: | ---: |
@@ -21,13 +21,18 @@ The simulated batch draws one case per paper with an independent 10% chance of s
 
 ## What explains the reversal?
 
-[Gan et al., §5.2](https://arxiv.org/abs/2604.16286v2) suggest combining auditors. [Shenoy et al., Appendix D.6](https://arxiv.org/pdf/2611.21832v2#page=30) measured how much pairs of auditors recover together on complete research transcripts. A [separate calculation from their figure](results/transcripts.md) checks the comparison on those data. Audit Pairs asks what survives three decisions on the Gan benchmark.
+[Gan et al., §5.2](https://arxiv.org/abs/2604.16286v2) suggest combining auditors. [Shenoy et al., Appendix D.6](https://arxiv.org/pdf/2611.21832v2#page=30) measure joint recovery on research transcripts. A [separate calculation](results/transcripts.md) uses their figure. On the Gan benchmark three decisions determine how much credit survives.
 
-1. **Which two reports to commission.** Mix samples two distinct systems uniformly. Repeat draws one system uniformly and takes two distinct reports. The systems are Claude Opus 4.6 with Claude Code, Gemini 3.1 Pro with Cursor, and GPT-5.2 with Codex CLI. Equal expected report counts do not establish equal costs.
-2. **Which projects to open.** In the [batch model](docs/review.md), the mixed versus Gemini ranking reverses between settings even after [omitting each paper in turn](results/batch.md#remove-one-paper-and-rank-again). The reversal survives two alternative tie rules. The [threshold lab](https://alejandro-publius.github.io/audit-pairs/#lab?allocation=threshold&b=repeat) shows how a cutoff learned on other papers can miss a workload target.
-3. **Which proposal to accept.** A [local Qwen3-1.7B reader](results/selector.md) rated 598 proposals, one at a time, without scores or auditor labels. With experiments allowed and all mixed pairs reviewed, it earned **39.6%** versus **39.9%** for choosing the more suspicious report. The nine-paper paired 95% interval for the difference runs from −7.0 to +6.3 points. [Try the two rules](https://alejandro-publius.github.io/audit-pairs/#lab?select=text&slots=9&b=repeat) · [Prompt and design](docs/selector-plan.md)
+1. **Commission reports.** Mix draws two different systems uniformly. Repeat draws one uniformly and takes two distinct runs. The three choices are Claude Opus 4.6 with Claude Code, Gemini 3.1 Pro with Cursor and GPT-5.2 with Codex CLI. Costs may differ.
+2. **Rank projects.** The [two-slot reversal](results/batch.md) survives omitting each paper in turn and two alternative tie rules. If you [learn a score cutoff](https://alejandro-publius.github.io/audit-pairs/#lab?allocation=threshold&b=repeat) on other papers, you can miss your workload target.
+3. **Choose a fix.** A [local Qwen3-1.7B reader](results/selector.md) rated 598 proposals individually without scores or auditor labels. With experiments and full review of mixed pairs, it earned **39.6%** versus **39.9%** for higher suspicion. The paired 95% interval spans −7.0 to +6.3 points. [Compare choices](https://alejandro-publius.github.io/audit-pairs/#lab?select=text&slots=9&b=repeat) · [Prompt](docs/selector-plan.md)
 
-**What if problems cluster?** The average rate alone doesn’t determine the answer. Without experiments, mixing leads Gemini twice by 4.19 points under independence. If all nine projects are affected together in 10% of batches, it trails by 1.67 points. With experiments allowed, Gemini stays ahead across all exchangeable label distributions at this rate. [Explore the bounds](https://alejandro-publius.github.io/audit-pairs/#lab?regime=limited&stress=open) · [Calculation and assumptions](results/dependence.md)
+### Change one assumption
+
+| Try it in the lab | What changes |
+| --- | --- |
+| [Buy 11 reports instead of 18](https://alejandro-publius.github.io/audit-pairs/#timing) | With two extra audits, waiting until triage beats assigning them at random by 0.49 points without experiments and trails by 0.35 with experiments. Both signs depend on individual papers. [Timing results](results/timing.md) |
+| [Cluster the affected projects](https://alejandro-publius.github.io/audit-pairs/#lab?regime=limited&stress=open) | Without experiments, mixing leads Gemini twice by 4.19 points under independence. It trails by 1.67 if all nine projects are affected together in 10% of batches. [Bounds](results/dependence.md) |
 
 ## What if you read every pair?
 
@@ -71,11 +76,12 @@ python -m unittest discover
 python -m audit_pairs --check
 python -m audit_pairs.dependence --check
 python -m selector --check
+python -m audit_pairs.timing --check
 python -m audit_pairs.batch --regime limited --slots 2 --policy mix
 python -m audit_pairs.budget --budget 0.25 --prevalence 0.10 --policy mix
 ```
 
-Run `python -m audit_pairs` to regenerate the tables, JSON and figure. Run `python -m audit_pairs.source` to independently download and verify the six upstream CSVs. Run `python -m selector` to rescore the stored margins offline. [Repeat the model runs](selector/README.md) separately. The [exact rank calculation](audit_pairs/batch.py) is checked against exhaustive enumeration on small batches. The browser implementation is checked against [exact Python outputs](scripts/reference.py).
+Drop `--check` to regenerate each analysis. Run `python -m audit_pairs.source` to independently download and verify the six upstream CSVs. [Repeat the model runs](selector/README.md) separately. The [exact rank calculation](docs/review.md) is checked against exhaustive enumeration on small batches. The browser implementation is checked against [exact Python outputs](scripts/reference.py).
 
 ## Scope and attribution
 

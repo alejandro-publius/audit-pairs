@@ -149,6 +149,7 @@ test('mobile views keep data on screen', async ({ page }) => {
       'lab',
       'lab?stress=open&regime=limited',
       'lab?select=text&slots=9',
+      'timing',
       'cases?select=text',
       'cases',
       'queue',
@@ -190,6 +191,9 @@ test('single-file bundle works disconnected without a resource request', async (
   await page.getByRole('button', { name: 'Review queue', exact: true }).click()
   await page.getByRole('button', { name: 'Neither' }).click()
   expect(await download(page, 'Export ledger')).toContain('neither')
+  await page.getByRole('button', { name: 'Timing', exact: true }).click()
+  await page.getByRole('button', { name: 'Try 18%' }).click()
+  expect(JSON.parse(await download(page, 'Export comparison')).gap).toBeGreaterThan(0)
   expect(requests).toEqual([])
   expect(errors).toEqual([])
 })
@@ -299,4 +303,53 @@ test('reader decisions survive a deep link, give the same routing, and stay off 
   await expect(choice).toHaveValue('best')
   await expect(choice.locator('option[value=text]')).toHaveCount(0)
   expect(JSON.parse(await download(page, 'Export run'))).not.toHaveProperty('reader')
+})
+
+test('second opinions switch order at the stated threshold and export all ten advance budgets', async ({
+  page,
+}) => {
+  await page.goto('/#timing')
+  await expect(page.locator('.time-delta')).toContainText('−0.35 pp')
+  await expect(page.locator('.time-summary')).toContainText('hidden')
+  await page.getByRole('button', { name: 'Try 18%' }).click()
+  await expect(page.locator('.time-delta')).toContainText('+0.01 pp')
+  await expect(page).toHaveURL(/#timing\?recover=18$/)
+  await page.reload()
+  await expect(page.getByLabel('Missed credit recovered')).toHaveValue('18')
+  await page.getByRole('button', { name: 'Try 17%' }).click()
+  await expect(page.locator('.time-delta')).toContainText('−0.01 pp')
+  await page.getByRole('button', { name: 'Reset', exact: true }).click()
+  await page.getByLabel('Audit setting').selectOption('limited')
+  await expect(page.locator('.time-summary')).toContainText('multi')
+  await expect(page.locator('.time-delta')).toContainText('+0.49 pp')
+  const doc = JSON.parse(await download(page, 'Export comparison'))
+  expect(doc.early).toHaveLength(10)
+  expect(doc.omit).toHaveLength(9)
+  expect(doc.break_even).toBeNull()
+  expect(doc.assumptions.regime).toBe('limited')
+  expect(doc.gap).toBeCloseTo(0.0048852425715478, 11)
+  await page.getByRole('button', { name: /every advance budget/ }).click()
+  await expect(
+    page.getByRole('table', { name: 'Advance allocation by budget' }).locator('tbody tr'),
+  ).toHaveCount(10)
+  await page.getByLabel('Auditor rule').selectOption('gemini+gemini')
+  await expect(page.locator('.time-omit')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Budget lab', exact: true }).click()
+  await expect(page.locator('.readouts')).toContainText('22.7%')
+})
+
+test('the standalone timing scenario does not overwrite an imported project', async ({ page }) => {
+  await page.goto('/#lab')
+  const custom = readFileSync('../data/scores.csv', 'utf8').replaceAll('awareness', 'unpublished')
+  await page.getByRole('button', { name: 'Import scores' }).click()
+  await page
+    .getByLabel('Choose CSV')
+    .setInputFiles({ name: 'local.csv', mimeType: 'text/csv', buffer: Buffer.from(custom) })
+  await page.getByRole('button', { name: 'Use this CSV' }).click()
+  await expect(page.locator('.data-line')).toContainText('local.csv')
+  await page.getByRole('button', { name: 'Timing', exact: true }).click()
+  const exported = await download(page, 'Export comparison')
+  expect(exported).not.toContain('unpublished')
+  await page.getByRole('button', { name: 'Budget lab', exact: true }).click()
+  await expect(page.locator('.data-line')).toContainText('local.csv')
 })

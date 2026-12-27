@@ -20,6 +20,7 @@ export const pages = 'https://alejandro-publius.github.io/audit-pairs/'
 export const sections = {
   lab: 'Budget lab',
   cases: 'Case explorer',
+  timing: 'Timing',
   queue: 'Review queue',
   method: 'Methods',
 } as const

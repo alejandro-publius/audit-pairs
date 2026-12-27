@@ -31,3 +31,19 @@ The main contrast is **wait minus assign in advance**, separately with and witho
 ## Interpretation
 
 The random allocation is a simple option when no project information is available before the first report. A stronger policy could use project metadata, wait for all first reports, or commission extra opinions on borderline cases and rerank. These are different experiments. A deferred request can increase wall-clock time, and reports from different systems need not cost the same. Replaying an independent second opinion cannot estimate the benefit of letting the second auditor critique the first.
+
+## Exact calculation
+
+Fix the focal project's score. Each rival supplies two distributions on three outcomes (higher, tied or lower), one for a single report and one for a pair. Integrate over the rival's class, variants, assignments and trials inside each distribution. Let D(j,h,t) accumulate the probability mass summed over all subsets of j rivals with a second opinion, with h strictly higher scores and t ties. Start with D(0,0,0) = 1. For each new rival update once with each of its two distributions, incrementing j only on the paired branch. States with h ≥ K cannot be reviewed.
+
+Conditional on j and focal score, divide by the number of subsets C(n−1,j). Within each state the focal case takes one of t+1 possible ranks uniformly. Its inclusion probability is min(1, (K−h)/(t+1)). For a fixed advance budget of m extra reports, the focal case has two with probability m/n. Then j=m−1. Otherwise j=m. The focal project’s grade and ranking score are integrated **jointly**, including both possible orders of each system and trial pair. The outer average assigns 1/n to each source paper.
+
+For the deferred allocation rank every project on the first report alone. Marginalize a hypothetical second report independently of the selection event conditional on the first report and the case. Only K selected projects receive second reports. Unopened cases earn zero. The implementation verifies the expected number reviewed and that waiting leaves both class review rates unchanged relative to one report.
+
+[Tests](../tests/test_timing.py) enumerate every assignment, class realization and tie order on a small panel. At m = n the answer must also match the original all-pairs calculation.
+
+## Follow-up calculations after seeing the main contrast
+
+First, separate routing from proposal choice. Keep the new review order but pay out the first report's grade even when the second auditor is more suspicious. Subtract the nine-report result to obtain the routing contribution. Switching to the chosen report gives the remaining contribution.
+
+Second, interpolate between the two selectors already specified. If q of the missed credit is recovered, expected credit is (1−q) times the suspicion result plus q times the better-grade result. Apply the same q to both allocations. This is equivalent to a coin that invokes a perfect chooser with probability q. For differences d₀ and d₁ at the two endpoints, the break-even recovery fraction is d₀/(d₀−d₁) when this lies in [0,1] and the denominator is nonzero. Compute the same sensitivity on each eight-paper subset. The interpolation is a device for asking when reviewer skill would matter, not a model fitted to reviewer behavior.
