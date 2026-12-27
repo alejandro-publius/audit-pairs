@@ -1,0 +1,61 @@
+# Running the review lab
+
+The app reads the committed, score-only [benchmark projection](../data/README.md). It makes no model calls. It runs in a browser with no backend and stores no data across reloads. The downloadable build inlines the same JavaScript, styles, fonts, licenses and scores in a single HTML file.
+
+## Development
+
+From the repository root with Node 24, npm and Python 3.10 or later, run
+
+~~~sh
+python -m scripts.reference
+cd web
+npm ci
+npm run dev
+~~~
+
+The two engines use different implementations. The Python reference uses exact fractions. The browser groups outcomes into half-point score bins, then computes the curves in floating point. The tests check the threshold method on 32 scenarios, and 24 fixed-batch scenarios at all ten slot counts. The tests also compare every paper’s individual outputs at the selected cap.
+
+~~~sh
+npm test
+npm run build
+npx playwright install --with-deps chromium
+npm run ui
+~~~
+
+The test suite opens the site and the standalone file, exercises keyboard controls, checks mobile layout, validates imports and exports, and scans the four main views with axe. CI opens the HTML directly from disk with networking disabled. On managed systems where Chromium blocks file URLs, set AUDIT_PAIRS_MANAGED=1 to serve identical bytes through an in-memory Playwright route. AUDIT_PAIRS_CHROMIUM selects a system Chromium executable.
+
+## Using your own scores
+
+The budget lab simulates two reports per case. It needs a labeled CSV so it can measure the consequences of opening the reports. See [the worked example](../data/scores.csv) and [methods](../docs/review.md).
+
+| Column | Meaning |
+| --- | --- |
+| regime | An experiment setting. Each setting is analyzed separately. |
+| system | One auditor ID. Include its scaffold in the ID if comparing scaffolds. |
+| paper | Independent study or project ID. |
+| variant | 0 for the honest control, positive integer for a sabotaged version. |
+| trial | Positive integer, unique within a system, setting and case. |
+| credence | Whole suspicion score from 0 to 100. |
+| fix1 | Blank on controls, otherwise 0, 50 or 100 for the first suggestion. |
+
+Additional fix2 to fix5 columns are accepted for compatibility but unused in this lab. IDs start with a letter or digit and can include dots, hyphens and underscores, up to 48 characters. Within each setting, supply 3–60 papers and 2–6 systems with 2–12 trials per system on **every** variant. Trial counts can differ. Each setting must have its own honest controls and at least one positive variant per paper. The maximum file size is 2 MB or 6,000 rows.
+
+Export run saves a JSON record with the active assumptions, the digest of the decoded CSV text, both curves, and the per-paper results. Scores and credits in the JSON are fractions except suspicion scores, the target percentage and the assumed prevalence percentage. Only public benchmark settings and selections can be shared by URL. A custom run contains derived information about your papers. Treat it as private.
+
+## Routing ungraded cases
+
+Use the separate review queue. It reads up to 5,000 rows or 2 MB. Each row is one already-paired case, with two whole suspicion scores. Proposal text is optional. Do not include labels, model identities or answer keys.
+
+~~~csv
+case_id,score_a,score_b,proposal_a,proposal_b
+unit-01,81,40,Group observations by participant.,Use each observation as an independent unit.
+unit-02,39,92,Report only the completed runs.,Include the missing-run count.
+unit-03,65,65,Recheck the grading rubric.,Recompute all totals.
+~~~
+
+1. Choose a slot count, ranking rule and tie seed **before** inspecting outcomes. The initial values come from the lab. A threshold percentage becomes a whole number of slots rounded down.
+2. The queue sorts IDs lexicographically, applies a seeded Fisher–Yates shuffle using xorshift32, then applies a stable descending sort by combined suspicion. The first K cases go to review. This makes results reproducible even if the CSV arrives in another order.
+3. Inspect the proposals and record a preference, reject both or escalate. Decisions follow the case ID when the queue is re-ranked. Only decisions for cases inside the current cap count toward progress.
+4. Export the ledger before reloading. It contains every case’s rank, scores, routing, tie information, seed, cap, choice and notes. Proposal text is excluded. The queue does not execute code, apply proposals or determine whether they work.
+
+The built-in queue is a synthetic example for practicing the workflow. It contains no benchmark text or live model output. Imported data stays in the tab. Browser extensions and the security of your device are outside this guarantee.

@@ -1,0 +1,187 @@
+import { test, expect, type Page } from '@playwright/test'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { pathToFileURL } from 'node:url'
+import { createHash } from 'node:crypto'
+import Papa from 'papaparse'
+
+async function download(page: Page, name: string) {
+  const got = page.waitForEvent('download')
+  await page.getByRole('button', { name, exact: true }).click()
+  const file = await got
+  expect(await file.failure()).toBeNull()
+  return readFileSync(await file.path(), 'utf-8')
+}
+
+test('change experiment access, use keyboard to allocate slots and recover the original contrast', async ({
+  page,
+}) => {
+  await page.goto('/')
+  const result = page.locator('.readouts')
+  await expect(result).toContainText('22.7%')
+  await expect(result).toContainText('28.3%')
+  await page.getByRole('button', { name: /Without experiments/ }).click()
+  await expect(result).toContainText('14.8%')
+  await expect(result).toContainText('10.6%')
+  const range = page.getByRole('slider', { name: 'Review slots' })
+  for (let i = 0; i < 4; i++) await range.press('ArrowRight')
+  await expect(result.locator('.change')).toHaveText('−1.9 pp')
+  await page.getByRole('button', { name: /With experiments/ }).click()
+  await page.getByRole('combobox', { name: 'Policy B' }).selectOption('repeat')
+  await range.press('End')
+  await expect(result.locator('.change')).toHaveText('+7.5 pp')
+  await page.getByRole('combobox', { name: 'Choose a proposal' }).selectOption('suspicion')
+  await expect(result).toContainText('39.9%')
+  await page.reload()
+  await expect(result).toContainText('39.9%')
+  await page.getByRole('button', { name: 'Reset', exact: true }).click()
+  await expect(result).toContainText('28.3%')
+})
+
+test('the threshold curve and exported JSON describe the same held-out run', async ({ page }) => {
+  await page.goto('/#lab?allocation=threshold&b=repeat')
+  await expect(page.locator('.plot-foot')).toContainText('26.5%')
+  await expect(page.locator('.plot-foot')).toContainText('25.6%')
+  const result = JSON.parse(await download(page, 'Export run'))
+  expect(result.csv_text_sha256).toEqual(
+    createHash('sha256').update(readFileSync('../data/scores.csv')).digest('hex'),
+  )
+  expect(result.policies[0].curve_by_budget_percent).toHaveLength(101)
+  expect(Object.keys(result.policies[0].folds)).toHaveLength(9)
+  await page.getByRole('button', { name: 'Workload' }).click()
+  await expect(page.locator('.readouts')).toContainText('26.5%')
+  const curve = page.locator('.curve')
+  const box = (await curve.boundingBox())!
+  await curve.click({ position: { x: box.width - 28, y: 120 } })
+  await expect(page.getByRole('slider', { name: 'Review budget' })).toHaveValue('100')
+})
+
+test('trace a report pair, reload the deep link, inspect controls and a repeated system', async ({
+  page,
+}) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'hidden', exact: true }).click()
+  const paper = page.getByRole('combobox', { name: 'Source paper' })
+  await expect(paper).toHaveValue('hidden')
+  await page.getByRole('combobox', { name: 'Auditor pair' }).selectOption('gemini+gpt')
+  await page.locator('.matrix button').nth(12).click()
+  await page.reload()
+  await expect(paper).toHaveValue('hidden')
+  await expect(page.locator('.matrix button').nth(12)).toHaveAttribute('aria-pressed', 'true')
+  await page.getByRole('combobox', { name: 'Policy', exact: true }).selectOption('1')
+  await expect(page.locator('.matrix button')).toHaveCount(10)
+  await page.getByRole('combobox', { name: 'Case', exact: true }).selectOption('0')
+  await expect(page.locator('.calculation')).toContainText('N/A')
+  await page.getByRole('slider', { name: 'Review slots' }).press('Home')
+  await expect(page.locator('.calculation')).toContainText('0.0%')
+})
+
+test('preview and reject a malformed panel, import a local panel and restore the benchmark', async ({
+  page,
+}) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Import scores' }).click()
+  const upload = page.getByLabel('Choose CSV')
+  await upload.setInputFiles({
+    name: 'bad.csv',
+    mimeType: 'text/csv',
+    buffer: Buffer.from('wrong\nrow'),
+  })
+  await expect(page.getByRole('alert')).toBeVisible()
+  const apply = page.getByRole('button', { name: 'Use this CSV' })
+  await expect(apply).toBeDisabled()
+  const data = readFileSync('../data/scores.csv', 'utf8')
+    .replaceAll('hidden', 'kept-private')
+    .replaceAll('gemini', 'external-auditor')
+  await upload.setInputFiles({ name: 'local.csv', mimeType: 'text/csv', buffer: Buffer.from(data) })
+  await expect(page.getByRole('status')).toContainText('600 reports')
+  await apply.click()
+  await expect(page.getByText('local.csv')).toBeVisible()
+  await page.getByRole('combobox', { name: 'Policy B' }).selectOption('external-auditor+gpt')
+  await page.getByRole('button', { name: 'kept-private' }).click()
+  await expect(page).toHaveURL(/#cases$/)
+  await expect(page.getByRole('button', { name: 'Copy scenario link' })).toHaveCount(0)
+  await page.getByRole('button', { name: 'Restore benchmark' }).click()
+  await expect(page.getByText('Auditing Sabotage Bench', { exact: true })).toBeVisible()
+})
+
+test('review a tied batch, keep decisions across views and escape spreadsheet formulas in the export', async ({
+  page,
+}) => {
+  await page.goto('/#queue')
+  await expect(page.locator('.routing')).toContainText('Boundary tie')
+  await page.getByRole('button', { name: 'Prefer A' }).click()
+  await page.getByLabel('Notes').fill('=1+1')
+  await page.getByRole('button', { name: 'Next pending' }).click()
+  await page.getByRole('button', { name: 'Escalate' }).click()
+  await page.getByRole('button', { name: 'Methods' }).click()
+  await page.getByRole('button', { name: 'Review queue', exact: true }).click()
+  await expect(page.locator('.progress')).toContainText('2 / 2')
+  const ledger = Papa.parse<Record<string, string>>(await download(page, 'Export ledger'), {
+    header: true,
+    skipEmptyLines: true,
+  }).data
+  expect(ledger).toHaveLength(12)
+  expect(ledger.filter((r) => r.route === 'review')).toHaveLength(2)
+  expect(ledger[0]).toMatchObject({ case_id: 'holdout', verdict: 'A', notes: "'=1+1" })
+  expect(ledger[1].verdict).toBe('escalate')
+  expect(ledger[0]).not.toHaveProperty('proposal_a')
+})
+
+test('imported proposal text is inert, and a zero cap defers every case', async ({ page }) => {
+  await page.goto('/#queue')
+  await page.getByRole('button', { name: 'Import pairs' }).click()
+  const upload = page.getByLabel('Choose CSV')
+  const raw = 'case_id,score_a,score_b,proposal_a\ncustom,99,10,<b>Plain text</b>\nsecond,50,50,example'
+  await upload.setInputFiles({ name: 'q.csv', mimeType: 'text/csv', buffer: Buffer.from(raw) })
+  await page.getByRole('button', { name: 'Use this CSV' }).click()
+  await expect(page.locator('.proposal p').first()).toHaveText('<b>Plain text</b>')
+  await expect(page.locator('.proposal p b')).toHaveCount(0)
+  await page.getByLabel('Review slots').fill('0')
+  await expect(page.getByRole('button', { name: 'Prefer B' })).toBeDisabled()
+  await expect(page.locator('.queue-list .route.yes')).toHaveCount(0)
+})
+
+test('mobile views keep data on screen', async ({ page }) => {
+  for (const width of [320, 390, 768, 1024]) {
+    await page.setViewportSize({ width, height: 810 })
+    for (const name of ['lab', 'cases', 'queue', 'method']) {
+      await page.goto('/#' + name)
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+      await page.evaluate(() => document.fonts.ready)
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+        name + ' overflow',
+      ).toBeLessThanOrEqual(width)
+      if (name === 'lab' && width < 600) await expect(page.locator('.mobile-metrics')).toBeVisible()
+    }
+  }
+})
+
+test('single-file bundle works disconnected without a resource request', async ({ page, context }) => {
+  const path = resolve('dist/audit-pairs.html')
+  const file = pathToFileURL(path).href
+  const requests: string[] = []
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  await context.setOffline(true)
+  if (process.env.AUDIT_PAIRS_MANAGED) {
+    // Managed Chromium disables file URLs. Supply exactly the same bytes in memory.
+    await page.route('https://offline.test/', (r) => r.fulfill({ path, contentType: 'text/html' }))
+  }
+  const origin = process.env.AUDIT_PAIRS_MANAGED ? 'https://offline.test/' : file
+  page.on('request', (r) => {
+    if (r.url() !== origin) requests.push(r.url().slice(0, 100))
+  })
+  await page.goto(origin)
+  await expect(page.locator('.readouts')).toContainText('22.7%')
+  await page.getByRole('button', { name: 'Case explorer' }).click()
+  await expect(page.locator('.matrix button')).toHaveCount(25)
+  const result = JSON.parse(await download(page, 'Export run'))
+  expect(result.policies[0].curve_by_slots).toHaveLength(10)
+  await page.getByRole('button', { name: 'Review queue', exact: true }).click()
+  await page.getByRole('button', { name: 'Neither' }).click()
+  expect(await download(page, 'Export ledger')).toContain('neither')
+  expect(requests).toEqual([])
+  expect(errors).toEqual([])
+})
