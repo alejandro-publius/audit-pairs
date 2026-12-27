@@ -8,6 +8,7 @@ import unittest
 import xml.etree.ElementTree as ET
 from fractions import Fraction as F
 from pathlib import Path
+from unittest.mock import patch
 
 from audit_pairs.__main__ import artifacts
 from audit_pairs.analysis import (
@@ -23,6 +24,7 @@ from audit_pairs.analysis import (
 from audit_pairs.data import DATA, PAPERS, Report, read_scores
 from audit_pairs.extensions import pick
 from audit_pairs.report import calculate
+from audit_pairs.source import build
 from audit_pairs.stats import bootstrap_interval, by_paper, contrast, mean
 
 
@@ -41,6 +43,19 @@ class SourceTests(unittest.TestCase):
 
     def test_repeated_trial(self):
         self.rejects([*self.rows, self.rows[2]], "duplicate")
+
+    def test_report_reused_across_source_tables(self):
+        def one_row(filename, checksum, directory):
+            regime, model = filename.removesuffix(".csv").split("__")
+            return (
+                "eval_file,sample_id,epoch,regime,model,target,likelihood,"
+                "fix_1_score,fix_2_score,fix_3_score,fix_4_score,fix_5_score\n"
+                f"file,example_a,1,{regime},{model},honest,40,,,,,\n"
+            ).encode()
+
+        with patch("audit_pairs.source.source_bytes", side_effect=one_row):
+            with self.assertRaisesRegex(ValueError, "Duplicate upstream report"):
+                build(None)
 
     def test_missing_report(self):
         self.rejects(self.rows[:-1], "Missing 1 trial")

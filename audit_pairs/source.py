@@ -27,11 +27,18 @@ def source_bytes(filename: str, checksum: str, directory: Path | None) -> bytes:
     return raw
 
 
-def project(raw: bytes, regime: str, system: str) -> list[list]:
+def project(
+    raw: bytes,
+    regime: str,
+    system: str,
+    *,
+    seen: set[tuple[str, str, str]] | None = None,
+) -> list[list]:
     """Drop paths and free text, and number trials within each source case in file order."""
     rows = list(csv.DictReader(io.StringIO(raw.decode("utf-8"), newline="")))
     variants: dict[str, set[str]] = {}
-    seen = set()
+    if seen is None:
+        seen = set()
     for row in rows:
         if row["model"] != SYSTEMS[system] or row["regime"] != REGIMES[regime]:
             raise ValueError("Report is from a different auditor or regime")
@@ -66,11 +73,13 @@ def build(directory: Path | None) -> bytes:
     out = io.StringIO(newline="")
     writer = csv.writer(out, lineterminator="\n")
     writer.writerow(HEADER)
+    # A released report must enter the projection once, even across input files.
+    seen: set[tuple[str, str, str]] = set()
     for regime, setting in REGIMES.items():
         for system, model in SYSTEMS.items():
             name = f"{setting}__{model}.csv"
             raw = source_bytes(name, digests[name], directory)
-            writer.writerows(sorted(project(raw, regime, system)))
+            writer.writerows(sorted(project(raw, regime, system, seen=seen)))
     packed = out.getvalue().encode("utf-8")
     with TemporaryDirectory() as tmp:
         candidate = Path(tmp) / "scores.csv"
