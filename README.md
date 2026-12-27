@@ -40,6 +40,8 @@ The [original comparison](docs/design.md) holds expected usage of each auditor c
 
 Against repeating Gemini, the strongest published auditor on this task, the difference is −4.3 points with an interval of −16.3 to +6.7. These data cannot settle that ranking. The intervals describe full review only. [Detailed results](results/report.md) · [Why mixing can help](docs/extensions.md)
 
+With full review and experiments allowed, changing **two of 165** first-proposal grades can erase Gemini’s lead over mixing. Erasing the advantage of mixing over uniform repetition takes at least **ten**. This [worst-case check](docs/regrading.md) allows any replacement grade. It gives no evidence that the original grades are wrong.
+
 <details>
 <summary>See all nine paper effects</summary>
 
