@@ -10,7 +10,7 @@ from itertools import combinations, combinations_with_replacement
 from typing import NamedTuple
 
 from .analysis import MODES, credit, draws
-from .data import Panel, read_scores
+from .data import Panel, Report, read_scores
 from .stats import mean
 
 
@@ -31,6 +31,10 @@ class Gate(NamedTuple):
 
 
 def combine_scores(a: int, b: int, rule: str) -> F:
+    if rule in ("agreement", "disagreement"):
+        # Lexicographic order for the fixed-batch sensitivity analysis only.
+        sign = 1 if rule == "agreement" else -1
+        return F(101 * max(a, b) + sign * min(a, b))
     if rule == "max":
         return F(max(a, b))
     if rule == "min":
@@ -51,7 +55,26 @@ def assignments(names: list[str], policy: str) -> list[tuple[str, str]]:
     raise ValueError(f"Unknown pair {policy}")
 
 
-def distribution(panel: Panel, policy: str, rule: str, mode: str) -> dict[str, list[Outcome]]:
+SELECTIONS = ("best", "suspicion", "random")
+
+
+def selected_grade(x: Report, y: Report, mode: str, selection: str) -> F:
+    """Grade only after selection. A tied suspicion score induces a fair coin flip."""
+    a, b = credit(x.grades[0], mode), credit(y.grades[0], mode)
+    if selection == "best":
+        return max(a, b)
+    if selection == "suspicion":
+        if x.credence != y.credence:
+            return a if x.credence > y.credence else b
+        return (a + b) / 2
+    if selection == "random":
+        return (a + b) / 2
+    raise ValueError("Unknown selection rule")
+
+
+def distribution(
+    panel: Panel, policy: str, rule: str, mode: str, selection: str = "best"
+) -> dict[str, list[Outcome]]:
     """Two class-conditional distributions per paper. Each class has unit mass."""
     names = sorted(next(iter(panel.values())))
     pairs = assignments(names, policy)
@@ -64,7 +87,7 @@ def distribution(panel: Panel, policy: str, rule: str, mode: str) -> dict[str, l
             w = F(1, len(runs) * len(pairs) * (sizes[paper] if variant else 1))
             for x, y in runs:
                 score = combine_scores(x.credence, y.credence, rule)
-                grade = credit(max(x.grades[0], y.grades[0]), mode) if variant else None
+                grade = selected_grade(x, y, mode, selection) if variant else None
                 rows.append(Outcome(score, w, grade))
     return groups
 
@@ -142,9 +165,12 @@ def main() -> None:
     )
     parser.add_argument("--rule", choices=("max", "mean", "min"), default="max")
     parser.add_argument("--score", choices=MODES, default="rubric")
+    parser.add_argument("--select", choices=SELECTIONS, default="best")
     args = parser.parse_args()
     try:
-        groups = distribution(read_scores()[args.regime], args.policy, args.rule, args.score)
+        groups = distribution(
+            read_scores()[args.regime], args.policy, args.rule, args.score, args.select
+        )
         result = evaluate(groups, args.budget, args.prevalence)
     except ValueError as exc:
         parser.error(str(exc))

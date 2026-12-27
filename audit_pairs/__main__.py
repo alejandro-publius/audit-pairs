@@ -6,6 +6,7 @@ from fractions import Fraction
 
 from .data import ROOT, read_scores
 from .report import calculate, chart, pct, pp, tables
+from .sensitivity import render, run_checks
 
 
 def _number(value: Fraction) -> float:
@@ -24,9 +25,14 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Fail on stale outputs without writing")
     args = parser.parse_args()
-    results = calculate(read_scores())
+    panels = read_scores()
+    results = calculate(panels)
+    batch = {regime: run_checks(panel) for regime, panel in panels.items()}
+    outputs = artifacts(results)
+    outputs["batch.json"] = json.dumps(batch, default=_number, sort_keys=True, indent=2) + "\n"
+    outputs["batch.md"] = render(batch)
     out = ROOT / "results"
-    for name, content in artifacts(results).items():
+    for name, content in outputs.items():
         path = out / name
         if args.check:
             if not path.is_file() or path.read_bytes() != content.encode("utf-8"):
