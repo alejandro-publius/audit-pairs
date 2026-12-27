@@ -196,6 +196,17 @@ test('blind nine-case review, offline debrief and Python agree on synthetic text
   const debrief = await context.newPage()
   await debrief.setViewportSize({ width: 320, height: 800 })
   const requests = await offline(debrief, resolve(dir, 'debrief.html'))
+  // Native file inputs have different intrinsic widths across system fonts.
+  const fit = async () => {
+    for (const font of ['DejaVu Sans', 'monospace', 'system-ui']) {
+      const width = await debrief.evaluate((name) => {
+        document.documentElement.style.fontFamily = name
+        return document.documentElement.scrollWidth
+      }, font)
+      expect(width, font).toBeLessThanOrEqual(320)
+    }
+  }
+  await fit()
   const file = debrief.locator('#file')
   async function upload(contents: unknown) {
     await file.setInputFiles({
@@ -222,7 +233,7 @@ test('blind nine-case review, offline debrief and Python agree on synthetic text
   await debrief.locator('#cases summary').first().click()
   await expect(debrief.locator('#cases details[open] .pair')).toContainText('<b>UNTRUSTED</b>')
   await expect(debrief.locator('#cases .proposal b')).toHaveCount(0)
-  expect(await debrief.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+  await fit()
   const exportScore = debrief.waitForEvent('download')
   await debrief.locator('#download').click()
   const raw = readFileSync(await (await exportScore).path(), 'utf8')

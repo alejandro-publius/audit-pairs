@@ -182,6 +182,7 @@
       #load {
         margin-top: 31px;
         display: grid;
+        grid-template-columns: minmax(0, 1fr);
         gap: 15px;
       }
       #load.complete {
@@ -200,7 +201,13 @@
       }
       #upload {
         display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        min-width: 0;
         gap: 15px;
+      }
+      #file {
+        min-width: 0;
+        width: min(100%, 19rem);
       }
       .complete #upload {
         display: flex;
