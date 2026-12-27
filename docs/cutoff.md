@@ -26,3 +26,7 @@ Repeat without experiment access, show all slot counts from zero through nine an
 Use exact finite distributions over independent project draws. Verify the algorithm by enumerating small batches, including a cutoff tie, a tie that fits, ties within proposals and a missing proposal. Reproduce the existing lottery and post-review selection results. At zero or nine slots the cutoff alone must use no calls and have no effect.
 
 A text score can reward confident wording and specificity on honest work. More credit under the benchmark rubric does not show that a suggested patch works, that reviewers would apply it, or that real deployment risk would fall.
+
+## Follow-up on reader choice
+
+The [first version of this plan](https://github.com/alejandro-publius/audit-pairs/blob/1139d09aaee8a4f92b750169932f78f2cc2b4751/docs/cutoff.md) fixed the 1.7B comparison. After seeing +1.78 points with experiments and −0.47 without, a natural question is how much of that result depends on the checkpoint. Repeat the same schedules with the [two other readers](size-check.md), keeping the prompt, scoring, controls and primary reader fixed. Show the full set of comparisons. This follow-up was decided before computing either secondary reader's routing effects. None of the readers provides a new set of projects.
