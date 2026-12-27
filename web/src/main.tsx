@@ -21,6 +21,8 @@ import {
   type Context,
   type Section,
 } from './settings'
+import { Reader } from './Reader'
+import { readPlacement, placementLink, placementExport } from './placement'
 import { Timing } from './Timing'
 import { compareTiming, readTiming, timingLink } from './timing'
 import { Lab } from './Lab'
@@ -62,6 +64,7 @@ function Logo() {
 }
 const descriptions = {
   lab: 'How much fix credit survives when you can only review a fraction of cases?',
+  reader: 'Should a small model decide which project to open or which fix to choose?',
   timing: 'With 11 reports and two review slots, when should a project get a second audit?',
   cases: 'Trace a paper’s score to the two reports that produced it.',
   queue: 'Choose how many cases to open. Inspect each proposal and record a decision.',
@@ -71,6 +74,11 @@ const titles = {
   lab: (
     <>
       Review <em>budget</em>
+    </>
+  ),
+  reader: (
+    <>
+      A second <em>reader</em>
     </>
   ),
   timing: (
@@ -96,10 +104,11 @@ const titles = {
 }
 const initial = fromLink(location.hash)
 function App() {
+  const [reader, setReader] = useState(() => readPlacement(location.hash))
   const [timing, setTiming] = useState(() => readTiming(location.hash))
   const [section, navigate] = useState<Section>(initial.section)
   const [config, configure] = useState(
-    initial.section === 'timing' ? fromLink('').config : initial.config,
+    initial.section === 'timing' || initial.section === 'reader' ? fromLink('').config : initial.config,
   )
   const [study, replace] = useState(benchmark)
   const [focus, select] = useState(() => focusFromLink(location.hash))
@@ -136,14 +145,19 @@ function App() {
       history.replaceState(
         null,
         '',
-        section === 'timing' ? timingLink(timing) : toLink(section, config, study.builtin, focus),
+        section === 'timing'
+          ? timingLink(timing)
+          : section === 'reader'
+            ? placementLink(reader)
+            : toLink(section, config, study.builtin, focus),
       )
     }
-  }, [section, config, study, focus, timing])
+  }, [section, config, study, focus, timing, reader])
   useEffect(() => {
     function switchView() {
       const { config, section } = fromLink(location.hash)
       if (section === 'timing') setTiming(readTiming(location.hash))
+      else if (section === 'reader') setReader(readPlacement(location.hash))
       else if (study.builtin) {
         configure(config)
         select(focusFromLink(location.hash))
@@ -190,7 +204,7 @@ function App() {
               >
                 <span className="long-label">{sections[s]}</span>
                 <span className="short-label">
-                  {s === 'queue' ? 'Queue' : s === 'cases' ? 'Explorer' : sections[s]}
+                  {s === 'queue' ? 'Queue' : s === 'cases' ? 'Cases' : s === 'lab' ? 'Lab' : sections[s]}
                 </span>
               </button>
             ))}
@@ -207,19 +221,40 @@ function App() {
             <h1>{titles[section]}</h1>
             <p>{descriptions[section]}</p>
           </div>
-          {(isStudy || section === 'timing') && (
+          {(isStudy || section === 'timing' || section === 'reader') && (
             <div className="actions">
-              {(study.builtin || section === 'timing') && location.protocol !== 'file:' && (
+              {(study.builtin || section === 'timing' || section === 'reader') &&
+                location.protocol !== 'file:' && (
+                  <button
+                    className="button icon"
+                    title="Copy scenario link"
+                    aria-label={copied ? 'Link copied' : 'Copy scenario link'}
+                    onClick={share}
+                  >
+                    {copied ? <Check size={16} /> : <Link2 size={16} />}
+                  </button>
+                )}
+              {section === 'reader' ? (
                 <button
-                  className="button icon"
-                  title="Copy scenario link"
-                  aria-label={copied ? 'Link copied' : 'Copy scenario link'}
-                  onClick={share}
+                  className="button primary"
+                  onClick={() =>
+                    saveFile(
+                      'audit-pairs-reader.json',
+                      JSON.stringify(
+                        {
+                          ...placementExport(reader),
+                          source: project + '/blob/main/results/cutoff.json',
+                        },
+                        null,
+                        2,
+                      ) + '\n',
+                      'application/json',
+                    )
+                  }
                 >
-                  {copied ? <Check size={16} /> : <Link2 size={16} />}
+                  <Download size={16} /> Export comparison
                 </button>
-              )}
-              {section === 'timing' ? (
+              ) : section === 'timing' ? (
                 <button
                   className="button primary"
                   onClick={() =>
@@ -288,6 +323,7 @@ function App() {
             )}
           </div>
         )}
+        {section === 'reader' && <Reader config={reader} change={setReader} />}
         {section === 'timing' && <Timing config={timing} change={setTiming} />}
         {section === 'lab' && (
           <Lab

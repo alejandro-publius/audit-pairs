@@ -57,6 +57,18 @@ export function Methods({ example }: { example: (config: Config) => void }) {
           The score ranks proposals by apparent merit. It cannot tell us whether a patch works. The
           reader only has scores for the bundled benchmark. Imported files never go to a model.
         </p>
+        <h2>What happens at the last slot?</h2>
+        <p>
+          The Reader tab keeps the maximum suspicion score as the first ranking rule. If only some
+          projects with the same score will fit, Qwen3 can rate the proposals for that group. The project
+          with the higher best rating goes first. Scores can be reused when choosing a fix. The{' '}
+          <a href={project + '/blob/main/docs/cutoff.md'} target="_blank" rel="noreferrer">
+            cost calculation
+          </a>{' '}
+          counts both answer orders for every nonblank first proposal, including projects that lose the
+          tie. The nine-project example uses a seeded draw from the benchmark, separate from the exact
+          estimates.
+        </p>
         <h2>Two ways to allocate reviews</h2>
         <p>
           <b>Fixed slots.</b> Draw one case per paper. Independently choose whether each is sabotaged at

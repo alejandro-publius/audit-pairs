@@ -23,7 +23,7 @@ npm run brief
 npm run ui
 ~~~
 
-The test suite opens the site and the standalone file, exercises keyboard controls, checks mobile layout, validates imports and exports, and scans the five main views with axe. CI opens the HTML directly from disk with networking disabled. On managed systems where Chromium blocks file URLs, set AUDIT_PAIRS_MANAGED=1 to serve identical bytes through an in-memory Playwright route. AUDIT_PAIRS_CHROMIUM selects a system Chromium executable.
+The test suite opens the site and the standalone file, exercises keyboard controls, checks mobile layout, validates imports and exports, and scans the six main views with axe. CI opens the HTML directly from disk with networking disabled. On managed systems where Chromium blocks file URLs, set AUDIT_PAIRS_MANAGED=1 to serve identical bytes through an in-memory Playwright route. AUDIT_PAIRS_CHROMIUM selects a system Chromium executable.
 
 The build writes the site, a self-contained `audit-pairs.html` and a separate `practice.html` into `dist/`. After the build, `npm run brief` uses Chromium and the same result tables to generate the [two-page research note](https://alejandro-publius.github.io/audit-pairs/brief.pdf) as `dist/brief.pdf`. This step checks that both pages fit.
 
@@ -32,6 +32,14 @@ The build writes the site, a self-contained `audit-pairs.html` and a separate `p
 [Text reader](https://alejandro-publius.github.io/audit-pairs/#lab?select=text&slots=9&b=repeat) uses the precomputed [Qwen3-1.7B margins](../selector/margins.csv) joined to each benchmark trial by [source row](../data/report_index.csv). The reader compares proposals only after a case has been routed to review. Changing the selector leaves the queue and review probabilities unchanged. The case explorer shows the preference for an individual draw. Export a run to record the rule and its effect on retained credit.
 
 Only the built-in reports have reader scores. Importing another dataset turns off this option, even if the user supplies the same paper names. No weights or proposal text are bundled with the lab.
+
+## Choosing when to use a reader
+
+[Reader](https://alejandro-publius.github.io/audit-pairs/#reader) compares the cost of asking the same model to break ties for the last review slots, pick a fix in an opened pair, do both jobs or do neither. Two different auditors report on each project. Set the review cap, choose the experiment setting and toggle each use of the model. The agreement and length rows give two simple controls.
+
+The table reads [exact expectations](../results/cutoff.json) for independent 10% risk per paper. The example below it is a single seeded draw. Select any rank to see its original trial IDs, suspicion scores and, where the reader is used, proposal ratings. A skipped case can still consume calls if the reader had to decide which tied project to open.
+
+Export saves the selected configuration, every comparison at that cap, reader provenance, the two-slot sensitivity to paper omission, and the full nine-project example. The Reader and Timing tabs always use the published benchmark and leave any imported panel in the budget lab intact.
 
 ## When problems cluster
 

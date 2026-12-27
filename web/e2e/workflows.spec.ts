@@ -150,6 +150,7 @@ test('mobile views keep data on screen', async ({ page }) => {
       'lab?stress=open&regime=limited',
       'lab?select=text&slots=9',
       'timing',
+      'reader',
       'cases?select=text',
       'cases',
       'queue',
@@ -194,6 +195,11 @@ test('single-file bundle works disconnected without a resource request', async (
   await page.getByRole('button', { name: 'Timing', exact: true }).click()
   await page.getByRole('button', { name: 'Try 18%' }).click()
   expect(JSON.parse(await download(page, 'Export comparison')).gap).toBeGreaterThan(0)
+  await page.getByRole('button', { name: 'Reader', exact: true }).click()
+  await page.getByRole('checkbox', { name: /Pick a fix/ }).check()
+  const example = JSON.parse(await download(page, 'Export comparison'))
+  expect(example.assumptions.stage).toBe('both')
+  expect(example.illustration.projects).toHaveLength(9)
   expect(requests).toEqual([])
   expect(errors).toEqual([])
 })
@@ -338,7 +344,7 @@ test('second opinions switch order at the stated threshold and export all ten ad
   await expect(page.locator('.readouts')).toContainText('22.7%')
 })
 
-test('the standalone timing scenario does not overwrite an imported project', async ({ page }) => {
+test('the timing and reader scenarios leave private imports intact', async ({ page }) => {
   await page.goto('/#lab')
   const custom = readFileSync('../data/scores.csv', 'utf8').replaceAll('awareness', 'unpublished')
   await page.getByRole('button', { name: 'Import scores' }).click()
@@ -350,6 +356,45 @@ test('the standalone timing scenario does not overwrite an imported project', as
   await page.getByRole('button', { name: 'Timing', exact: true }).click()
   const exported = await download(page, 'Export comparison')
   expect(exported).not.toContain('unpublished')
+  await page.getByRole('button', { name: 'Reader', exact: true }).click()
+  const example = await download(page, 'Export comparison')
+  expect(example).not.toContain('unpublished')
+  expect(example).toContain('awareness')
   await page.getByRole('button', { name: 'Budget lab', exact: true }).click()
   await expect(page.locator('.data-line')).toContainText('local.csv')
+})
+
+test('reader calls separate triage and selection, reuse scores and export an auditable trace', async ({
+  page,
+}) => {
+  await page.goto('/#reader')
+  const metrics = page.locator('.place-metrics')
+  await expect(metrics).toContainText('21.54%')
+  await expect(metrics).toContainText('7.58')
+  await expect(page.locator('.place-lead').first()).toContainText('3 projects tie at 95%')
+  await expect(page.locator('.place-lead').first()).toContainText('12 reader prompts')
+  await page.locator('.place-projects button').nth(2).click()
+  await expect(page.locator('.place-inspect')).toContainText('Skipped')
+  await expect(page.locator('.place-inspect')).toContainText('4 prompts')
+  await page.getByRole('checkbox', { name: /Pick a fix/ }).check()
+  await expect(metrics).toContainText('20.90%')
+  await expect(page.locator('.place-lead').first()).toContainText('16 reader prompts')
+  await page.getByLabel('Audit setting').selectOption('limited')
+  await page.getByRole('button', { name: 'Break ties', exact: true }).click()
+  await expect(metrics).toContainText('−0.47 pp')
+  await page.getByRole('button', { name: 'Next draw' }).click()
+  await expect(page).toHaveURL(/#reader\?regime=limited&draw=2$/)
+  await page.reload()
+  await expect(page.locator('.place-lead').first()).toContainText('Draw 2')
+  const doc = JSON.parse(await download(page, 'Export comparison'))
+  expect(doc.assumptions).toMatchObject({ regime: 'limited', slots: 2, stage: 'cutoff', draw: 2 })
+  expect(doc.estimates.gap).toBeCloseTo(-0.004723, 5)
+  expect(doc.illustration.projects).toHaveLength(9)
+  await page.getByRole('slider', { name: 'Review slots' }).press('End')
+  await expect(metrics).toContainText('0.00 pp')
+  await expect(page.locator('.place-lead').first()).toContainText('0 reader prompts')
+  await page.getByRole('button', { name: 'Reset', exact: true }).click()
+  await expect(page).toHaveURL(/#reader$/)
+  await page.getByRole('button', { name: 'Budget lab', exact: true }).click()
+  await expect(page.locator('.readouts')).toContainText('22.7%')
 })

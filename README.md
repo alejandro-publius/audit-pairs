@@ -31,7 +31,7 @@ The simulated batch draws one case per paper with an independent 10% chance of s
 
 | Try it in the lab | What changes |
 | --- | --- |
-| [Use a small model to break a tie](results/cutoff.md) | With two slots and mixed auditors, Qwen3-1.7B breaks ties for the last slot. Credit rises from 19.76% to 21.54% with experiments. Without experiments it falls 0.47 points. The reviewer picks the more suspicious report in both cases. |
+| [Use a small model to break a tie](https://alejandro-publius.github.io/audit-pairs/#reader) | With two slots and mixed auditors, Qwen3-1.7B breaks ties for the last slot. Credit rises from 19.76% to 21.54% with experiments. Without experiments it falls 0.47 points. The reviewer picks the more suspicious report in both cases. [Call costs](results/cutoff.md) |
 | [Buy 11 reports instead of 18](https://alejandro-publius.github.io/audit-pairs/#timing) | With two extra audits, waiting until triage beats assigning them at random by 0.49 points without experiments and trails by 0.35 with experiments. Both signs depend on individual papers. [Timing results](results/timing.md) |
 | [Cluster the affected projects](https://alejandro-publius.github.io/audit-pairs/#lab?regime=limited&stress=open) | Without experiments, mixing leads Gemini twice by 4.19 points under independence. It trails by 1.67 if all nine projects are affected together in 10% of batches. [Bounds](results/dependence.md) |
 

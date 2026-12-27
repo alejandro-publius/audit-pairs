@@ -21,6 +21,7 @@ export const sections = {
   lab: 'Budget lab',
   cases: 'Case explorer',
   timing: 'Timing',
+  reader: 'Reader',
   queue: 'Review queue',
   method: 'Methods',
 } as const
