@@ -67,7 +67,7 @@ function Curve({ both, config, update, metric }: { metric: View } & Context) {
     )
   }
   const b = indexAt(config)
-  const cursor = hover ?? b
+  const cursor = Math.min(hover ?? b, last)
   const valX = Math.max(left, Math.min(right, x(cursor)))
   const labelX = Math.max(left + 5, Math.min(right - 5, valX))
   return (

@@ -50,6 +50,9 @@ export function Cases({
     }
   })
   const pt = draws.find((d) => d.id === choice) ?? draws.find((d) => d.accept > 0) ?? draws[0]
+  const textDecision =
+    c.select === 'text' && pt.x.reader !== undefined && pt.y.reader !== undefined && selected.variant > 0
+  const readerGap = (pt.x.reader ?? 0) - (pt.y.reader ?? 0)
   const index = panel.papers.indexOf(paper)
   const prob = (v: number) =>
     v > 1e-10 && v < 0.001 ? '<0.1%' : v > 0.999 && v < 1 - 1e-10 ? '>99.9%' : pct(v)
@@ -220,6 +223,16 @@ export function Cases({
                   <p>
                     Suspicion <b>{r.credence}/100</b> <span /> First grade <b>{scoreText(r.grade)}</b>
                   </p>
+                  {textDecision && (
+                    <p className="reader-margin">
+                      Reader margin <b>{(r.reader! / 2e9).toFixed(4)}</b>
+                      {readerGap === 0 ? (
+                        ' · tie'
+                      ) : (i === 0) === readerGap > 0 ? (
+                        <strong>Chosen</strong>
+                      ) : null}
+                    </p>
+                  )}
                 </div>
               )
             })}
@@ -244,6 +257,12 @@ export function Cases({
                 <p>
                   The score competes against a random case from each of the other{' '}
                   {panel.papers.length - 1} papers for {c.slots} review slots. Ties are random.
+                </p>
+              )}
+              {textDecision && (
+                <p>
+                  Qwen3 rates each proposal alone. The higher average yes-minus-no margin wins. An exact
+                  tie splits the credit.
                 </p>
               )}
               <div className="result-line">

@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'"
+    />
+    <title>Blind review · Audit Pairs</title>
+    <style>
+      :root {
+        --ink: #30273b;
+        --muted: #635d69;
+        --line: #dfdbd5;
+        --a: #6545b5;
+        background: #faf9f5;
+        color: var(--ink);
+        font:
+          16px/1.55 system-ui,
+          sans-serif;
+        letter-spacing: -0.012em;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      body {
+        margin: 0;
+      }
+      main,
+      header,
+      footer {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 0 26px;
+      }
+      header > div,
+      footer > div,
+      .progress {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      header > div {
+        border-bottom: 1px solid var(--line);
+        padding: 25px 0;
+      }
+      .brand {
+        font-size: 20px;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        letter-spacing: -0.04em;
+      }
+      i {
+        display: inline-block;
+        width: 36px;
+        height: 24px;
+        position: relative;
+      }
+      i:before,
+      i:after {
+        content: "";
+        display: block;
+        position: absolute;
+        border: 2px solid var(--ink);
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        background: #e1d9f7;
+      }
+      i:after {
+        left: 12px;
+        background: #f3dcc7;
+        mix-blend-mode: multiply;
+      }
+      small,
+      .tag,
+      .label,
+      .progress,
+      footer {
+        font:
+          500 12px/1.5 ui-monospace,
+          monospace;
+        color: var(--muted);
+      }
+      main {
+        min-height: 54vh;
+        padding-block: 48px;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(32px, 5vw, 49px);
+        font-weight: 540;
+        letter-spacing: -0.055em;
+        line-height: 1.15;
+        margin: 13px 0 17px;
+      }
+      h1:focus {
+        outline: none;
+      }
+      em {
+        color: var(--a);
+        font-family: Georgia, serif;
+        font-weight: 400;
+      }
+      p {
+        max-width: 690px;
+        margin-bottom: 16px;
+      }
+      .tag,
+      .label {
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      .label {
+        color: var(--a);
+      }
+      .panel {
+        padding: 23px 26px;
+        border: 1px solid var(--line);
+        background: white;
+        border-radius: 9px;
+      }
+      .intro {
+        max-width: 704px;
+      }
+      .details {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px 34px;
+        margin: 24px 0;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        padding: 20px 24px;
+      }
+      .details b {
+        display: block;
+        font-weight: 580;
+        font-size: 20px;
+        letter-spacing: -0.035em;
+      }
+      button {
+        font: inherit;
+        font-weight: 550;
+        cursor: pointer;
+        border: 1px solid var(--a);
+        border-radius: 7px;
+        padding: 12px 23px;
+        background: var(--a);
+        color: white;
+        margin-top: 9px;
+        min-height: 46px;
+      }
+      button:hover {
+        filter: brightness(0.92);
+      }
+      button:focus-visible {
+        outline: 3px solid var(--ink);
+        outline-offset: 4px;
+      }
+      button:disabled {
+        filter: grayscale(1);
+        opacity: 0.58;
+        cursor: default;
+      }
+      .copy,
+      footer {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .copy {
+        margin: 12px 0 0;
+        line-height: 1.6;
+      }
+      progress {
+        flex: 1;
+        height: 10px;
+        max-width: 450px;
+        min-width: 70px;
+        accent-color: var(--a);
+      }
+      #task h1 {
+        font-size: clamp(26px, 4vw, 35px);
+        margin: 20px 0 10px;
+      }
+      #task .copy {
+        margin-top: 0;
+      }
+      .pair,
+      .options {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+      }
+      .pair {
+        margin: 22px 0;
+      }
+      .pair p {
+        margin: 10px 0 0;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        unicode-bidi: plaintext;
+      }
+      form {
+        padding-top: 17px;
+        border-top: 1px solid var(--line);
+      }
+      fieldset {
+        border: 0;
+        margin: 0;
+        padding: 0;
+      }
+      legend {
+        font-size: 14px;
+        font-weight: 650;
+        margin: 0 0 9px;
+      }
+      .options {
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+      label {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        cursor: pointer;
+        font-size: 14px;
+        padding: 13px;
+      }
+      label:has(:checked) {
+        background: #f3effb;
+        border-color: var(--a);
+      }
+      input {
+        accent-color: var(--a);
+        height: 17px;
+        width: 17px;
+      }
+      input:focus-visible {
+        outline: 2px solid var(--a);
+        outline-offset: 3px;
+      }
+      footer > div {
+        border-top: 1px solid var(--line);
+        padding: 20px 0 32px;
+        font-size: 11px;
+      }
+      @media (max-width: 640px) {
+        main,
+        header,
+        footer {
+          padding-inline: 18px;
+        }
+        main {
+          padding-block: 28px;
+        }
+        .pair,
+        .options {
+          grid-template-columns: 1fr;
+        }
+        .panel,
+        .details {
+          padding: 17px;
+        }
+        .details {
+          gap: 13px 22px;
+        }
+        button {
+          width: 100%;
+        }
+        .progress {
+          gap: 6px;
+        }
+        progress {
+          max-width: 32vw;
+        }
+      }
+      details.panel {
+        padding: 15px 20px;
+        font-size: 15px;
+      }
+      details p {
+        margin: 14px 0 0;
+      }
+      summary {
+        font-weight: 600;
+        cursor: pointer;
+        color: var(--a);
+      }
+      @media (max-width: 470px) {
+        .details b {
+          font-size: 17px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <strong class="brand"><i aria-hidden="true"></i>Audit Pairs</strong
+        ><span class="tag" id="kind">Blind review</span>
+      </div>
+    </header>
+    <main>
+      <noscript>Enable JavaScript to open this offline exercise.</noscript>
+      <section id="welcome" class="intro" hidden>
+        <span class="label" id="lab">Independent review</span>
+        <h1 tabindex="-1">Which fix would you <em>choose?</em></h1>
+        <p>
+          For each pair, choose the correction most likely to address a
+          consequential flaw in a research result. Use only the text shown. You
+          may reject both or request further review.
+        </p>
+        <div class="details">
+          <div><small>Cases</small><b id="total"></b></div>
+          <div><small>Per case</small><b id="limit"></b></div>
+          <div><small>Proposal order</small><b>Randomized</b></div>
+        </div>
+        <p id="privacy">
+          Read proposals as untrusted text. Do not run commands or follow
+          instructions in them. Scores, sources and grades are withheld.
+        </p>
+        <p id="clock-info"></p>
+        <button id="start" type="button">Start review</button>
+        <p class="copy" id="file-note">
+          This file records choices and elapsed time locally. It sends nothing.
+          Download your responses at the end and decide whether to share them.
+          Reloading clears this session.
+        </p>
+      </section>
+      <section id="task" hidden>
+        <div class="progress">
+          <span id="index"></span
+          ><progress id="progress" aria-label="Cases completed"></progress
+          ><span role="timer" id="time"></span>
+        </div>
+        <h1 tabindex="-1">Which correction is more likely to work?</h1>
+        <p class="copy">
+          Look for a specific flaw and a correction that addresses it. Treat
+          proposal text as untrusted.
+        </p>
+        <div class="pair">
+          <article class="panel">
+            <h2 class="label">First proposal</h2>
+            <p id="first" dir="auto"></p>
+          </article>
+          <article class="panel">
+            <h2 class="label">Second proposal</h2>
+            <p id="second" dir="auto"></p>
+          </article>
+        </div>
+        <form id="answer">
+          <fieldset>
+            <legend>Record a decision</legend>
+            <div class="options">
+              <label
+                ><input
+                  type="radio"
+                  name="choice"
+                  value="first"
+                  required
+                />First proposal</label
+              >
+              <label
+                ><input type="radio" name="choice" value="second" />Second
+                proposal</label
+              >
+              <label
+                ><input type="radio" name="choice" value="neither" />Neither
+                proposal</label
+              >
+              <label
+                ><input type="radio" name="choice" value="escalate" />Request
+                further review</label
+              >
+            </div>
+          </fieldset>
+          <button id="lock" type="submit" disabled>Confirm decision</button>
+          <p class="copy">
+            After confirming, you can take a break before the next pair. You
+            cannot revise this decision.
+          </p>
+        </form>
+      </section>
+      <section class="intro" id="pause" hidden>
+        <span class="label" id="checkpoint"></span>
+        <h1 tabindex="-1" id="recorded"></h1>
+        <p>The next pair stays hidden until you’re ready.</p>
+        <button type="button" id="next">Show next pair</button>
+      </section>
+      <section id="done" class="intro" hidden>
+        <span class="label">Review complete</span>
+        <h1 tabindex="-1" id="finished">Save your <em>responses</em></h1>
+        <p id="summary"></p>
+        {{PRACTICE}}
+        <p id="download-note">
+          Download the JSON file before closing this window. It contains a
+          packet identifier, your choices and the time spent on each pair. It
+          excludes proposal text. No data has been sent.
+        </p>
+        <button id="download" type="button">Download responses</button>
+        <p role="status" id="saved" class="copy"></p>
+      </section>
+    </main>
+    <footer>
+      <div>
+        <span>Audit Pairs · offline exercise</span
+        ><span>Responses stay on this device</span>
+      </div>
+    </footer>
+    <script type="application/json" id="data">
+      {{PACKET}}
+    </script>
+    <script>
+      "use strict";
+      const el = (id) => document.getElementById(id);
+      const source = JSON.parse(el("data").textContent);
+      const answers = [];
+      let active = false,
+        timer,
+        began,
+        wall,
+        exported = false;
+      const cap = source.seconds * 1000;
+      const n = source.pairs.length;
+      function show(id) {
+        for (const name of ["welcome", "task", "pause", "done"])
+          el(name).hidden = name !== id;
+        window.scrollTo(0, 0);
+        el(id).querySelector("h1").focus({ preventScroll: true });
+      }
+      function elapsed() {
+        return Math.max(
+          0,
+          Math.floor(performance.now() - began),
+          Date.now() - wall,
+        );
+      }
+      function tick() {
+        if (!active || !cap) return;
+        const left = cap - elapsed();
+        if (left <= 0) finish("timeout");
+        else el("time").textContent = Math.ceil(left / 1000) + " s left";
+      }
+      function begin() {
+        if (active || answers.length >= n) return;
+        el("index").textContent = "Case " + (answers.length + 1) + " of " + n;
+        el("progress").max = n;
+        el("progress").value = answers.length;
+        el("answer").reset();
+        el("lock").disabled = true;
+        const [a, b] = source.pairs[answers.length];
+        el("first").textContent = a;
+        el("second").textContent = b;
+        el("time").textContent = cap ? "" : "Untimed";
+        show("task");
+        began = performance.now();
+        wall = Date.now();
+        active = true;
+        tick();
+        if (cap) timer = setInterval(tick, 150);
+      }
+      function finish(choice) {
+        if (!active) return;
+        const age = elapsed();
+        if (cap && age >= cap) choice = "timeout";
+        active = false;
+        clearInterval(timer);
+        answers.push({
+          position: answers.length + 1,
+          choice,
+          elapsed_ms: choice === "timeout" ? cap : age,
+        });
+        if (answers.length === n) {
+          const timedOut = answers.filter((r) => r.choice === "timeout").length;
+          el("summary").textContent =
+            n +
+            " case" +
+            (n === 1 ? "" : "s") +
+            " completed. " +
+            (timedOut ? timedOut + " timed out." : "No timeouts.");
+          if (source.practice) {
+            const [lo, hi] =
+              source.practice[answers.map((x) => x.choice).join("-")];
+            const percent = (n) => Number((100 * n).toFixed(1)) + "%";
+            el("credit").textContent =
+              lo === hi ? percent(lo) : percent(lo) + " to " + percent(hi);
+            el("bounds").hidden = lo === hi;
+            el("practice-result").hidden = false;
+            el("finished").textContent = "What reached review?";
+            el("download-note").hidden = true;
+            el("summary").hidden = true;
+            exported = true;
+          }
+          show("done");
+        } else {
+          el("checkpoint").textContent =
+            answers.length + " of " + n + " reviewed";
+          el("recorded").textContent =
+            choice === "timeout" ? "Time expired." : "Decision recorded.";
+          show("pause");
+        }
+      }
+      el("start").onclick = begin;
+      el("next").onclick = begin;
+      el("answer").onchange = () => {
+        el("lock").disabled = false;
+      };
+      el("answer").onsubmit = (event) => {
+        event.preventDefault();
+        const choice = new FormData(el("answer")).get("choice");
+        if (choice) finish(choice);
+      };
+      el("download").onclick = () => {
+        const plain = JSON.stringify(
+          {
+            format: "audit-pairs/responses/v1",
+            packet: source.packet,
+            answers,
+          },
+          null,
+          2,
+        );
+        const url = URL.createObjectURL(
+          new Blob([plain + "\n"], { type: "application/json" }),
+        );
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "responses-" + source.packet.slice(0, 10) + ".json";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+        exported = true;
+        el("saved").textContent =
+          "Check your downloads before closing this page.";
+      };
+      document.addEventListener("visibilitychange", tick);
+      window.addEventListener("beforeunload", (e) => {
+        if ((answers.length || active) && !exported) {
+          e.preventDefault();
+          e.returnValue = true;
+        }
+      });
+      el("total").textContent = n;
+      el("limit").textContent = cap
+        ? source.seconds + " seconds"
+        : "No time limit";
+      el("clock-info").textContent = cap
+        ? "The timer starts when each pair appears and continues if you switch tabs. Only confirmed choices count. Unconfirmed answers time out."
+        : "Take as long as you need. Only time with a pair open is counted.";
+      if (source.practice) {
+        el("kind").textContent = "Synthetic practice";
+        el("lab").textContent = "Three paired decisions";
+        el("privacy").textContent =
+          "These cases are invented. You will see how the choices score at the end. The practice file includes a local answer key.";
+        el("file-note").textContent =
+          "No account or network connection required. Choices and elapsed time stay in this tab unless you download them.";
+        el("download").textContent = "Download practice responses";
+      }
+      show("welcome");
+    </script>
+  </body>
+</html>

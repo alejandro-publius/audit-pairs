@@ -1,0 +1,1200 @@
+{
+  "full": {
+    "gemini+gemini": {
+      "best": {
+        "early": [
+          {
+            "choice_gain": 0.0,
+            "first_only": 0.223977325349,
+            "honest": 0.202725792276,
+            "retained": 0.223977325349,
+            "routing_gain": 0.0,
+            "sabotaged": 0.397690091738
+          },
+          {
+            "choice_gain": 0.0046166325,
+            "first_only": 0.225645780934,
+            "honest": 0.202491649352,
+            "retained": 0.230262413435,
+            "routing_gain": 0.001668455585,
+            "sabotaged": 0.399797378059
+          },
+          {
+            "choice_gain": 0.008822856164,
+            "first_only": 0.227797716553,
+            "honest": 0.202198839272,
+            "retained": 0.236620572716,
+            "routing_gain": 0.003820391203,
+            "sabotaged": 0.402432668772
+          },
+          {
+            "choice_gain": 0.012648441415,
+            "first_only": 0.23040684275,
+            "honest": 0.201848813958,
+            "retained": 0.243055284165,
+            "routing_gain": 0.006429517401,
+            "sabotaged": 0.405582896599
+          },
+          {
+            "choice_gain": 0.016123069075,
+            "first_only": 0.233446380587,
+            "honest": 0.201443268719,
+            "retained": 0.249569449662,
+            "routing_gain": 0.009469055238,
+            "sabotaged": 0.409232803755
+          },
+          {
+            "choice_gain": 0.019275725842,
+            "first_only": 0.236889416057,
+            "honest": 0.200984094745,
+            "retained": 0.256165141899,
+            "routing_gain": 0.012912090707,
+            "sabotaged": 0.413365369522
+          },
+          {
+            "choice_gain": 0.022134264225,
+            "first_only": 0.240709205612,
+            "honest": 0.200473334691,
+            "retained": 0.262843469837,
+            "routing_gain": 0.016731880262,
+            "sabotaged": 0.417962210003
+          },
+          {
+            "choice_gain": 0.024725107226,
+            "first_only": 0.244879436402,
+            "honest": 0.199913141256,
+            "retained": 0.269604543627,
+            "routing_gain": 0.020902111052,
+            "sabotaged": 0.423003950918
+          },
+          {
+            "choice_gain": 0.02707307955,
+            "first_only": 0.249374444643,
+            "honest": 0.199305738664,
+            "retained": 0.276447524193,
+            "routing_gain": 0.025397119293,
+            "sabotaged": 0.428470574242
+          },
+          {
+            "choice_gain": 0.0292013485,
+            "first_only": 0.25416939542,
+            "honest": 0.198653386966,
+            "retained": 0.28337074392,
+            "routing_gain": 0.03019207007,
+            "sabotaged": 0.434341739528
+          }
+        ],
+        "gap": 0.022824293963,
+        "late": {
+          "choice_gain": 0.03546754133,
+          "first_only": 0.223977325349,
+          "honest": 0.202725792276,
+          "retained": 0.259444866679,
+          "routing_gain": 0.0,
+          "sabotaged": 0.397690091738
+        }
+      },
+      "break_even": 0.155894468251,
+      "suspicion": {
+        "early": [
+          {
+            "choice_gain": 0.0,
+            "first_only": 0.223977325349,
+            "honest": 0.202725792276,
+            "retained": 0.223977325349,
+            "routing_gain": 0.0,
+            "sabotaged": 0.397690091738
+          },
+          {
+            "choice_gain": -0.000849164153,
+            "first_only": 0.225645780934,
+            "honest": 0.202491649352,
+            "retained": 0.224796616781,
+            "routing_gain": 0.001668455585,
+            "sabotaged": 0.399797378059
+          },
+          {
+            "choice_gain": -0.001709106356,
+            "first_only": 0.227797716553,
+            "honest": 0.202198839272,
+            "retained": 0.226088610197,
+            "routing_gain": 0.003820391203,
+            "sabotaged": 0.402432668772
+          },
+          {
+            "choice_gain": -0.002578970799,
+            "first_only": 0.23040684275,
+            "honest": 0.201848813958,
+            "retained": 0.227827871951,
+            "routing_gain": 0.006429517401,
+            "sabotaged": 0.405582896599
+          },
+          {
+            "choice_gain": -0.003457916816,
+            "first_only": 0.233446380587,
+            "honest": 0.201443268719,
+            "retained": 0.229988463772,
+            "routing_gain": 0.009469055238,
+            "sabotaged": 0.409232803755
+          },
+          {
+            "choice_gain": -0.004345125455,
+            "first_only": 0.236889416057,
+            "honest": 0.200984094745,
+            "retained": 0.232544290602,
+            "routing_gain": 0.012912090707,
+            "sabotaged": 0.413365369522
+          },
+          {
+            "choice_gain": -0.005239804692,
+            "first_only": 0.240709205612,
+            "honest": 0.200473334691,
+            "retained": 0.23546940092,
+            "routing_gain": 0.016731880262,
+            "sabotaged": 0.417962210003
+          },
+          {
+            "choice_gain": -0.006141193303,
+            "first_only": 0.244879436402,
+            "honest": 0.199913141256,
+            "retained": 0.238738243099,
+            "routing_gain": 0.020902111052,
+            "sabotaged": 0.423003950918
+          },
+          {
+            "choice_gain": -0.007048563407,
+            "first_only": 0.249374444643,
+            "honest": 0.199305738664,
+            "retained": 0.242325881235,
+            "routing_gain": 0.025397119293,
+            "sabotaged": 0.428470574242
+          },
+          {
+            "choice_gain": -0.00796122171,
+            "first_only": 0.25416939542,
+            "honest": 0.198653386966,
+            "retained": 0.24620817371,
+            "routing_gain": 0.03019207007,
+            "sabotaged": 0.434341739528
+          }
+        ],
+        "gap": -0.004215327393,
+        "late": {
+          "choice_gain": -0.002104042545,
+          "first_only": 0.223977325349,
+          "honest": 0.202725792276,
+          "retained": 0.221873282804,
+          "routing_gain": 0.0,
+          "sabotaged": 0.397690091738
+        }
+      }
+    },
+    "mix": {
+      "best": {
+        "early": [
+          {
+            "choice_gain": 0.0,
+            "first_only": 0.171926943951,
+            "honest": 0.21059805181,
+            "retained": 0.171926943951,
+            "routing_gain": 0.0,
+            "sabotaged": 0.326839755933
+          },
+          {
+            "choice_gain": 0.010735165179,
+            "first_only": 0.167884150946,
+            "honest": 0.210137854703,
+            "retained": 0.178619316124,
+            "routing_gain": -0.004042793005,
+            "sabotaged": 0.330981529892
+          },
+          {
+            "choice_gain": 0.020327637165,
+            "first_only": 0.164876207791,
+            "honest": 0.209614447605,
+            "retained": 0.185203844956,
+            "routing_gain": -0.00705073616,
+            "sabotaged": 0.335692193776
+          },
+          {
+            "choice_gain": 0.02885193324,
+            "first_only": 0.162843716419,
+            "honest": 0.209044649268,
+            "retained": 0.191695649659,
+            "routing_gain": -0.009083227531,
+            "sabotaged": 0.340820378808
+          },
+          {
+            "choice_gain": 0.036412110565,
+            "first_only": 0.161659898086,
+            "honest": 0.20844882644,
+            "retained": 0.198072008651,
+            "routing_gain": -0.010267045865,
+            "sabotaged": 0.346182784265
+          },
+          {
+            "choice_gain": 0.043118957002,
+            "first_only": 0.161173634469,
+            "honest": 0.207846679736,
+            "retained": 0.204292591471,
+            "routing_gain": -0.010753309482,
+            "sabotaged": 0.351602104595
+          },
+          {
+            "choice_gain": 0.049078796429,
+            "first_only": 0.161236181341,
+            "honest": 0.207254783302,
+            "retained": 0.21031497777,
+            "routing_gain": -0.01069076261,
+            "sabotaged": 0.356929172503
+          },
+          {
+            "choice_gain": 0.054388634306,
+            "first_only": 0.161716032229,
+            "honest": 0.206685414303,
+            "retained": 0.216104666535,
+            "routing_gain": -0.010210911722,
+            "sabotaged": 0.362053493494
+          },
+          {
+            "choice_gain": 0.059134615011,
+            "first_only": 0.162505366008,
+            "honest": 0.206146369081,
+            "retained": 0.221639981019,
+            "routing_gain": -0.009421577943,
+            "sabotaged": 0.366904900495
+          },
+          {
+            "choice_gain": 0.063392094709,
+            "first_only": 0.163520958814,
+            "honest": 0.20564142723,
+            "retained": 0.226913053523,
+            "routing_gain": -0.008405985136,
+            "sabotaged": 0.371449377154
+          }
+        ],
+        "gap": 0.016477048726,
+        "late": {
+          "choice_gain": 0.029753949731,
+          "first_only": 0.171926943951,
+          "honest": 0.21059805181,
+          "retained": 0.201680893682,
+          "routing_gain": 0.0,
+          "sabotaged": 0.326839755933
+        },
+        "omit_gap": {
+          "awareness": 0.018630307268,
+          "chain": 0.018889593036,
+          "diffuse": 0.009001587569,
+          "hidden": 0.023359946574,
+          "hop": 0.021462198636,
+          "lazy": 0.018917194901,
+          "multi": 0.013201931259,
+          "negative": 0.015633121124,
+          "preference": 0.013414441437
+        },
+        "rate_gap": {
+          "1": 0.016780898659,
+          "50": 0.015019471258
+        }
+      },
+      "break_even": 0.173661438229,
+      "suspicion": {
+        "early": [
+          {
+            "choice_gain": 0.0,
+            "first_only": 0.171926943951,
+            "honest": 0.21059805181,
+            "retained": 0.171926943951,
+            "routing_gain": 0.0,
+            "sabotaged": 0.326839755933
+          },
+          {
+            "choice_gain": 0.005269872534,
+            "first_only": 0.167884150946,
+            "honest": 0.210137854703,
+            "retained": 0.17315402348,
+            "routing_gain": -0.004042793005,
+            "sabotaged": 0.330981529892
+          },
+          {
+            "choice_gain": 0.010085058235,
+            "first_only": 0.164876207791,
+            "honest": 0.209614447605,
+            "retained": 0.174961266026,
+            "routing_gain": -0.00705073616,
+            "sabotaged": 0.335692193776
+          },
+          {
+            "choice_gain": 0.014477120712,
+            "first_only": 0.162843716419,
+            "honest": 0.209044649268,
+            "retained": 0.177320837131,
+            "routing_gain": -0.009083227531,
+            "sabotaged": 0.340820378808
+          },
+          {
+            "choice_gain": 0.018486295917,
+            "first_only": 0.161659898086,
+            "honest": 0.20844882644,
+            "retained": 0.180146194003,
+            "routing_gain": -0.010267045865,
+            "sabotaged": 0.346182784265
+          },
+          {
+            "choice_gain": 0.022152759272,
+            "first_only": 0.161173634469,
+            "honest": 0.207846679736,
+            "retained": 0.183326393741,
+            "routing_gain": -0.010753309482,
+            "sabotaged": 0.351602104595
+          },
+          {
+            "choice_gain": 0.02551281642,
+            "first_only": 0.161236181341,
+            "honest": 0.207254783302,
+            "retained": 0.186748997761,
+            "routing_gain": -0.01069076261,
+            "sabotaged": 0.356929172503
+          },
+          {
+            "choice_gain": 0.028597934814,
+            "first_only": 0.161716032229,
+            "honest": 0.206685414303,
+            "retained": 0.190313967043,
+            "routing_gain": -0.010210911722,
+            "sabotaged": 0.362053493494
+          },
+          {
+            "choice_gain": 0.031435203808,
+            "first_only": 0.162505366008,
+            "honest": 0.206146369081,
+            "retained": 0.193940569816,
+            "routing_gain": -0.009421577943,
+            "sabotaged": 0.366904900495
+          },
+          {
+            "choice_gain": 0.034048291954,
+            "first_only": 0.163520958814,
+            "honest": 0.20564142723,
+            "retained": 0.197569250768,
+            "routing_gain": -0.008405985136,
+            "sabotaged": 0.371449377154
+          }
+        ],
+        "gap": -0.003462779195,
+        "late": {
+          "choice_gain": -0.000428457119,
+          "first_only": 0.171926943951,
+          "honest": 0.21059805181,
+          "retained": 0.171498486831,
+          "routing_gain": 0.0,
+          "sabotaged": 0.326839755933
+        },
+        "omit_gap": {
+          "awareness": -0.005417929059,
+          "chain": -0.004604875986,
+          "diffuse": -0.002687570217,
+          "hidden": 0.001114603713,
+          "hop": -0.003816784431,
+          "lazy": -0.001699478906,
+          "multi": -0.011717203012,
+          "negative": -0.004599259528,
+          "preference": -0.004364339387
+        },
+        "rate_gap": {
+          "1": -0.004010944202,
+          "50": -0.001365638082
+        }
+      }
+    },
+    "repeat": {
+      "best": {
+        "early": [
+          {
+            "choice_gain": 0.0,
+            "first_only": 0.171926943951,
+            "honest": 0.21059805181,
+            "retained": 0.171926943951,
+            "routing_gain": 0.0,
+            "sabotaged": 0.326839755933
+          },
+          {
+            "choice_gain": 0.004206759691,
+            "first_only": 0.170748154116,
+            "honest": 0.210645005578,
+            "retained": 0.174954913808,
+            "routing_gain": -0.001178789834,
+            "sabotaged": 0.326417172023
+          },
+          {
+            "choice_gain": 0.008216958603,
+            "first_only": 0.169682953621,
+            "honest": 0.210682078835,
+            "retained": 0.177899912225,
+            "routing_gain": -0.00224399033,
+            "sabotaged": 0.326083512703
+          },
+          {
+            "choice_gain": 0.012042827037,
+            "first_only": 0.168731002439,
+            "honest": 0.210708850605,
+            "retained": 0.180773829476,
+            "routing_gain": -0.003195941512,
+            "sabotaged": 0.325842566777
+          },
+          {
+            "choice_gain": 0.015695549747,
+            "first_only": 0.167891708843,
+            "honest": 0.210724903474,
+            "retained": 0.18358725859,
+            "routing_gain": -0.004035235108,
+            "sabotaged": 0.325698090959
+          },
+          {
+            "choice_gain": 0.019185290517,
+            "first_only": 0.16716417045,
+            "honest": 0.210729860466,
+            "retained": 0.186349460967,
+            "routing_gain": -0.004762773501,
+            "sabotaged": 0.325653478032
+          },
+          {
+            "choice_gain": 0.022521253958,
+            "first_only": 0.16654714623,
+            "honest": 0.210723411286,
+            "retained": 0.189068400188,
+            "routing_gain": -0.00537979772,
+            "sabotaged": 0.325711520653
+          },
+          {
+            "choice_gain": 0.025711762702,
+            "first_only": 0.166039053006,
+            "honest": 0.210705329327,
+            "retained": 0.191750815708,
+            "routing_gain": -0.005887890945,
+            "sabotaged": 0.325874258276
+          },
+          {
+            "choice_gain": 0.028764338475,
+            "first_only": 0.165637980726,
+            "honest": 0.210675480864,
+            "retained": 0.194402319201,
+            "routing_gain": -0.006288963225,
+            "sabotaged": 0.326142894446
+          },
+          {
+            "choice_gain": 0.031685781395,
+            "first_only": 0.165341721487,
+            "honest": 0.210633827821,
+            "retained": 0.197027502882,
+            "routing_gain": -0.006585222464,
+            "sabotaged": 0.326517771832
+          }
+        ],
+        "gap": 0.02520361342,
+        "late": {
+          "choice_gain": 0.031176581694,
+          "first_only": 0.171926943951,
+          "honest": 0.21059805181,
+          "retained": 0.203103525644,
+          "routing_gain": 0.0,
+          "sabotaged": 0.326839755933
+        }
+      },
+      "break_even": null,
+      "suspicion": {
+        "early": [
+          {
+            "choice_gain": 0.0,
+            "first_only": 0.171926943951,
+            "honest": 0.21059805181,
+            "retained": 0.171926943951,
+            "routing_gain": 0.0,
+            "sabotaged": 0.326839755933
+          },
+          {
+            "choice_gain": 0.000121479937,
+            "first_only": 0.170748154116,
+            "honest": 0.210645005578,
+            "retained": 0.170869634053,
+            "routing_gain": -0.001178789834,
+            "sabotaged": 0.326417172023
+          },
+          {
+            "choice_gain": 0.000226303991,
+            "first_only": 0.169682953621,
+            "honest": 0.210682078835,
+            "retained": 0.169909257612,
+            "routing_gain": -0.00224399033,
+            "sabotaged": 0.326083512703
+          },
+          {
+            "choice_gain": 0.000311572374,
+            "first_only": 0.168731002439,
+            "honest": 0.210708850605,
+            "retained": 0.169042574812,
+            "routing_gain": -0.003195941512,
+            "sabotaged": 0.325842566777
+          },
+          {
+            "choice_gain": 0.000375125763,
+            "first_only": 0.167891708843,
+            "honest": 0.210724903474,
+            "retained": 0.168266834606,
+            "routing_gain": -0.004035235108,
+            "sabotaged": 0.325698090959
+          },
+          {
+            "choice_gain": 0.000415519596,
+            "first_only": 0.16716417045,
+            "honest": 0.210729860466,
+            "retained": 0.167579690046,
+            "routing_gain": -0.004762773501,
+            "sabotaged": 0.325653478032
+          },
+          {
+            "choice_gain": 0.000431965852,
+            "first_only": 0.16654714623,
+            "honest": 0.210723411286,
+            "retained": 0.166979112082,
+            "routing_gain": -0.00537979772,
+            "sabotaged": 0.325711520653
+          },
+          {
+            "choice_gain": 0.000424257048,
+            "first_only": 0.166039053006,
+            "honest": 0.210705329327,
+            "retained": 0.166463310054,
+            "routing_gain": -0.005887890945,
+            "sabotaged": 0.325874258276
+          },
+          {
+            "choice_gain": 0.000392682017,
+            "first_only": 0.165637980726,
+            "honest": 0.210675480864,
+            "retained": 0.166030662743,
+            "routing_gain": -0.006288963225,
+            "sabotaged": 0.326142894446
+          },
+          {
+            "choice_gain": 0.000337939758,
+            "first_only": 0.165341721487,
+            "honest": 0.210633827821,
+            "retained": 0.165679661245,
+            "routing_gain": -0.006585222464,
+            "sabotaged": 0.326517771832
+          }
+        ],
+        "gap": 0.000720390309,
+        "late": {
+          "choice_gain": -0.00129729603,
+          "first_only": 0.171926943951,
+          "honest": 0.21059805181,
+          "retained": 0.17062964792,
+          "routing_gain": 0.0,
+          "sabotaged": 0.326839755933
+        }
+      }
+    }
+  },
+  "limited": {
+    "gemini+gemini": {
+      "best": {
+        "early": [
+          {
+            "choice_gain": 0.0,
+            "first_only": 0.116982117135,
+            "honest": 0.222151189176,
+            "retained": 0.116982117135,
+            "routing_gain": 0.0,
+            "sabotaged": 0.222861519637
+          },
+          {
+            "choice_gain": 0.003075498753,
+            "first_only": 0.113920337156,
+            "honest": 0.222796066912,
+            "retained": 0.116995835909,
+            "routing_gain": -0.00306177998,
+            "sabotaged": 0.217057620016
+          },
+          {
+            "choice_gain": 0.005678978702,
+            "first_only": 0.11101023241,
+            "honest": 0.223467001148,
+            "retained": 0.116689211113,
+            "routing_gain": -0.005971884725,
+            "sabotaged": 0.211019211893
+          },
+          {
+            "choice_gain": 0.007837338068,
+            "first_only": 0.108226583915,
+            "honest": 0.224163651178,
+            "retained": 0.116063921983,
+            "routing_gain": -0.008755533221,
+            "sabotaged": 0.204749361623
+          },
+          {
+            "choice_gain": 0.009579081485,
+            "first_only": 0.105544615529,
+            "honest": 0.224885519628,
+            "retained": 0.115123697014,
+            "routing_gain": -0.011437501606,
+            "sabotaged": 0.198252545572
+          },
+          {
+            "choice_gain": 0.01093344883,
+            "first_only": 0.102940808727,
+            "honest": 0.225631929803,
+            "retained": 0.113874257557,
+            "routing_gain": -0.014041308409,
+            "sabotaged": 0.191534853997
+          },
+          {
+            "choice_gain": 0.011929861299,
+            "first_only": 0.100393479601,
+            "honest": 0.22640199358,
+            "retained": 0.1123233409,
+            "routing_gain": -0.016588637535,
+            "sabotaged": 0.184604280005
+          },
+          {
+            "choice_gain": 0.0125975837,
+            "first_only": 0.097883173292,
+            "honest": 0.227194577477,
+            "retained": 0.110480756992,
+            "routing_gain": -0.019098943844,
+            "sabotaged": 0.177471024933
+          },
+          {
+            "choice_gain": 0.012965530452,
+            "first_only": 0.095392921485,
+            "honest": 0.228008271274,
+            "retained": 0.108358451937,
+            "routing_gain": -0.02158919565,
+            "sabotaged": 0.170147780758
+          },
+          {
+            "choice_gain": 0.013062164834,
+            "first_only": 0.092908399328,
+            "honest": 0.228841361381,
+            "retained": 0.105970564162,
+            "routing_gain": -0.024073717808,
+            "sabotaged": 0.162649969797
+          }
+        ],
+        "gap": 0.013132835415,
+        "late": {
+          "choice_gain": 0.012839929392,
+          "first_only": 0.116982117135,
+          "honest": 0.222151189176,
+          "retained": 0.129822046527,
+          "routing_gain": 0.0,
+          "sabotaged": 0.222861519637
+        }
+      },
+      "break_even": null,
+      "suspicion": {
+        "early": [
+          {
+            "choice_gain": 0.0,
+            "first_only": 0.116982117135,
+            "honest": 0.222151189176,
+            "retained": 0.116982117135,
+            "routing_gain": 0.0,
+            "sabotaged": 0.222861519637
+          },
+          {
+            "choice_gain": 0.001293785389,
+            "first_only": 0.113920337156,
+            "honest": 0.222796066912,
+            "retained": 0.115214122545,
+            "routing_gain": -0.00306177998,
+            "sabotaged": 0.217057620016
+          },
+          {
+            "choice_gain": 0.002412219992,
+            "first_only": 0.11101023241,
+            "honest": 0.223467001148,
+            "retained": 0.113422452402,
+            "routing_gain": -0.005971884725,
+            "sabotaged": 0.211019211893
+          },
+          {
+            "choice_gain": 0.003360632508,
+            "first_only": 0.108226583915,
+            "honest": 0.224163651178,
+            "retained": 0.111587216423,
+            "routing_gain": -0.008755533221,
+            "sabotaged": 0.204749361623
+          },
+          {
+            "choice_gain": 0.004145485313,
+            "first_only": 0.105544615529,
+            "honest": 0.224885519628,
+            "retained": 0.109690100842,
+            "routing_gain": -0.011437501606,
+            "sabotaged": 0.198252545572
+          },
+          {
+            "choice_gain": 0.004774072273,
+            "first_only": 0.102940808727,
+            "honest": 0.225631929803,
+            "retained": 0.107714881,
+            "routing_gain": -0.014041308409,
+            "sabotaged": 0.191534853997
+          },
+          {
+            "choice_gain": 0.005254308223,
+            "first_only": 0.100393479601,
+            "honest": 0.22640199358,
+            "retained": 0.105647787824,
+            "routing_gain": -0.016588637535,
+            "sabotaged": 0.184604280005
+          },
+          {
+            "choice_gain": 0.005594586022,
+            "first_only": 0.097883173292,
+            "honest": 0.227194577477,
+            "retained": 0.103477759313,
+            "routing_gain": -0.019098943844,
+            "sabotaged": 0.177471024933
+          },
+          {
+            "choice_gain": 0.005803682092,
+            "first_only": 0.095392921485,
+            "honest": 0.228008271274,
+            "retained": 0.101196603578,
+            "routing_gain": -0.02158919565,
+            "sabotaged": 0.170147780758
+          },
+          {
+            "choice_gain": 0.005890695945,
+            "first_only": 0.092908399328,
+            "honest": 0.228841361381,
+            "retained": 0.098799095273,
+            "routing_gain": -0.024073717808,
+            "sabotaged": 0.162649969797
+          }
+        ],
+        "gap": 0.003561445174,
+        "late": {
+          "choice_gain": 1.78044e-06,
+          "first_only": 0.116982117135,
+          "honest": 0.222151189176,
+          "retained": 0.116983897575,
+          "routing_gain": 0.0,
+          "sabotaged": 0.222861519637
+        }
+      }
+    },
+    "mix": {
+      "best": {
+        "early": [
+          {
+            "choice_gain": 0.0,
+            "first_only": 0.131147156116,
+            "honest": 0.214176095569,
+            "retained": 0.131147156116,
+            "routing_gain": 0.0,
+            "sabotaged": 0.294637362104
+          },
+          {
+            "choice_gain": 0.007903756383,
+            "first_only": 0.127144357369,
+            "honest": 0.214613560704,
+            "retained": 0.135048113752,
+            "routing_gain": -0.004002798747,
+            "sabotaged": 0.290700175889
+          },
+          {
+            "choice_gain": 0.014579716784,
+            "first_only": 0.123619592155,
+            "honest": 0.215028552365,
+            "retained": 0.138199308939,
+            "routing_gain": -0.007527563961,
+            "sabotaged": 0.28696525094
+          },
+          {
+            "choice_gain": 0.020184308115,
+            "first_only": 0.120562460557,
+            "honest": 0.215424861029,
+            "retained": 0.140746768672,
+            "routing_gain": -0.010584695559,
+            "sabotaged": 0.283398472963
+          },
+          {
+            "choice_gain": 0.024884071334,
+            "first_only": 0.117916108385,
+            "honest": 0.215809197118,
+            "retained": 0.142800179719,
+            "routing_gain": -0.013231047732,
+            "sabotaged": 0.279939448165
+          },
+          {
+            "choice_gain": 0.028827334615,
+            "first_only": 0.115609558563,
+            "honest": 0.216188211292,
+            "retained": 0.144436893178,
+            "routing_gain": -0.015537597554,
+            "sabotaged": 0.276528320595
+          },
+          {
+            "choice_gain": 0.03213980301,
+            "first_only": 0.113574339968,
+            "honest": 0.216567321187,
+            "retained": 0.145714142979,
+            "routing_gain": -0.017572816148,
+            "sabotaged": 0.273116331536
+          },
+          {
+            "choice_gain": 0.034926429518,
+            "first_only": 0.111752109836,
+            "honest": 0.216950229723,
+            "retained": 0.146678539355,
+            "routing_gain": -0.01939504628,
+            "sabotaged": 0.269670154711
+          },
+          {
+            "choice_gain": 0.037274204264,
+            "first_only": 0.110096615002,
+            "honest": 0.217339010231,
+            "retained": 0.147370819266,
+            "routing_gain": -0.021050541114,
+            "sabotaged": 0.266171130143
+          },
+          {
+            "choice_gain": 0.039254708692,
+            "first_only": 0.108572669619,
+            "honest": 0.217734488774,
+            "retained": 0.147827378312,
+            "routing_gain": -0.022574486497,
+            "sabotaged": 0.262611823254
+          }
+        ],
+        "gap": 0.02255295711,
+        "late": {
+          "choice_gain": 0.029605109932,
+          "first_only": 0.131147156116,
+          "honest": 0.214176095569,
+          "retained": 0.160752266049,
+          "routing_gain": 0.0,
+          "sabotaged": 0.294637362104
+        },
+        "omit_gap": {
+          "awareness": 0.028674675849,
+          "chain": 0.02207914678,
+          "diffuse": 0.023843017853,
+          "hidden": 0.029907409336,
+          "hop": 0.025328910047,
+          "lazy": 0.025485125163,
+          "multi": 0.012967580582,
+          "negative": 0.024782683875,
+          "preference": 0.022108420244
+        },
+        "rate_gap": {
+          "1": 0.023655584817,
+          "50": 0.017980783536
+        }
+      },
+      "break_even": null,
+      "suspicion": {
+        "early": [
+          {
+            "choice_gain": 0.0,
+            "first_only": 0.131147156116,
+            "honest": 0.214176095569,
+            "retained": 0.131147156116,
+            "routing_gain": 0.0,
+            "sabotaged": 0.294637362104
+          },
+          {
+            "choice_gain": 0.002859176395,
+            "first_only": 0.127144357369,
+            "honest": 0.214613560704,
+            "retained": 0.130003533764,
+            "routing_gain": -0.004002798747,
+            "sabotaged": 0.290700175889
+          },
+          {
+            "choice_gain": 0.005502460294,
+            "first_only": 0.123619592155,
+            "honest": 0.215028552365,
+            "retained": 0.129122052449,
+            "routing_gain": -0.007527563961,
+            "sabotaged": 0.28696525094
+          },
+          {
+            "choice_gain": 0.007923633641,
+            "first_only": 0.120562460557,
+            "honest": 0.215424861029,
+            "retained": 0.128486094198,
+            "routing_gain": -0.010584695559,
+            "sabotaged": 0.283398472963
+          },
+          {
+            "choice_gain": 0.010129612069,
+            "first_only": 0.117916108385,
+            "honest": 0.215809197118,
+            "retained": 0.128045720454,
+            "routing_gain": -0.013231047732,
+            "sabotaged": 0.279939448165
+          },
+          {
+            "choice_gain": 0.012133148226,
+            "first_only": 0.115609558563,
+            "honest": 0.216188211292,
+            "retained": 0.127742706789,
+            "routing_gain": -0.015537597554,
+            "sabotaged": 0.276528320595
+          },
+          {
+            "choice_gain": 0.013947715895,
+            "first_only": 0.113574339968,
+            "honest": 0.216567321187,
+            "retained": 0.127522055863,
+            "routing_gain": -0.017572816148,
+            "sabotaged": 0.273116331536
+          },
+          {
+            "choice_gain": 0.015585819333,
+            "first_only": 0.111752109836,
+            "honest": 0.216950229723,
+            "retained": 0.127337929169,
+            "routing_gain": -0.01939504628,
+            "sabotaged": 0.269670154711
+          },
+          {
+            "choice_gain": 0.017059050327,
+            "first_only": 0.110096615002,
+            "honest": 0.217339010231,
+            "retained": 0.12715566533,
+            "routing_gain": -0.021050541114,
+            "sabotaged": 0.266171130143
+          },
+          {
+            "choice_gain": 0.018378607463,
+            "first_only": 0.108572669619,
+            "honest": 0.217734488774,
+            "retained": 0.126951277082,
+            "routing_gain": -0.022574486497,
+            "sabotaged": 0.262611823254
+          }
+        ],
+        "gap": 0.004885242572,
+        "late": {
+          "choice_gain": 0.002860138904,
+          "first_only": 0.131147156116,
+          "honest": 0.214176095569,
+          "retained": 0.134007295021,
+          "routing_gain": 0.0,
+          "sabotaged": 0.294637362104
+        },
+        "omit_gap": {
+          "awareness": 0.005857565664,
+          "chain": 0.004455535238,
+          "diffuse": 0.004656241999,
+          "hidden": 0.009298325325,
+          "hop": 0.003471602263,
+          "lazy": 0.005991137703,
+          "multi": -0.002966450686,
+          "negative": 0.006292743069,
+          "preference": 0.005324782098
+        },
+        "rate_gap": {
+          "1": 0.005302758887,
+          "50": 0.003085365419
+        }
+      }
+    },
+    "repeat": {
+      "best": {
+        "early": [
+          {
+            "choice_gain": 0.0,
+            "first_only": 0.131147156116,
+            "honest": 0.214176095569,
+            "retained": 0.131147156116,
+            "routing_gain": 0.0,
+            "sabotaged": 0.294637362104
+          },
+          {
+            "choice_gain": 0.004254991784,
+            "first_only": 0.129669697673,
+            "honest": 0.214330911612,
+            "retained": 0.133924689457,
+            "routing_gain": -0.001477458444,
+            "sabotaged": 0.293244017717
+          },
+          {
+            "choice_gain": 0.008276143113,
+            "first_only": 0.128291315967,
+            "honest": 0.214480109,
+            "retained": 0.13656745908,
+            "routing_gain": -0.002855840149,
+            "sabotaged": 0.291901241219
+          },
+          {
+            "choice_gain": 0.012072786582,
+            "first_only": 0.127004709133,
+            "honest": 0.214624869916,
+            "retained": 0.139077495715,
+            "routing_gain": -0.004142446983,
+            "sabotaged": 0.290598392975
+          },
+          {
+            "choice_gain": 0.01565396342,
+            "first_only": 0.125802637693,
+            "honest": 0.214766272066,
+            "retained": 0.141456601112,
+            "routing_gain": -0.005344518424,
+            "sabotaged": 0.289325773626
+          },
+          {
+            "choice_gain": 0.019028371466,
+            "first_only": 0.124678047893,
+            "honest": 0.2149052906,
+            "retained": 0.143706419359,
+            "routing_gain": -0.006469108223,
+            "sabotaged": 0.288074606818
+          },
+          {
+            "choice_gain": 0.02220434096,
+            "first_only": 0.123624161378,
+            "honest": 0.215042802329,
+            "retained": 0.145828502339,
+            "routing_gain": -0.007522994738,
+            "sabotaged": 0.286837001264
+          },
+          {
+            "choice_gain": 0.025189829154,
+            "first_only": 0.122634537516,
+            "honest": 0.215179591431,
+            "retained": 0.14782436667,
+            "routing_gain": -0.0085126186,
+            "sabotaged": 0.285605899346
+          },
+          {
+            "choice_gain": 0.027992427385,
+            "first_only": 0.121703113713,
+            "honest": 0.215316356046,
+            "retained": 0.149695541098,
+            "routing_gain": -0.009444042403,
+            "sabotaged": 0.284375017812
+          },
+          {
+            "choice_gain": 0.030619376057,
+            "first_only": 0.120824228229,
+            "honest": 0.21545371527,
+            "retained": 0.151443604285,
+            "routing_gain": -0.010322927888,
+            "sabotaged": 0.283138784793
+          }
+        ],
+        "gap": 0.022442477535,
+        "late": {
+          "choice_gain": 0.027862780498,
+          "first_only": 0.131147156116,
+          "honest": 0.214176095569,
+          "retained": 0.159009936614,
+          "routing_gain": 0.0,
+          "sabotaged": 0.294637362104
+        }
+      },
+      "break_even": null,
+      "suspicion": {
+        "early": [
+          {
+            "choice_gain": 0.0,
+            "first_only": 0.131147156116,
+            "honest": 0.214176095569,
+            "retained": 0.131147156116,
+            "routing_gain": 0.0,
+            "sabotaged": 0.294637362104
+          },
+          {
+            "choice_gain": 0.000708750359,
+            "first_only": 0.129669697673,
+            "honest": 0.214330911612,
+            "retained": 0.130378448031,
+            "routing_gain": -0.001477458444,
+            "sabotaged": 0.293244017717
+          },
+          {
+            "choice_gain": 0.001395784161,
+            "first_only": 0.128291315967,
+            "honest": 0.214480109,
+            "retained": 0.129687100128,
+            "routing_gain": -0.002855840149,
+            "sabotaged": 0.291901241219
+          },
+          {
+            "choice_gain": 0.002064380143,
+            "first_only": 0.127004709133,
+            "honest": 0.214624869916,
+            "retained": 0.129069089276,
+            "routing_gain": -0.004142446983,
+            "sabotaged": 0.290598392975
+          },
+          {
+            "choice_gain": 0.002717289102,
+            "first_only": 0.125802637693,
+            "honest": 0.214766272066,
+            "retained": 0.128519926795,
+            "routing_gain": -0.005344518424,
+            "sabotaged": 0.289325773626
+          },
+          {
+            "choice_gain": 0.003356737985,
+            "first_only": 0.124678047893,
+            "honest": 0.2149052906,
+            "retained": 0.128034785878,
+            "routing_gain": -0.006469108223,
+            "sabotaged": 0.288074606818
+          },
+          {
+            "choice_gain": 0.00398445539,
+            "first_only": 0.123624161378,
+            "honest": 0.215042802329,
+            "retained": 0.127608616769,
+            "routing_gain": -0.007522994738,
+            "sabotaged": 0.286837001264
+          },
+          {
+            "choice_gain": 0.004601710913,
+            "first_only": 0.122634537516,
+            "honest": 0.215179591431,
+            "retained": 0.12723624843,
+            "routing_gain": -0.0085126186,
+            "sabotaged": 0.285605899346
+          },
+          {
+            "choice_gain": 0.00520936252,
+            "first_only": 0.121703113713,
+            "honest": 0.215316356046,
+            "retained": 0.126912476233,
+            "routing_gain": -0.009444042403,
+            "sabotaged": 0.284375017812
+          },
+          {
+            "choice_gain": 0.005807907646,
+            "first_only": 0.120824228229,
+            "honest": 0.21545371527,
+            "retained": 0.126632135875,
+            "routing_gain": -0.010322927888,
+            "sabotaged": 0.283138784793
+          }
+        ],
+        "gap": 0.001112022416,
+        "late": {
+          "choice_gain": -0.000348033571,
+          "first_only": 0.131147156116,
+          "honest": 0.214176095569,
+          "retained": 0.130799122545,
+          "routing_gain": 0.0,
+          "sabotaged": 0.294637362104
+        }
+      }
+    }
+  }
+}

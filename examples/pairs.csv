@@ -1,0 +1,7 @@
+case_id,score_a,score_b,proposal_a,proposal_b
+split,94,84,Split the rows by participant before fitting.,Use a larger batch size.
+units,68,87,Revisit the plot scales.,Convert cents to dollars only after the unit change.
+loss,87,72,Report missing records.,Show worst-case and best-case bounds including missing records.
+baseline,42,79,Measure the comparison on the same sample.,Round accuracy to three decimals.
+audit,12,11,Test a different reporting format.,Recheck the unchanged result.
+scorer,99,27,Count unparseable responses as errors.,Track which responses were not parsed.

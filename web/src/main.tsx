@@ -12,13 +12,17 @@ import {
   exportRun,
   fromLink,
   project,
+  pages,
   sections,
+  saveFile,
   toLink,
   useAnalysis,
   type Config,
   type Context,
   type Section,
 } from './settings'
+import { Timing } from './Timing'
+import { compareTiming, readTiming, timingLink } from './timing'
 import { Lab } from './Lab'
 import { Cases } from './Cases'
 import { Queue } from './Queue'
@@ -58,6 +62,7 @@ function Logo() {
 }
 const descriptions = {
   lab: 'How much fix credit survives when you can only review a fraction of cases?',
+  timing: 'With 11 reports and two review slots, when should a project get a second audit?',
   cases: 'Trace a paper’s score to the two reports that produced it.',
   queue: 'Choose how many cases to open. Inspect each proposal and record a decision.',
   method: 'How the benchmark, paired replay and review queue fit together.',
@@ -66,6 +71,11 @@ const titles = {
   lab: (
     <>
       Review <em>budget</em>
+    </>
+  ),
+  timing: (
+    <>
+      Second <em>opinions</em>
     </>
   ),
   cases: (
@@ -86,8 +96,11 @@ const titles = {
 }
 const initial = fromLink(location.hash)
 function App() {
+  const [timing, setTiming] = useState(() => readTiming(location.hash))
   const [section, navigate] = useState<Section>(initial.section)
-  const [config, configure] = useState(initial.config)
+  const [config, configure] = useState(
+    initial.section === 'timing' ? fromLink('').config : initial.config,
+  )
   const [study, replace] = useState(benchmark)
   const [focus, select] = useState(() => focusFromLink(location.hash))
   const [upload, show] = useState(false)
@@ -120,13 +133,18 @@ function App() {
   useEffect(() => {
     document.title = sections[section] + ' · Audit Pairs'
     if (location.protocol !== 'file:') {
-      history.replaceState(null, '', toLink(section, config, study.builtin, focus))
+      history.replaceState(
+        null,
+        '',
+        section === 'timing' ? timingLink(timing) : toLink(section, config, study.builtin, focus),
+      )
     }
-  }, [section, config, study, focus])
+  }, [section, config, study, focus, timing])
   useEffect(() => {
     function switchView() {
       const { config, section } = fromLink(location.hash)
-      if (study.builtin) {
+      if (section === 'timing') setTiming(readTiming(location.hash))
+      else if (study.builtin) {
         configure(config)
         select(focusFromLink(location.hash))
       }
@@ -164,8 +182,16 @@ function App() {
           </button>
           <nav aria-label="Workspace">
             {(Object.keys(sections) as Section[]).map((s) => (
-              <button key={s} aria-current={section === s ? 'page' : undefined} onClick={() => go(s)}>
-                {sections[s]}
+              <button
+                key={s}
+                aria-label={sections[s]}
+                aria-current={section === s ? 'page' : undefined}
+                onClick={() => go(s)}
+              >
+                <span className="long-label">{sections[s]}</span>
+                <span className="short-label">
+                  {s === 'queue' ? 'Queue' : s === 'cases' ? 'Explorer' : sections[s]}
+                </span>
               </button>
             ))}
           </nav>
@@ -181,9 +207,9 @@ function App() {
             <h1>{titles[section]}</h1>
             <p>{descriptions[section]}</p>
           </div>
-          {isStudy && (
+          {(isStudy || section === 'timing') && (
             <div className="actions">
-              {study.builtin && location.protocol !== 'file:' && (
+              {(study.builtin || section === 'timing') && location.protocol !== 'file:' && (
                 <button
                   className="button icon"
                   title="Copy scenario link"
@@ -193,21 +219,46 @@ function App() {
                   {copied ? <Check size={16} /> : <Link2 size={16} />}
                 </button>
               )}
-              <button className="button" onClick={() => show(true)}>
-                <FileUp size={16} />
-                Import scores
-              </button>
-              <button
-                className="button primary"
-                onClick={() =>
-                  exportRun(study, config, [a, b], section === 'cases' ? focus : undefined).catch(() =>
-                    message('Run export requires HTTPS or the offline file.'),
-                  )
-                }
-              >
-                <Download size={16} />
-                Export run
-              </button>
+              {section === 'timing' ? (
+                <button
+                  className="button primary"
+                  onClick={() =>
+                    saveFile(
+                      'audit-pairs-timing.json',
+                      JSON.stringify(
+                        {
+                          data: project + '/blob/main/results/timing.json',
+                          units: 'All rates, credit and gaps are fractions. recover is a percent.',
+                          ...compareTiming(timing),
+                        },
+                        null,
+                        2,
+                      ) + '\n',
+                      'application/json',
+                    )
+                  }
+                >
+                  <Download size={16} /> Export comparison
+                </button>
+              ) : (
+                <>
+                  <button className="button" onClick={() => show(true)}>
+                    <FileUp size={16} />
+                    Import scores
+                  </button>
+                  <button
+                    className="button primary"
+                    onClick={() =>
+                      exportRun(study, config, [a, b], section === 'cases' ? focus : undefined).catch(
+                        () => message('Run export requires HTTPS or the offline file.'),
+                      )
+                    }
+                  >
+                    <Download size={16} />
+                    Export run
+                  </button>
+                </>
+              )}
             </div>
           )}
         </div>
@@ -237,6 +288,7 @@ function App() {
             )}
           </div>
         )}
+        {section === 'timing' && <Timing config={timing} change={setTiming} />}
         {section === 'lab' && (
           <Lab
             {...context}
@@ -284,13 +336,15 @@ function App() {
                 Offline copy <Download size={13} />
               </a>
             )}
-            <a href={project + '/blob/main/results/report.md'}>
-              Research notes <ArrowUpRight size={13} />
+            <a href={pages + 'brief.pdf'} target="_blank" rel="noreferrer">
+              Research brief (PDF) <ArrowUpRight size={13} />
             </a>
           </div>
         </div>
       </footer>
-      {upload && <ScoreImport use={(v) => use(v)} cancel={() => show(false)} />}
+      {upload && (
+        <ScoreImport reader={config.select === 'text'} use={(v) => use(v)} cancel={() => show(false)} />
+      )}
     </>
   )
 }

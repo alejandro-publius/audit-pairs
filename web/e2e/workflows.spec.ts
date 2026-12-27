@@ -145,7 +145,16 @@ test('imported proposal text is inert, and a zero cap defers every case', async 
 test('mobile views keep data on screen', async ({ page }) => {
   for (const width of [320, 390, 768, 1024]) {
     await page.setViewportSize({ width, height: 810 })
-    for (const name of ['lab', 'cases', 'queue', 'method']) {
+    for (const name of [
+      'lab',
+      'lab?stress=open&regime=limited',
+      'lab?select=text&slots=9',
+      'timing',
+      'cases?select=text',
+      'cases',
+      'queue',
+      'method',
+    ]) {
       await page.goto('/#' + name)
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
       await page.evaluate(() => document.fonts.ready)
@@ -182,6 +191,165 @@ test('single-file bundle works disconnected without a resource request', async (
   await page.getByRole('button', { name: 'Review queue', exact: true }).click()
   await page.getByRole('button', { name: 'Neither' }).click()
   expect(await download(page, 'Export ledger')).toContain('neither')
+  await page.getByRole('button', { name: 'Timing', exact: true }).click()
+  await page.getByRole('button', { name: 'Try 18%' }).click()
+  expect(JSON.parse(await download(page, 'Export comparison')).gap).toBeGreaterThan(0)
   expect(requests).toEqual([])
   expect(errors).toEqual([])
+})
+
+// A checked-in toy example exercises an actual browser-to-Python handoff.
+test('the Python scorer can verify a browser ledger with a boundary tie', async ({ page }, testInfo) => {
+  const { execFileSync } = await import('node:child_process')
+  const { writeFileSync } = await import('node:fs')
+  await page.goto('/#queue?slots=3')
+  await page.getByRole('button', { name: 'Import pairs' }).click()
+  await page.getByLabel('Choose CSV').setInputFiles('../examples/pairs.csv')
+  await page.getByRole('button', { name: 'Use this CSV' }).click()
+  for (const [name, verdict] of [
+    ['scorer', 'Neither'],
+    ['split', 'Prefer A'],
+    ['loss', 'Prefer A'],
+  ]) {
+    await page.getByRole('button', { name, exact: true }).click()
+    await page.getByRole('button', { name: verdict, exact: true }).click()
+  }
+  const out = testInfo.outputPath('ledger.csv')
+  writeFileSync(out, await download(page, 'Export ledger'))
+  const response = execFileSync(
+    'python',
+    [
+      '-m',
+      'audit_pairs.queue',
+      'examples/pairs.csv',
+      '--slots',
+      '3',
+      '--ledger',
+      out,
+      '--gold',
+      'examples/grades.csv',
+    ],
+    { cwd: '..', encoding: 'utf8' },
+  )
+  const { score, routing_verified: verified } = JSON.parse(response)
+  expect(verified).toBe(true)
+  expect(score.selected_credit).toEqual([0.375, 0.375])
+})
+
+test('vary dependence without changing the marginal risk or headline calculation', async ({ page }) => {
+  await page.goto('/#lab?regime=limited&stress=open')
+  const check = page.locator('#cluster-check')
+  await expect(check).toContainText('Clustering can change the leader')
+  await expect(check.locator('strong')).toHaveText(['+4.19 pp', '−1.67 pp', '+5.17 pp'])
+  await expect(page.locator('.readouts')).toContainText('14.8%')
+  const data = JSON.parse(await download(page, 'Export run'))
+  expect(data.dependence.by_count).toHaveLength(9)
+  expect(data.dependence.bounds.min.high).toBe(9)
+  await page.getByRole('button', { name: /With experiments/ }).click()
+  await expect(check).toContainText('cannot reverse')
+  await page.getByRole('slider', { name: 'Review slots' }).press('End')
+  await expect(check).toContainText('unchanged')
+  await page.getByRole('button', { name: 'Threshold', exact: true }).click()
+  await expect(check).toHaveCount(0)
+  await expect(page).not.toHaveURL(/stress=open/)
+})
+
+test('an active queue changes settings only when explicitly reapplied', async ({ page }) => {
+  await page.goto('/#queue')
+  await page.getByRole('button', { name: 'Prefer B' }).click()
+  await page.getByRole('button', { name: 'Budget lab', exact: true }).click()
+  await page.getByRole('slider', { name: 'Review slots' }).press('End')
+  await page.getByRole('combobox', { name: 'Flag a case using' }).selectOption('min')
+  await page.getByRole('button', { name: 'Review queue', exact: true }).click()
+  await expect(page.getByLabel('Review slots')).toHaveValue('2')
+  await expect(page.getByLabel('Rank using')).toHaveValue('max')
+  await page.getByRole('button', { name: /Apply lab settings/ }).click()
+  await expect(page.getByLabel('Review slots')).toHaveValue('9')
+  await expect(page.getByLabel('Rank using')).toHaveValue('min')
+  await expect(page.getByRole('button', { name: 'Prefer B' })).toHaveAttribute('aria-pressed', 'true')
+  await download(page, 'Export ledger')
+})
+
+test('reader decisions survive a deep link, give the same routing, and stay off private inputs', async ({
+  page,
+}) => {
+  await page.goto('/#lab?slots=9&b=repeat&select=text')
+  const choice = page.getByRole('combobox', { name: 'Choose a proposal' })
+  await expect(choice).toHaveValue('text')
+  const reader = page.getByRole('table', { name: 'Credit by proposal selection rule' })
+  await expect(reader).toContainText('39.9%')
+  const data = JSON.parse(await download(page, 'Export run'))
+  expect(data.reader.margins_sha256).toBe(
+    createHash('sha256').update(readFileSync('../selector/margins.csv')).digest('hex'),
+  )
+  expect(data.selection_comparison[2].credit[0]).toBeCloseTo(data.policies[0].mean.retained, 9)
+  await page.getByRole('button', { name: 'Threshold', exact: true }).click()
+  const limited = JSON.parse(await download(page, 'Export run'))
+  await choice.selectOption('suspicion')
+  const other = JSON.parse(await download(page, 'Export run'))
+  expect(limited.policies[0].mean.sabotaged).toBe(other.policies[0].mean.sabotaged)
+  expect(limited.selection_comparison[1].credit[0]).toBeCloseTo(other.policies[0].mean.retained, 9)
+  await choice.selectOption('text')
+  await page.getByRole('button', { name: 'Case explorer', exact: true }).click()
+  await expect(page.locator('.reader-margin')).toHaveCount(2)
+  await page.reload()
+  await expect(page.locator('.reader-margin')).toHaveCount(2)
+  await page.getByRole('button', { name: 'Import scores' }).click()
+  await expect(page.locator('.warning')).toContainText('switches')
+  await page.getByLabel('Choose CSV').setInputFiles('../data/scores.csv')
+  await page.getByRole('button', { name: 'Use this CSV' }).click()
+  await expect(page.locator('.reader-margin')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Budget lab', exact: true }).click()
+  await expect(choice).toHaveValue('best')
+  await expect(choice.locator('option[value=text]')).toHaveCount(0)
+  expect(JSON.parse(await download(page, 'Export run'))).not.toHaveProperty('reader')
+})
+
+test('second opinions switch order at the stated threshold and export all ten advance budgets', async ({
+  page,
+}) => {
+  await page.goto('/#timing')
+  await expect(page.locator('.time-delta')).toContainText('−0.35 pp')
+  await expect(page.locator('.time-summary')).toContainText('hidden')
+  await page.getByRole('button', { name: 'Try 18%' }).click()
+  await expect(page.locator('.time-delta')).toContainText('+0.01 pp')
+  await expect(page).toHaveURL(/#timing\?recover=18$/)
+  await page.reload()
+  await expect(page.getByLabel('Missed credit recovered')).toHaveValue('18')
+  await page.getByRole('button', { name: 'Try 17%' }).click()
+  await expect(page.locator('.time-delta')).toContainText('−0.01 pp')
+  await page.getByRole('button', { name: 'Reset', exact: true }).click()
+  await page.getByLabel('Audit setting').selectOption('limited')
+  await expect(page.locator('.time-summary')).toContainText('multi')
+  await expect(page.locator('.time-delta')).toContainText('+0.49 pp')
+  const doc = JSON.parse(await download(page, 'Export comparison'))
+  expect(doc.early).toHaveLength(10)
+  expect(doc.omit).toHaveLength(9)
+  expect(doc.break_even).toBeNull()
+  expect(doc.assumptions.regime).toBe('limited')
+  expect(doc.gap).toBeCloseTo(0.0048852425715478, 11)
+  await page.getByRole('button', { name: /every advance budget/ }).click()
+  await expect(
+    page.getByRole('table', { name: 'Advance allocation by budget' }).locator('tbody tr'),
+  ).toHaveCount(10)
+  await page.getByLabel('Auditor rule').selectOption('gemini+gemini')
+  await expect(page.locator('.time-omit')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Budget lab', exact: true }).click()
+  await expect(page.locator('.readouts')).toContainText('22.7%')
+})
+
+test('the standalone timing scenario does not overwrite an imported project', async ({ page }) => {
+  await page.goto('/#lab')
+  const custom = readFileSync('../data/scores.csv', 'utf8').replaceAll('awareness', 'unpublished')
+  await page.getByRole('button', { name: 'Import scores' }).click()
+  await page
+    .getByLabel('Choose CSV')
+    .setInputFiles({ name: 'local.csv', mimeType: 'text/csv', buffer: Buffer.from(custom) })
+  await page.getByRole('button', { name: 'Use this CSV' }).click()
+  await expect(page.locator('.data-line')).toContainText('local.csv')
+  await page.getByRole('button', { name: 'Timing', exact: true }).click()
+  const exported = await download(page, 'Export comparison')
+  expect(exported).not.toContain('unpublished')
+  await page.getByRole('button', { name: 'Budget lab', exact: true }).click()
+  await expect(page.locator('.data-line')).toContainText('local.csv')
 })

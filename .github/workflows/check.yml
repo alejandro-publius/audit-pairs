@@ -23,6 +23,9 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python -m unittest discover -v
       - run: python -m audit_pairs --check
+      - run: python -m audit_pairs.dependence --check
+      - run: python -m selector --check
+      - run: python -m audit_pairs.timing --check
 
   lab:
     runs-on: ubuntu-latest
@@ -50,6 +53,7 @@ jobs:
           npm test
           npm run build
           npx playwright install --with-deps chromium
+          npm run brief
           npm run ui
       - name: Package the static application
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

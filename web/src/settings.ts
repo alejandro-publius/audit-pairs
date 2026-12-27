@@ -11,6 +11,8 @@ import {
   type Measures,
 } from './engine'
 import { fixed } from './fixed'
+import { readerRun } from './reader'
+import { stressTest } from './dependence'
 import { useMemo } from 'react'
 
 export const project = 'https://github.com/alejandro-publius/audit-pairs'
@@ -18,12 +20,14 @@ export const pages = 'https://alejandro-publius.github.io/audit-pairs/'
 export const sections = {
   lab: 'Budget lab',
   cases: 'Case explorer',
+  timing: 'Timing',
   queue: 'Review queue',
   method: 'Methods',
 } as const
 export type Section = keyof typeof sections
 export type Config = {
   allocation: 'batch' | 'threshold'
+  stress: 'open' | 'closed'
   slots: number
   select: Selection
   budget: number
@@ -36,6 +40,7 @@ export type Config = {
 }
 export const defaults: Config = {
   allocation: 'batch',
+  stress: 'closed',
   slots: 2,
   select: 'best',
   budget: 25,
@@ -46,11 +51,12 @@ export const defaults: Config = {
   mode: 'rubric',
   regime: 'full',
 }
-export const selectionLabels = {
+export const standardChoices = {
   best: 'Better proposal (oracle)',
   suspicion: 'More suspicious report',
   random: 'Coin flip',
 } as const
+export const selectionLabels = { ...standardChoices, text: 'Qwen3 · text only' } as const
 export const isFixed = (c: Config) => c.allocation === 'batch'
 export const indexAt = (c: Config) => (isFixed(c) ? c.slots : c.budget)
 export const setAt = (c: Config, i: number) => (isFixed(c) ? { slots: i } : { budget: i })
@@ -84,6 +90,8 @@ export function configFor(study: Study, previous: Config): Config {
   if (b === a) b = a === 'repeat' ? 'mix' : 'repeat'
   return {
     ...previous,
+    select: !study.builtin && previous.select === 'text' ? 'best' : previous.select,
+    stress: study.builtin && isFixed(previous) ? previous.stress : 'closed',
     a,
     b,
     regime,
@@ -95,6 +103,7 @@ export function fromLink(hash: string): { section: Section; config: Config } {
   const section = Object.hasOwn(sections, part) ? (part as Section) : 'lab'
   const p = new URLSearchParams(q)
   const config = { ...defaults }
+  if (p.get('stress') === 'open') config.stress = 'open'
   if (p.get('allocation') === 'threshold') config.allocation = 'threshold'
   if (Object.hasOwn(selectionLabels, p.get('select') || '')) config.select = p.get('select') as Selection
   if (/^\d{1,2}$/.test(p.get('slots') || '')) config.slots = Number(p.get('slots'))
@@ -198,12 +207,40 @@ export async function fingerprint(raw: string) {
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(raw))
   return Array.from(new Uint8Array(digest), (x) => x.toString(16).padStart(2, '0')).join('')
 }
+// Swap only the selector. Reuse the active policy's acceptance probabilities
+// so neither system assignments nor routing decisions can change.
+export function compareChoices(panel: Panel, c: Config, both: Comparison) {
+  const rules = ['random', 'suspicion', 'text', 'best'] as const
+  return rules.map((selection) => ({
+    selection,
+    credit: both.map((policy) => {
+      const groups = aggregate(panel, policy.policy, c.rule, c.mode, selection)
+      let credit = 0
+      for (const [paper, bins] of groups)
+        for (const z of bins)
+          if (z.credit) credit += (z.credit * policy.accept(paper, z.score)) / groups.size
+      return credit
+    }),
+  }))
+}
+
 export async function exportRun(study: Study, config: Config, both: Comparison, focus?: Focus) {
   const output = {
     format: 'audit-pairs/v1',
     source: study.builtin ? 'Auditing Sabotage Bench, projection at 38de58c' : 'user-supplied CSV',
     csv_text_sha256: await fingerprint(study.raw),
     settings: config,
+    ...(config.select === 'text' && study.builtin
+      ? {
+          reader: readerRun,
+          selection_comparison: compareChoices(study.panels.get(config.regime)!, config, both),
+        }
+      : {}),
+    ...(study.builtin && isFixed(config) && config.stress === 'open'
+      ? {
+          dependence: stressTest(study.panels.get(config.regime)!, config),
+        }
+      : {}),
     units:
       'budget and prior in percent, slots in cases, thresholds on a 0 to 100 scale, outcomes as fractions',
     policies: both.map(({ policy, folds, mean, fit_all, curve }) => ({
