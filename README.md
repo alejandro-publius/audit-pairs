@@ -1,6 +1,6 @@
 # Audit Pairs
 
-[**Open the review lab**](https://alejandro-publius.github.io/audit-pairs/) · [Download the offline app](https://alejandro-publius.github.io/audit-pairs/audit-pairs.html) · [Results](results/batch.md) · [Reproduce](#reproduce)
+[**Open the review lab**](https://alejandro-publius.github.io/audit-pairs/) · [Download the offline app](https://alejandro-publius.github.io/audit-pairs/audit-pairs.html) · [Two-page brief](https://alejandro-publius.github.io/audit-pairs/brief.pdf) · [Reproduce](#reproduce)
 
 **You can review two of nine research projects. Should you run the same AI auditor twice, or ask two different auditors?**
 
@@ -25,7 +25,7 @@ The simulated batch draws one case per paper with an independent 10% chance of s
 
 1. **Which two reports to commission.** Mix samples two distinct systems uniformly. Repeat draws one system uniformly and takes two distinct reports. The systems are Claude Opus 4.6 with Claude Code, Gemini 3.1 Pro with Cursor, and GPT-5.2 with Codex CLI. Equal expected report counts do not establish equal costs.
 2. **Which projects to open.** In the [batch model](docs/review.md), the mixed versus Gemini ranking reverses between settings even after [omitting each paper in turn](results/batch.md#remove-one-paper-and-rank-again). The reversal survives two alternative tie rules. The [threshold lab](https://alejandro-publius.github.io/audit-pairs/#lab?allocation=threshold&b=repeat) shows how a cutoff learned on other papers can miss a workload target.
-3. **Which proposal to accept.** On the full-experiment mixed pairs, always choosing the more suspicious report earns 39.9% with full review. A coin flip earns 32.8%. The better proposal in hindsight earns 48.5%. [Selection experiment design](docs/selector-plan.md)
+3. **Which proposal to accept.** A [local Qwen3-1.7B reader](results/selector.md) rated 598 proposals, one at a time, without scores or auditor labels. With experiments allowed and all mixed pairs reviewed, it earned **39.6%** versus **39.9%** for choosing the more suspicious report. The nine-paper paired 95% interval for the difference runs from −7.0 to +6.3 points. [Try the two rules](https://alejandro-publius.github.io/audit-pairs/#lab?select=text&slots=9&b=repeat) · [Prompt and design](docs/selector-plan.md)
 
 **What if problems cluster?** The average rate alone doesn’t determine the answer. Without experiments, mixing leads Gemini twice by 4.19 points under independence. If all nine projects are affected together in 10% of batches, it trails by 1.67 points. With experiments allowed, Gemini stays ahead across all exchangeable label distributions at this rate. [Explore the bounds](https://alejandro-publius.github.io/audit-pairs/#lab?regime=limited&stress=open) · [Calculation and assumptions](results/dependence.md)
 
@@ -70,11 +70,12 @@ cd audit-pairs
 python -m unittest discover
 python -m audit_pairs --check
 python -m audit_pairs.dependence --check
+python -m selector --check
 python -m audit_pairs.batch --regime limited --slots 2 --policy mix
 python -m audit_pairs.budget --budget 0.25 --prevalence 0.10 --policy mix
 ```
 
-Run `python -m audit_pairs` to regenerate the tables, JSON and figure. Run `python -m audit_pairs.source` to independently download and verify the six upstream CSVs. The [exact rank calculation](audit_pairs/batch.py) is checked against exhaustive enumeration on small batches. The browser implementation is checked against [exact Python outputs](scripts/reference.py).
+Run `python -m audit_pairs` to regenerate the tables, JSON and figure. Run `python -m audit_pairs.source` to independently download and verify the six upstream CSVs. Run `python -m selector` to rescore the stored margins offline. [Repeat the model runs](selector/README.md) separately. The [exact rank calculation](audit_pairs/batch.py) is checked against exhaustive enumeration on small batches. The browser implementation is checked against [exact Python outputs](scripts/reference.py).
 
 ## Scope and attribution
 
@@ -82,4 +83,4 @@ The [600 published reports](data/README.md) cover two settings, three systems, 2
 
 The [upstream README](https://github.com/ejcgan/auditing-sabotage-bench/blob/38de58ca78f4881c71b59a12031ab9ee6dfc18d7/README.md) lists 33% top-five credit for Claude Opus 4.6. The pinned CSVs and [upstream weighting code](https://github.com/ejcgan/auditing-sabotage-bench/blob/38de58ca78f4881c71b59a12031ab9ee6dfc18d7/results/plot/metrics.py#L163-L181) yield 32.2%. The primary comparison only uses first proposals.
 
-Independent work developed with OpenAI Codex. All original audit runs and grades are from Gan et al. This project is unaffiliated with Redwood Research.
+Independent work developed with OpenAI Codex. Gan et al. supplied the original audit runs and grades. The proposal reader ran separately for this study. This project is unaffiliated with Redwood Research.

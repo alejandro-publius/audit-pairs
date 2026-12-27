@@ -19,10 +19,19 @@ The two engines use different implementations. The Python reference uses exact f
 npm test
 npm run build
 npx playwright install --with-deps chromium
+npm run brief
 npm run ui
 ~~~
 
 The test suite opens the site and the standalone file, exercises keyboard controls, checks mobile layout, validates imports and exports, and scans the four main views with axe. CI opens the HTML directly from disk with networking disabled. On managed systems where Chromium blocks file URLs, set AUDIT_PAIRS_MANAGED=1 to serve identical bytes through an in-memory Playwright route. AUDIT_PAIRS_CHROMIUM selects a system Chromium executable.
+
+The build writes the site, a self-contained `audit-pairs.html` and a separate `practice.html` into `dist/`. After the build, `npm run brief` uses Chromium and the same result tables to generate the [two-page research note](https://alejandro-publius.github.io/audit-pairs/brief.pdf) as `dist/brief.pdf`. This step checks that both pages fit.
+
+## Choosing a proposal
+
+[Text reader](https://alejandro-publius.github.io/audit-pairs/#lab?select=text&slots=9&b=repeat) uses the precomputed [Qwen3-1.7B margins](../selector/margins.csv) joined to each benchmark trial by [source row](../data/report_index.csv). The reader compares proposals only after a case has been routed to review. Changing the selector leaves the queue and review probabilities unchanged. The case explorer shows the preference for an individual draw. Export a run to record the rule and its effect on retained credit.
+
+Only the built-in reports have reader scores. Importing another dataset turns off this option, even if the user supplies the same paper names. No weights or proposal text are bundled with the lab.
 
 ## When problems cluster
 

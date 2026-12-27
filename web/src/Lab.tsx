@@ -1,9 +1,62 @@
 import { useState } from 'react'
 import { ArrowUpDown, ArrowRight, ChevronRight, Info, ClipboardList } from 'lucide-react'
-import { isFixed, type Context, pp, pct, number } from './settings'
+import { isFixed, type Context, pp, pct, number, compareChoices, project } from './settings'
 import { Chart } from './Chart'
 import { Dependence } from './Dependence'
 import { Controls } from './Controls'
+
+function TextSelection({ panel, config, both }: Context) {
+  const rows = compareChoices(panel, config, both)
+  const labels = {
+    best: 'Best in hindsight',
+    text: 'Qwen3-1.7B',
+    random: 'Coin flip',
+    suspicion: 'Higher suspicion',
+  }
+  return (
+    <section className="panel reader">
+      <div className="panel-head">
+        <h2>Choosing one proposal</h2>
+        <a href={project + '/blob/main/results/selector.md'} target="_blank" rel="noreferrer">
+          Experiment notes
+        </a>
+      </div>
+      <p className="caption">
+        Keep the cases and reviewers’ workload fixed. Only the rule for choosing a fix changes.
+      </p>
+      <div className="table-box">
+        <table aria-label="Credit by proposal selection rule">
+          <thead>
+            <tr>
+              <th>Choice</th>
+              <th className="a">A</th>
+              <th className="b">B</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map(({ selection, credit }) => (
+              <tr key={selection} className={selection === 'text' ? 'picked' : ''}>
+                <th>{labels[selection]}</th>
+                <td>{pct(credit[0])}</td>
+                <td>{pct(credit[1])}</td>
+              </tr>
+            ))}
+            <tr className="reader-gap">
+              <th>Qwen − suspicion</th>
+              {[0, 1].map((i) => (
+                <td key={i}>{pp(rows[2].credit[i] - rows[1].credit[i])}</td>
+              ))}
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p className="caption">
+        Each proposal was rated alone, without grades or suspicion scores. This view replays saved
+        ratings. No model runs in your browser.
+      </p>
+    </section>
+  )
+}
 
 function Metrics({ both, panel, config }: Context) {
   return (
@@ -233,6 +286,7 @@ export function Lab({
         <Controls {...ctx} />
         <div className="stack charts">
           <Chart {...ctx} />
+          {ctx.config.select === 'text' && ctx.study.builtin && <TextSelection {...ctx} />}
           <Metrics {...ctx} />
           {ctx.study.builtin && isFixed(ctx.config) && <Dependence {...ctx} />}
         </div>

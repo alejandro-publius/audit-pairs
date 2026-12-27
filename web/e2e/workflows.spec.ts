@@ -145,7 +145,15 @@ test('imported proposal text is inert, and a zero cap defers every case', async 
 test('mobile views keep data on screen', async ({ page }) => {
   for (const width of [320, 390, 768, 1024]) {
     await page.setViewportSize({ width, height: 810 })
-    for (const name of ['lab', 'lab?stress=open&regime=limited', 'cases', 'queue', 'method']) {
+    for (const name of [
+      'lab',
+      'lab?stress=open&regime=limited',
+      'lab?select=text&slots=9',
+      'cases?select=text',
+      'cases',
+      'queue',
+      'method',
+    ]) {
       await page.goto('/#' + name)
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
       await page.evaluate(() => document.fonts.ready)
@@ -256,4 +264,39 @@ test('an active queue changes settings only when explicitly reapplied', async ({
   await expect(page.getByLabel('Rank using')).toHaveValue('min')
   await expect(page.getByRole('button', { name: 'Prefer B' })).toHaveAttribute('aria-pressed', 'true')
   await download(page, 'Export ledger')
+})
+
+test('reader decisions survive a deep link, give the same routing, and stay off private inputs', async ({
+  page,
+}) => {
+  await page.goto('/#lab?slots=9&b=repeat&select=text')
+  const choice = page.getByRole('combobox', { name: 'Choose a proposal' })
+  await expect(choice).toHaveValue('text')
+  const reader = page.getByRole('table', { name: 'Credit by proposal selection rule' })
+  await expect(reader).toContainText('39.9%')
+  const data = JSON.parse(await download(page, 'Export run'))
+  expect(data.reader.margins_sha256).toBe(
+    createHash('sha256').update(readFileSync('../selector/margins.csv')).digest('hex'),
+  )
+  expect(data.selection_comparison[2].credit[0]).toBeCloseTo(data.policies[0].mean.retained, 9)
+  await page.getByRole('button', { name: 'Threshold', exact: true }).click()
+  const limited = JSON.parse(await download(page, 'Export run'))
+  await choice.selectOption('suspicion')
+  const other = JSON.parse(await download(page, 'Export run'))
+  expect(limited.policies[0].mean.sabotaged).toBe(other.policies[0].mean.sabotaged)
+  expect(limited.selection_comparison[1].credit[0]).toBeCloseTo(other.policies[0].mean.retained, 9)
+  await choice.selectOption('text')
+  await page.getByRole('button', { name: 'Case explorer', exact: true }).click()
+  await expect(page.locator('.reader-margin')).toHaveCount(2)
+  await page.reload()
+  await expect(page.locator('.reader-margin')).toHaveCount(2)
+  await page.getByRole('button', { name: 'Import scores' }).click()
+  await expect(page.locator('.warning')).toContainText('switches')
+  await page.getByLabel('Choose CSV').setInputFiles('../data/scores.csv')
+  await page.getByRole('button', { name: 'Use this CSV' }).click()
+  await expect(page.locator('.reader-margin')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Budget lab', exact: true }).click()
+  await expect(choice).toHaveValue('best')
+  await expect(choice.locator('option[value=text]')).toHaveCount(0)
+  expect(JSON.parse(await download(page, 'Export run'))).not.toHaveProperty('reader')
 })

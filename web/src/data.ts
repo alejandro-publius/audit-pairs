@@ -1,8 +1,9 @@
 import Papa from 'papaparse'
+import { attachReader } from './reader'
 import csv from '../../data/scores.csv?raw'
 
 export const cleanId = /^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,47}$/
-export type Report = { id: number; credence: number; grade: number | null }
+export type Report = { id: number; credence: number; grade: number | null; reader?: number }
 export type Case = { paper: string; variant: number; runs: Map<string, Report[]> }
 export type Panel = { systems: string[]; papers: string[]; cases: Case[]; count: number }
 export type Study = { name: string; panels: Map<string, Panel>; raw: string; builtin: boolean }
@@ -100,6 +101,7 @@ export function readStudy(raw: string, name: string, builtin = false): Study {
 }
 
 export const benchmark = readStudy(csv, 'Auditing Sabotage Bench', true)
+attachReader(benchmark)
 export const models: Record<string, string> = {
   claude: 'Claude Opus 4.6',
   gemini: 'Gemini 3.1 Pro',

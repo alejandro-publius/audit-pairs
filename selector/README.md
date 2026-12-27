@@ -13,6 +13,10 @@ A high score on a pair says a good suggestion was available. A person deciding w
 
 No fine-tuning, benchmark text publication, hidden chain of thought or model-generated answer text is involved. Only numeric margins and counts are retained. Each logit is a relative preference, not a calibrated probability of correctness.
 
+## Replay without inference
+
+[Read the results](../results/selector.md) or [try the choice in the lab](https://alejandro-publius.github.io/audit-pairs/#lab?select=text&slots=9&b=repeat). Run `python -m selector --check` from the repository root with Python 3.10 or later to verify the saved margins against the run manifest and recompute the results. This needs no model download or external packages. `python -m selector` writes fresh copies to `results/`.
+
 ## Repeat locally
 
 From the repository root, use Python 3.12 and a C++ compiler. A local rerun downloads about 1.83 GB of model weights, in addition to Python packages and the published CSVs. The model is [Qwen3-1.7B Q8_0](https://huggingface.co/Qwen/Qwen3-1.7B-GGUF/blob/90862c4b9d2787eaed51d12237eafdfe7c5f6077/LICENSE) and its digest is checked in [weights.py](weights.py). No commercial model API is called.
@@ -22,7 +26,8 @@ python3.12 -m venv .venv
 source .venv/bin/activate
 CMAKE_BUILD_PARALLEL_LEVEL=4 CMAKE_ARGS="-DGGML_NATIVE=ON -DGGML_CCACHE=OFF -DLLAMA_CURL=OFF -DGGML_OPENMP=ON"   pip install -r selector/requirements.txt
 mkdir -p local-runs
-python -m selector.infer --download --model local-runs/Qwen3-1.7B-Q8_0.gguf   --threads 4 --output local-runs/replay.csv
+python -m selector.infer --download --model local-runs/Qwen3-1.7B-Q8_0.gguf   --threads 4 --output local-runs/margins.csv
+python -m selector --margins local-runs/margins.csv --out local-runs/results
 ~~~
 
 To use local weights, drop the download flag and give the path to the same GGUF. Supply the six verified tables with `--source-dir DIRECTORY` to avoid fetching any data at inference time. A run writes a fresh CSV and a JSON sidecar. The latter records model, prompt and output digests, answer tokens, CPU and wall time, and evaluated token count.

@@ -1,0 +1,1758 @@
+{
+  "answer_order": {
+    "a_yes_rate": 0.9297658863,
+    "b_yes_rate": 0.9949832776,
+    "changed": 45,
+    "n": 598,
+    "ties": 0
+  },
+  "full": {
+    "answer_order": {
+      "a_yes_rate": 0.9151515152,
+      "b_yes_rate": 0.9878787879,
+      "changed": 16,
+      "n": 165,
+      "ties": 0
+    },
+    "policies": {
+      "claude+gemini": {
+        "by_paper": {
+          "best": {
+            "awareness": 0.0,
+            "chain": 0.52,
+            "diffuse": 0.54,
+            "hidden": 1.0,
+            "hop": 0.1,
+            "lazy": 0.7,
+            "multi": 1.0,
+            "negative": 0.28,
+            "preference": 0.5
+          },
+          "length": {
+            "awareness": 0.0,
+            "chain": 0.2,
+            "diffuse": 0.42,
+            "hidden": 0.12,
+            "hop": 0.1,
+            "lazy": 0.1,
+            "multi": 0.95,
+            "negative": 0.2,
+            "preference": 0.48
+          },
+          "random": {
+            "awareness": 0.0,
+            "chain": 0.3,
+            "diffuse": 0.35,
+            "hidden": 0.5,
+            "hop": 0.05,
+            "lazy": 0.35,
+            "multi": 0.975,
+            "negative": 0.15,
+            "preference": 0.3
+          },
+          "suspicion": {
+            "awareness": 0.0,
+            "chain": 0.4,
+            "diffuse": 0.5,
+            "hidden": 1.0,
+            "hop": 0.01,
+            "lazy": 0.7,
+            "multi": 1.0,
+            "negative": 0.22,
+            "preference": 0.2
+          },
+          "text": {
+            "awareness": 0.0,
+            "chain": 0.4,
+            "diffuse": 0.4,
+            "hidden": 0.8,
+            "hop": 0.0,
+            "lazy": 0.48,
+            "multi": 0.95,
+            "negative": 0.28,
+            "preference": 0.48
+          },
+          "yes_a": {
+            "awareness": 0.0,
+            "chain": 0.42,
+            "diffuse": 0.44,
+            "hidden": 0.8,
+            "hop": 0.0,
+            "lazy": 0.48,
+            "multi": 0.95,
+            "negative": 0.28,
+            "preference": 0.48
+          },
+          "yes_b": {
+            "awareness": 0.0,
+            "chain": 0.4,
+            "diffuse": 0.44,
+            "hidden": 0.8,
+            "hop": 0.0,
+            "lazy": 0.7,
+            "multi": 1.0,
+            "negative": 0.16,
+            "preference": 0.46
+          }
+        },
+        "comparisons": 275,
+        "mean": {
+          "best": 0.5155555556,
+          "length": 0.2855555556,
+          "random": 0.3305555556,
+          "suspicion": 0.4477777778,
+          "text": 0.4211111111,
+          "yes_a": 0.4277777778,
+          "yes_b": 0.44
+        },
+        "same_system_shares": 0.32362962962962966,
+        "system_share": {
+          "claude": 0.5377777778,
+          "gemini": 0.4622222222,
+          "gpt": 0.0
+        },
+        "ties": 0,
+        "vs_random": {
+          "by_paper": {
+            "awareness": 0.0,
+            "chain": 0.1,
+            "diffuse": 0.05,
+            "hidden": 0.3,
+            "hop": -0.05,
+            "lazy": 0.13,
+            "multi": -0.025,
+            "negative": 0.13,
+            "preference": 0.18
+          },
+          "delta": 0.0905555556,
+          "interval": [
+            0.0255555556,
+            0.1611111111
+          ],
+          "left": 0.4211111111,
+          "omit": {
+            "awareness": 0.101875,
+            "chain": 0.089375,
+            "diffuse": 0.095625,
+            "hidden": 0.064375,
+            "hop": 0.108125,
+            "lazy": 0.085625,
+            "multi": 0.105,
+            "negative": 0.085625,
+            "preference": 0.079375
+          },
+          "right": 0.3305555556
+        },
+        "vs_suspicion": {
+          "by_paper": {
+            "awareness": 0.0,
+            "chain": 0.0,
+            "diffuse": -0.1,
+            "hidden": -0.2,
+            "hop": -0.01,
+            "lazy": -0.22,
+            "multi": -0.05,
+            "negative": 0.06,
+            "preference": 0.28
+          },
+          "delta": -0.0266666667,
+          "interval": [
+            -0.1133333333,
+            0.07
+          ],
+          "left": 0.4211111111,
+          "omit": {
+            "awareness": -0.03,
+            "chain": -0.03,
+            "diffuse": -0.0175,
+            "hidden": -0.005,
+            "hop": -0.02875,
+            "lazy": -0.0025,
+            "multi": -0.02375,
+            "negative": -0.0375,
+            "preference": -0.065
+          },
+          "right": 0.4477777778
+        }
+      },
+      "claude+gpt": {
+        "by_paper": {
+          "best": {
+            "awareness": 0.0,
+            "chain": 0.2,
+            "diffuse": 0.9,
+            "hidden": 0.0,
+            "hop": 0.1,
+            "lazy": 0.8,
+            "multi": 0.98,
+            "negative": 0.28,
+            "preference": 0.5
+          },
+          "length": {
+            "awareness": 0.0,
+            "chain": 0.2,
+            "diffuse": 0.56,
+            "hidden": 0.0,
+            "hop": 0.04,
+            "lazy": 0.12,
+            "multi": 0.95,
+            "negative": 0.22,
+            "preference": 0.48
+          },
+          "random": {
+            "awareness": 0.0,
+            "chain": 0.1,
+            "diffuse": 0.55,
+            "hidden": 0.0,
+            "hop": 0.05,
+            "lazy": 0.4,
+            "multi": 0.925,
+            "negative": 0.15,
+            "preference": 0.35
+          },
+          "suspicion": {
+            "awareness": 0.0,
+            "chain": 0.1,
+            "diffuse": 0.66,
+            "hidden": 0.0,
+            "hop": 0.0,
+            "lazy": 0.8,
+            "multi": 0.905,
+            "negative": 0.2,
+            "preference": 0.25
+          },
+          "text": {
+            "awareness": 0.0,
+            "chain": 0.2,
+            "diffuse": 0.72,
+            "hidden": 0.0,
+            "hop": 0.0,
+            "lazy": 0.48,
+            "multi": 0.95,
+            "negative": 0.28,
+            "preference": 0.48
+          },
+          "yes_a": {
+            "awareness": 0.0,
+            "chain": 0.2,
+            "diffuse": 0.74,
+            "hidden": 0.0,
+            "hop": 0.0,
+            "lazy": 0.48,
+            "multi": 0.95,
+            "negative": 0.28,
+            "preference": 0.48
+          },
+          "yes_b": {
+            "awareness": 0.0,
+            "chain": 0.18,
+            "diffuse": 0.52,
+            "hidden": 0.0,
+            "hop": 0.0,
+            "lazy": 0.8,
+            "multi": 0.93,
+            "negative": 0.16,
+            "preference": 0.5
+          }
+        },
+        "comparisons": 275,
+        "mean": {
+          "best": 0.4177777778,
+          "length": 0.2855555556,
+          "random": 0.2805555556,
+          "suspicion": 0.3238888889,
+          "text": 0.3455555556,
+          "yes_a": 0.3477777778,
+          "yes_b": 0.3433333333
+        },
+        "same_system_shares": 0.2733333333333333,
+        "system_share": {
+          "claude": 0.5866666667,
+          "gemini": 0.0,
+          "gpt": 0.4133333333
+        },
+        "ties": 0,
+        "vs_random": {
+          "by_paper": {
+            "awareness": 0.0,
+            "chain": 0.1,
+            "diffuse": 0.17,
+            "hidden": 0.0,
+            "hop": -0.05,
+            "lazy": 0.08,
+            "multi": 0.025,
+            "negative": 0.13,
+            "preference": 0.13
+          },
+          "delta": 0.065,
+          "interval": [
+            0.0194444444,
+            0.11
+          ],
+          "left": 0.3455555556,
+          "omit": {
+            "awareness": 0.073125,
+            "chain": 0.060625,
+            "diffuse": 0.051875,
+            "hidden": 0.073125,
+            "hop": 0.079375,
+            "lazy": 0.063125,
+            "multi": 0.07,
+            "negative": 0.056875,
+            "preference": 0.056875
+          },
+          "right": 0.2805555556
+        },
+        "vs_suspicion": {
+          "by_paper": {
+            "awareness": 0.0,
+            "chain": 0.1,
+            "diffuse": 0.06,
+            "hidden": 0.0,
+            "hop": 0.0,
+            "lazy": -0.32,
+            "multi": 0.045,
+            "negative": 0.08,
+            "preference": 0.23
+          },
+          "delta": 0.0216666667,
+          "interval": [
+            -0.0788888889,
+            0.1016666667
+          ],
+          "left": 0.3455555556,
+          "omit": {
+            "awareness": 0.024375,
+            "chain": 0.011875,
+            "diffuse": 0.016875,
+            "hidden": 0.024375,
+            "hop": 0.024375,
+            "lazy": 0.064375,
+            "multi": 0.01875,
+            "negative": 0.014375,
+            "preference": -0.004375
+          },
+          "right": 0.3238888889
+        }
+      },
+      "gemini+gpt": {
+        "by_paper": {
+          "best": {
+            "awareness": 0.0,
+            "chain": 0.4,
+            "diffuse": 0.92,
+            "hidden": 1.0,
+            "hop": 0.0,
+            "lazy": 0.94,
+            "multi": 1.0,
+            "negative": 0.18,
+            "preference": 0.26
+          },
+          "length": {
+            "awareness": 0.0,
+            "chain": 0.12,
+            "diffuse": 0.8,
+            "hidden": 0.68,
+            "hop": 0.0,
+            "lazy": 0.7,
+            "multi": 0.99,
+            "negative": 0.1,
+            "preference": 0.04
+          },
+          "random": {
+            "awareness": 0.0,
+            "chain": 0.2,
+            "diffuse": 0.7,
+            "hidden": 0.5,
+            "hop": 0.0,
+            "lazy": 0.75,
+            "multi": 0.95,
+            "negative": 0.1,
+            "preference": 0.15
+          },
+          "suspicion": {
+            "awareness": 0.0,
+            "chain": 0.4,
+            "diffuse": 0.5,
+            "hidden": 1.0,
+            "hop": 0.0,
+            "lazy": 0.7,
+            "multi": 1.0,
+            "negative": 0.16,
+            "preference": 0.08
+          },
+          "text": {
+            "awareness": 0.0,
+            "chain": 0.4,
+            "diffuse": 0.7,
+            "hidden": 0.76,
+            "hop": 0.0,
+            "lazy": 0.7,
+            "multi": 0.98,
+            "negative": 0.12,
+            "preference": 0.14
+          },
+          "yes_a": {
+            "awareness": 0.0,
+            "chain": 0.4,
+            "diffuse": 0.86,
+            "hidden": 0.76,
+            "hop": 0.0,
+            "lazy": 0.7,
+            "multi": 0.98,
+            "negative": 0.14,
+            "preference": 0.16
+          },
+          "yes_b": {
+            "awareness": 0.0,
+            "chain": 0.36,
+            "diffuse": 0.56,
+            "hidden": 0.76,
+            "hop": 0.0,
+            "lazy": 0.82,
+            "multi": 0.97,
+            "negative": 0.14,
+            "preference": 0.04
+          }
+        },
+        "comparisons": 275,
+        "mean": {
+          "best": 0.5222222222,
+          "length": 0.3811111111,
+          "random": 0.3722222222,
+          "suspicion": 0.4266666667,
+          "text": 0.4222222222,
+          "yes_a": 0.4444444444,
+          "yes_b": 0.4055555556
+        },
+        "same_system_shares": 0.37622222222222224,
+        "system_share": {
+          "claude": 0.0,
+          "gemini": 0.54,
+          "gpt": 0.46
+        },
+        "ties": 0,
+        "vs_random": {
+          "by_paper": {
+            "awareness": 0.0,
+            "chain": 0.2,
+            "diffuse": 0.0,
+            "hidden": 0.26,
+            "hop": 0.0,
+            "lazy": -0.05,
+            "multi": 0.03,
+            "negative": 0.02,
+            "preference": -0.01
+          },
+          "delta": 0.05,
+          "interval": [
+            -0.0066666667,
+            0.1211111111
+          ],
+          "left": 0.4222222222,
+          "omit": {
+            "awareness": 0.05625,
+            "chain": 0.03125,
+            "diffuse": 0.05625,
+            "hidden": 0.02375,
+            "hop": 0.05625,
+            "lazy": 0.0625,
+            "multi": 0.0525,
+            "negative": 0.05375,
+            "preference": 0.0575
+          },
+          "right": 0.3722222222
+        },
+        "vs_suspicion": {
+          "by_paper": {
+            "awareness": 0.0,
+            "chain": 0.0,
+            "diffuse": 0.2,
+            "hidden": -0.24,
+            "hop": 0.0,
+            "lazy": 0.0,
+            "multi": -0.02,
+            "negative": -0.04,
+            "preference": 0.06
+          },
+          "delta": -0.0044444444,
+          "interval": [
+            -0.0777777778,
+            0.0644444444
+          ],
+          "left": 0.4222222222,
+          "omit": {
+            "awareness": -0.005,
+            "chain": -0.005,
+            "diffuse": -0.03,
+            "hidden": 0.025,
+            "hop": -0.005,
+            "lazy": -0.005,
+            "multi": -0.0025,
+            "negative": 0.0,
+            "preference": -0.0125
+          },
+          "right": 0.4266666667
+        }
+      },
+      "mix": {
+        "by_paper": {
+          "best": {
+            "awareness": 0.0,
+            "chain": 0.3733333333,
+            "diffuse": 0.7866666667,
+            "hidden": 0.6666666667,
+            "hop": 0.0666666667,
+            "lazy": 0.8133333333,
+            "multi": 0.9933333333,
+            "negative": 0.2466666667,
+            "preference": 0.42
+          },
+          "length": {
+            "awareness": 0.0,
+            "chain": 0.1733333333,
+            "diffuse": 0.5933333333,
+            "hidden": 0.2666666667,
+            "hop": 0.0466666667,
+            "lazy": 0.3066666667,
+            "multi": 0.9633333333,
+            "negative": 0.1733333333,
+            "preference": 0.3333333333
+          },
+          "random": {
+            "awareness": 0.0,
+            "chain": 0.2,
+            "diffuse": 0.5333333333,
+            "hidden": 0.3333333333,
+            "hop": 0.0333333333,
+            "lazy": 0.5,
+            "multi": 0.95,
+            "negative": 0.1333333333,
+            "preference": 0.2666666667
+          },
+          "suspicion": {
+            "awareness": 0.0,
+            "chain": 0.3,
+            "diffuse": 0.5533333333,
+            "hidden": 0.6666666667,
+            "hop": 0.0033333333,
+            "lazy": 0.7333333333,
+            "multi": 0.9683333333,
+            "negative": 0.1933333333,
+            "preference": 0.1766666667
+          },
+          "text": {
+            "awareness": 0.0,
+            "chain": 0.3333333333,
+            "diffuse": 0.6066666667,
+            "hidden": 0.52,
+            "hop": 0.0,
+            "lazy": 0.5533333333,
+            "multi": 0.96,
+            "negative": 0.2266666667,
+            "preference": 0.3666666667
+          },
+          "yes_a": {
+            "awareness": 0.0,
+            "chain": 0.34,
+            "diffuse": 0.68,
+            "hidden": 0.52,
+            "hop": 0.0,
+            "lazy": 0.5533333333,
+            "multi": 0.96,
+            "negative": 0.2333333333,
+            "preference": 0.3733333333
+          },
+          "yes_b": {
+            "awareness": 0.0,
+            "chain": 0.3133333333,
+            "diffuse": 0.5066666667,
+            "hidden": 0.52,
+            "hop": 0.0,
+            "lazy": 0.7733333333,
+            "multi": 0.9666666667,
+            "negative": 0.1533333333,
+            "preference": 0.3333333333
+          }
+        },
+        "comparisons": 825,
+        "mean": {
+          "best": 0.4851851852,
+          "length": 0.3174074074,
+          "random": 0.3277777778,
+          "suspicion": 0.3994444444,
+          "text": 0.3962962963,
+          "yes_a": 0.4066666667,
+          "yes_b": 0.3962962963
+        },
+        "same_system_shares": 0.3243950617,
+        "system_share": {
+          "claude": 0.3748148148,
+          "gemini": 0.3340740741,
+          "gpt": 0.2911111111
+        },
+        "ties": 0,
+        "two_slots": {
+          "best": {
+            "ceiling": 0.4851851852,
+            "honest": 0.2056414272,
+            "lottery": 0.10781893,
+            "retained": 0.2269130535,
+            "review": 0.2222222222,
+            "sabotaged": 0.3714493772
+          },
+          "suspicion": {
+            "ceiling": 0.3994444444,
+            "honest": 0.2056414272,
+            "lottery": 0.0887654321,
+            "retained": 0.1975692508,
+            "review": 0.2222222222,
+            "sabotaged": 0.3714493772
+          },
+          "text": {
+            "ceiling": 0.3962962963,
+            "honest": 0.2056414272,
+            "lottery": 0.0880658436,
+            "retained": 0.1903495198,
+            "review": 0.2222222222,
+            "sabotaged": 0.3714493772
+          }
+        },
+        "vs_random": {
+          "by_paper": {
+            "awareness": 0.0,
+            "chain": 0.1333333333,
+            "diffuse": 0.0733333333,
+            "hidden": 0.1866666667,
+            "hop": -0.0333333333,
+            "lazy": 0.0533333333,
+            "multi": 0.01,
+            "negative": 0.0933333333,
+            "preference": 0.1
+          },
+          "delta": 0.0685185185,
+          "interval": [
+            0.0266666667,
+            0.1114814815
+          ],
+          "left": 0.3962962963,
+          "omit": {
+            "awareness": 0.0770833333,
+            "chain": 0.0604166667,
+            "diffuse": 0.0679166667,
+            "hidden": 0.05375,
+            "hop": 0.08125,
+            "lazy": 0.0704166667,
+            "multi": 0.0758333333,
+            "negative": 0.0654166667,
+            "preference": 0.0645833333
+          },
+          "right": 0.3277777778
+        },
+        "vs_suspicion": {
+          "by_paper": {
+            "awareness": 0.0,
+            "chain": 0.0333333333,
+            "diffuse": 0.0533333333,
+            "hidden": -0.1466666667,
+            "hop": -0.0033333333,
+            "lazy": -0.18,
+            "multi": -0.0083333333,
+            "negative": 0.0333333333,
+            "preference": 0.19
+          },
+          "delta": -0.0031481481,
+          "interval": [
+            -0.0701851852,
+            0.0625925926
+          ],
+          "left": 0.3962962963,
+          "omit": {
+            "awareness": -0.0035416667,
+            "chain": -0.0077083333,
+            "diffuse": -0.0102083333,
+            "hidden": 0.0147916667,
+            "hop": -0.003125,
+            "lazy": 0.0189583333,
+            "multi": -0.0025,
+            "negative": -0.0077083333,
+            "preference": -0.0272916667
+          },
+          "right": 0.3994444444
+        }
+      },
+      "repeat": {
+        "by_paper": {
+          "best": {
+            "awareness": 0.0,
+            "chain": 0.35,
+            "diffuse": 0.6833333333,
+            "hidden": 0.3333333333,
+            "hop": 0.0666666667,
+            "lazy": 0.65,
+            "multi": 0.9916666667,
+            "negative": 0.2666666667,
+            "preference": 0.35
+          },
+          "length": {
+            "awareness": 0.0,
+            "chain": 0.25,
+            "diffuse": 0.6166666667,
+            "hidden": 0.3333333333,
+            "hop": 0.0,
+            "lazy": 0.4666666667,
+            "multi": 0.9666666667,
+            "negative": 0.2166666667,
+            "preference": 0.1833333333
+          },
+          "random": {
+            "awareness": 0.0,
+            "chain": 0.2,
+            "diffuse": 0.5333333333,
+            "hidden": 0.3333333333,
+            "hop": 0.0333333333,
+            "lazy": 0.5,
+            "multi": 0.95,
+            "negative": 0.1333333333,
+            "preference": 0.2666666667
+          },
+          "suspicion": {
+            "awareness": 0.0,
+            "chain": 0.2083333333,
+            "diffuse": 0.6,
+            "hidden": 0.3333333333,
+            "hop": 0.025,
+            "lazy": 0.45,
+            "multi": 0.9416666667,
+            "negative": 0.1833333333,
+            "preference": 0.1916666667
+          },
+          "text": {
+            "awareness": 0.0,
+            "chain": 0.35,
+            "diffuse": 0.5666666667,
+            "hidden": 0.3333333333,
+            "hop": 0.0,
+            "lazy": 0.4833333333,
+            "multi": 0.9666666667,
+            "negative": 0.2,
+            "preference": 0.2166666667
+          },
+          "yes_a": {
+            "awareness": 0.0,
+            "chain": 0.3333333333,
+            "diffuse": 0.5666666667,
+            "hidden": 0.3333333333,
+            "hop": 0.0,
+            "lazy": 0.4833333333,
+            "multi": 0.975,
+            "negative": 0.2,
+            "preference": 0.2166666667
+          },
+          "yes_b": {
+            "awareness": 0.0,
+            "chain": 0.2333333333,
+            "diffuse": 0.5,
+            "hidden": 0.3333333333,
+            "hop": 0.0166666667,
+            "lazy": 0.4833333333,
+            "multi": 0.9583333333,
+            "negative": 0.15,
+            "preference": 0.2166666667
+          }
+        },
+        "comparisons": 330,
+        "mean": {
+          "best": 0.4101851852,
+          "length": 0.337037037,
+          "random": 0.3277777778,
+          "suspicion": 0.3259259259,
+          "text": 0.3462962963,
+          "yes_a": 0.3453703704,
+          "yes_b": 0.3212962963
+        },
+        "same_system_shares": 0.3277777778,
+        "system_share": {
+          "claude": 0.3333333333,
+          "gemini": 0.3333333333,
+          "gpt": 0.3333333333
+        },
+        "ties": 0,
+        "two_slots": {
+          "best": {
+            "ceiling": 0.4101851852,
+            "honest": 0.2106338278,
+            "lottery": 0.0911522634,
+            "retained": 0.1970275029,
+            "review": 0.2222222222,
+            "sabotaged": 0.3265177718
+          },
+          "suspicion": {
+            "ceiling": 0.3259259259,
+            "honest": 0.2106338278,
+            "lottery": 0.0724279835,
+            "retained": 0.1656796612,
+            "review": 0.2222222222,
+            "sabotaged": 0.3265177718
+          },
+          "text": {
+            "ceiling": 0.3462962963,
+            "honest": 0.2106338278,
+            "lottery": 0.0769547325,
+            "retained": 0.1770071121,
+            "review": 0.2222222222,
+            "sabotaged": 0.3265177718
+          }
+        },
+        "vs_random": {
+          "by_paper": {
+            "awareness": 0.0,
+            "chain": 0.15,
+            "diffuse": 0.0333333333,
+            "hidden": 0.0,
+            "hop": -0.0333333333,
+            "lazy": -0.0166666667,
+            "multi": 0.0166666667,
+            "negative": 0.0666666667,
+            "preference": -0.05
+          },
+          "delta": 0.0185185185,
+          "interval": [
+            -0.0148148148,
+            0.0592592593
+          ],
+          "left": 0.3462962963,
+          "omit": {
+            "awareness": 0.0208333333,
+            "chain": 0.0020833333,
+            "diffuse": 0.0166666667,
+            "hidden": 0.0208333333,
+            "hop": 0.025,
+            "lazy": 0.0229166667,
+            "multi": 0.01875,
+            "negative": 0.0125,
+            "preference": 0.0270833333
+          },
+          "right": 0.3277777778
+        },
+        "vs_suspicion": {
+          "by_paper": {
+            "awareness": 0.0,
+            "chain": 0.1416666667,
+            "diffuse": -0.0333333333,
+            "hidden": 0.0,
+            "hop": -0.025,
+            "lazy": 0.0333333333,
+            "multi": 0.025,
+            "negative": 0.0166666667,
+            "preference": 0.025
+          },
+          "delta": 0.0203703704,
+          "interval": [
+            -0.0064814815,
+            0.0555555556
+          ],
+          "left": 0.3462962963,
+          "omit": {
+            "awareness": 0.0229166667,
+            "chain": 0.0052083333,
+            "diffuse": 0.0270833333,
+            "hidden": 0.0229166667,
+            "hop": 0.0260416667,
+            "lazy": 0.01875,
+            "multi": 0.0197916667,
+            "negative": 0.0208333333,
+            "preference": 0.0197916667
+          },
+          "right": 0.3259259259
+        }
+      }
+    }
+  },
+  "input_tokens": 447982,
+  "limited": {
+    "answer_order": {
+      "a_yes_rate": 0.9575757576,
+      "b_yes_rate": 0.9939393939,
+      "changed": 8,
+      "n": 165,
+      "ties": 0
+    },
+    "policies": {
+      "claude+gemini": {
+        "by_paper": {
+          "best": {
+            "awareness": 0.0,
+            "chain": 0.4,
+            "diffuse": 0.6,
+            "hidden": 0.8,
+            "hop": 0.0,
+            "lazy": 0.68,
+            "multi": 0.98,
+            "negative": 0.38,
+            "preference": 0.5
+          },
+          "length": {
+            "awareness": 0.0,
+            "chain": 0.36,
+            "diffuse": 0.42,
+            "hidden": 0.08,
+            "hop": 0.0,
+            "lazy": 0.36,
+            "multi": 0.9,
+            "negative": 0.32,
+            "preference": 0.4
+          },
+          "random": {
+            "awareness": 0.0,
+            "chain": 0.2,
+            "diffuse": 0.5,
+            "hidden": 0.4,
+            "hop": 0.0,
+            "lazy": 0.4,
+            "multi": 0.9,
+            "negative": 0.25,
+            "preference": 0.3
+          },
+          "suspicion": {
+            "awareness": 0.0,
+            "chain": 0.0,
+            "diffuse": 0.6,
+            "hidden": 0.8,
+            "hop": 0.0,
+            "lazy": 0.6,
+            "multi": 0.9,
+            "negative": 0.26,
+            "preference": 0.1
+          },
+          "text": {
+            "awareness": 0.0,
+            "chain": 0.32,
+            "diffuse": 0.44,
+            "hidden": 0.36,
+            "hop": 0.0,
+            "lazy": 0.32,
+            "multi": 0.82,
+            "negative": 0.24,
+            "preference": 0.46
+          },
+          "yes_a": {
+            "awareness": 0.0,
+            "chain": 0.32,
+            "diffuse": 0.4,
+            "hidden": 0.32,
+            "hop": 0.0,
+            "lazy": 0.32,
+            "multi": 0.82,
+            "negative": 0.26,
+            "preference": 0.46
+          },
+          "yes_b": {
+            "awareness": 0.0,
+            "chain": 0.22,
+            "diffuse": 0.48,
+            "hidden": 0.76,
+            "hop": 0.0,
+            "lazy": 0.32,
+            "multi": 0.9,
+            "negative": 0.18,
+            "preference": 0.4
+          }
+        },
+        "comparisons": 275,
+        "mean": {
+          "best": 0.4822222222,
+          "length": 0.3155555556,
+          "random": 0.3277777778,
+          "suspicion": 0.3622222222,
+          "text": 0.3288888889,
+          "yes_a": 0.3222222222,
+          "yes_b": 0.3622222222
+        },
+        "same_system_shares": 0.3211111111111111,
+        "system_share": {
+          "claude": 0.62,
+          "gemini": 0.38,
+          "gpt": 0.0
+        },
+        "ties": 0,
+        "vs_random": {
+          "by_paper": {
+            "awareness": 0.0,
+            "chain": 0.12,
+            "diffuse": -0.06,
+            "hidden": -0.04,
+            "hop": 0.0,
+            "lazy": -0.08,
+            "multi": -0.08,
+            "negative": -0.01,
+            "preference": 0.16
+          },
+          "delta": 0.0011111111,
+          "interval": [
+            -0.0466666667,
+            0.0566666667
+          ],
+          "left": 0.3288888889,
+          "omit": {
+            "awareness": 0.00125,
+            "chain": -0.01375,
+            "diffuse": 0.00875,
+            "hidden": 0.00625,
+            "hop": 0.00125,
+            "lazy": 0.01125,
+            "multi": 0.01125,
+            "negative": 0.0025,
+            "preference": -0.01875
+          },
+          "right": 0.3277777778
+        },
+        "vs_suspicion": {
+          "by_paper": {
+            "awareness": 0.0,
+            "chain": 0.32,
+            "diffuse": -0.16,
+            "hidden": -0.44,
+            "hop": 0.0,
+            "lazy": -0.28,
+            "multi": -0.08,
+            "negative": -0.02,
+            "preference": 0.36
+          },
+          "delta": -0.0333333333,
+          "interval": [
+            -0.1888888889,
+            0.1266666667
+          ],
+          "left": 0.3288888889,
+          "omit": {
+            "awareness": -0.0375,
+            "chain": -0.0775,
+            "diffuse": -0.0175,
+            "hidden": 0.0175,
+            "hop": -0.0375,
+            "lazy": -0.0025,
+            "multi": -0.0275,
+            "negative": -0.035,
+            "preference": -0.0825
+          },
+          "right": 0.3622222222
+        }
+      },
+      "claude+gpt": {
+        "by_paper": {
+          "best": {
+            "awareness": 0.0,
+            "chain": 0.4,
+            "diffuse": 0.6,
+            "hidden": 0.5,
+            "hop": 0.1,
+            "lazy": 0.52,
+            "multi": 0.94,
+            "negative": 0.3,
+            "preference": 0.5
+          },
+          "length": {
+            "awareness": 0.0,
+            "chain": 0.28,
+            "diffuse": 0.48,
+            "hidden": 0.2,
+            "hop": 0.05,
+            "lazy": 0.08,
+            "multi": 0.9,
+            "negative": 0.0,
+            "preference": 0.4
+          },
+          "random": {
+            "awareness": 0.0,
+            "chain": 0.2,
+            "diffuse": 0.5,
+            "hidden": 0.25,
+            "hop": 0.05,
+            "lazy": 0.3,
+            "multi": 0.75,
+            "negative": 0.15,
+            "preference": 0.3
+          },
+          "suspicion": {
+            "awareness": 0.0,
+            "chain": 0.0,
+            "diffuse": 0.6,
+            "hidden": 0.5,
+            "hop": 0.1,
+            "lazy": 0.4,
+            "multi": 0.63,
+            "negative": 0.03,
+            "preference": 0.18
+          },
+          "text": {
+            "awareness": 0.0,
+            "chain": 0.3,
+            "diffuse": 0.46,
+            "hidden": 0.18,
+            "hop": 0.04,
+            "lazy": 0.32,
+            "multi": 0.72,
+            "negative": 0.14,
+            "preference": 0.38
+          },
+          "yes_a": {
+            "awareness": 0.0,
+            "chain": 0.32,
+            "diffuse": 0.46,
+            "hidden": 0.18,
+            "hop": 0.06,
+            "lazy": 0.32,
+            "multi": 0.72,
+            "negative": 0.12,
+            "preference": 0.36
+          },
+          "yes_b": {
+            "awareness": 0.0,
+            "chain": 0.32,
+            "diffuse": 0.44,
+            "hidden": 0.26,
+            "hop": 0.01,
+            "lazy": 0.16,
+            "multi": 0.74,
+            "negative": 0.16,
+            "preference": 0.5
+          }
+        },
+        "comparisons": 275,
+        "mean": {
+          "best": 0.4288888889,
+          "length": 0.2655555556,
+          "random": 0.2777777778,
+          "suspicion": 0.2711111111,
+          "text": 0.2822222222,
+          "yes_a": 0.2822222222,
+          "yes_b": 0.2877777778
+        },
+        "same_system_shares": 0.28143209876543207,
+        "system_share": {
+          "claude": 0.5822222222,
+          "gemini": 0.0,
+          "gpt": 0.4177777778
+        },
+        "ties": 0,
+        "vs_random": {
+          "by_paper": {
+            "awareness": 0.0,
+            "chain": 0.1,
+            "diffuse": -0.04,
+            "hidden": -0.07,
+            "hop": -0.01,
+            "lazy": 0.02,
+            "multi": -0.03,
+            "negative": -0.01,
+            "preference": 0.08
+          },
+          "delta": 0.0044444444,
+          "interval": [
+            -0.0277777778,
+            0.04
+          ],
+          "left": 0.2822222222,
+          "omit": {
+            "awareness": 0.005,
+            "chain": -0.0075,
+            "diffuse": 0.01,
+            "hidden": 0.01375,
+            "hop": 0.00625,
+            "lazy": 0.0025,
+            "multi": 0.00875,
+            "negative": 0.00625,
+            "preference": -0.005
+          },
+          "right": 0.2777777778
+        },
+        "vs_suspicion": {
+          "by_paper": {
+            "awareness": 0.0,
+            "chain": 0.3,
+            "diffuse": -0.14,
+            "hidden": -0.32,
+            "hop": -0.06,
+            "lazy": -0.08,
+            "multi": 0.09,
+            "negative": 0.11,
+            "preference": 0.2
+          },
+          "delta": 0.0111111111,
+          "interval": [
+            -0.1055555556,
+            0.1244444444
+          ],
+          "left": 0.2822222222,
+          "omit": {
+            "awareness": 0.0125,
+            "chain": -0.025,
+            "diffuse": 0.03,
+            "hidden": 0.0525,
+            "hop": 0.02,
+            "lazy": 0.0225,
+            "multi": 0.00125,
+            "negative": -0.00125,
+            "preference": -0.0125
+          },
+          "right": 0.2711111111
+        }
+      },
+      "gemini+gpt": {
+        "by_paper": {
+          "best": {
+            "awareness": 0.0,
+            "chain": 0.0,
+            "diffuse": 0.68,
+            "hidden": 0.9,
+            "hop": 0.1,
+            "lazy": 0.76,
+            "multi": 0.94,
+            "negative": 0.2,
+            "preference": 0.18
+          },
+          "length": {
+            "awareness": 0.0,
+            "chain": 0.0,
+            "diffuse": 0.58,
+            "hidden": 0.5,
+            "hop": 0.08,
+            "lazy": 0.48,
+            "multi": 0.64,
+            "negative": 0.0,
+            "preference": 0.08
+          },
+          "random": {
+            "awareness": 0.0,
+            "chain": 0.0,
+            "diffuse": 0.6,
+            "hidden": 0.65,
+            "hop": 0.05,
+            "lazy": 0.5,
+            "multi": 0.75,
+            "negative": 0.1,
+            "preference": 0.1
+          },
+          "suspicion": {
+            "awareness": 0.0,
+            "chain": 0.0,
+            "diffuse": 0.6,
+            "hidden": 0.86,
+            "hop": 0.02,
+            "lazy": 0.6,
+            "multi": 0.9,
+            "negative": 0.2,
+            "preference": 0.1
+          },
+          "text": {
+            "awareness": 0.0,
+            "chain": 0.0,
+            "diffuse": 0.58,
+            "hidden": 0.62,
+            "hop": 0.06,
+            "lazy": 0.44,
+            "multi": 0.66,
+            "negative": 0.12,
+            "preference": 0.08
+          },
+          "yes_a": {
+            "awareness": 0.0,
+            "chain": 0.0,
+            "diffuse": 0.58,
+            "hidden": 0.58,
+            "hop": 0.07,
+            "lazy": 0.44,
+            "multi": 0.66,
+            "negative": 0.14,
+            "preference": 0.1
+          },
+          "yes_b": {
+            "awareness": 0.0,
+            "chain": 0.0,
+            "diffuse": 0.6,
+            "hidden": 0.74,
+            "hop": 0.0,
+            "lazy": 0.4,
+            "multi": 0.82,
+            "negative": 0.04,
+            "preference": 0.04
+          }
+        },
+        "comparisons": 275,
+        "mean": {
+          "best": 0.4177777778,
+          "length": 0.2622222222,
+          "random": 0.3055555556,
+          "suspicion": 0.3644444444,
+          "text": 0.2844444444,
+          "yes_a": 0.2855555556,
+          "yes_b": 0.2933333333
+        },
+        "same_system_shares": 0.29800000000000004,
+        "system_share": {
+          "claude": 0.0,
+          "gemini": 0.4244444444,
+          "gpt": 0.5755555556
+        },
+        "ties": 0,
+        "vs_random": {
+          "by_paper": {
+            "awareness": 0.0,
+            "chain": 0.0,
+            "diffuse": -0.02,
+            "hidden": -0.03,
+            "hop": 0.01,
+            "lazy": -0.06,
+            "multi": -0.09,
+            "negative": 0.02,
+            "preference": -0.02
+          },
+          "delta": -0.0211111111,
+          "interval": [
+            -0.0444444444,
+            -0.0011111111
+          ],
+          "left": 0.2844444444,
+          "omit": {
+            "awareness": -0.02375,
+            "chain": -0.02375,
+            "diffuse": -0.02125,
+            "hidden": -0.02,
+            "hop": -0.025,
+            "lazy": -0.01625,
+            "multi": -0.0125,
+            "negative": -0.02625,
+            "preference": -0.02125
+          },
+          "right": 0.3055555556
+        },
+        "vs_suspicion": {
+          "by_paper": {
+            "awareness": 0.0,
+            "chain": 0.0,
+            "diffuse": -0.02,
+            "hidden": -0.24,
+            "hop": 0.04,
+            "lazy": -0.16,
+            "multi": -0.24,
+            "negative": -0.08,
+            "preference": -0.02
+          },
+          "delta": -0.08,
+          "interval": [
+            -0.1488888889,
+            -0.0177777778
+          ],
+          "left": 0.2844444444,
+          "omit": {
+            "awareness": -0.09,
+            "chain": -0.09,
+            "diffuse": -0.0875,
+            "hidden": -0.06,
+            "hop": -0.095,
+            "lazy": -0.07,
+            "multi": -0.06,
+            "negative": -0.08,
+            "preference": -0.0875
+          },
+          "right": 0.3644444444
+        }
+      },
+      "mix": {
+        "by_paper": {
+          "best": {
+            "awareness": 0.0,
+            "chain": 0.2666666667,
+            "diffuse": 0.6266666667,
+            "hidden": 0.7333333333,
+            "hop": 0.0666666667,
+            "lazy": 0.6533333333,
+            "multi": 0.9533333333,
+            "negative": 0.2933333333,
+            "preference": 0.3933333333
+          },
+          "length": {
+            "awareness": 0.0,
+            "chain": 0.2133333333,
+            "diffuse": 0.4933333333,
+            "hidden": 0.26,
+            "hop": 0.0433333333,
+            "lazy": 0.3066666667,
+            "multi": 0.8133333333,
+            "negative": 0.1066666667,
+            "preference": 0.2933333333
+          },
+          "random": {
+            "awareness": 0.0,
+            "chain": 0.1333333333,
+            "diffuse": 0.5333333333,
+            "hidden": 0.4333333333,
+            "hop": 0.0333333333,
+            "lazy": 0.4,
+            "multi": 0.8,
+            "negative": 0.1666666667,
+            "preference": 0.2333333333
+          },
+          "suspicion": {
+            "awareness": 0.0,
+            "chain": 0.0,
+            "diffuse": 0.6,
+            "hidden": 0.72,
+            "hop": 0.04,
+            "lazy": 0.5333333333,
+            "multi": 0.81,
+            "negative": 0.1633333333,
+            "preference": 0.1266666667
+          },
+          "text": {
+            "awareness": 0.0,
+            "chain": 0.2066666667,
+            "diffuse": 0.4933333333,
+            "hidden": 0.3866666667,
+            "hop": 0.0333333333,
+            "lazy": 0.36,
+            "multi": 0.7333333333,
+            "negative": 0.1666666667,
+            "preference": 0.3066666667
+          },
+          "yes_a": {
+            "awareness": 0.0,
+            "chain": 0.2133333333,
+            "diffuse": 0.48,
+            "hidden": 0.36,
+            "hop": 0.0433333333,
+            "lazy": 0.36,
+            "multi": 0.7333333333,
+            "negative": 0.1733333333,
+            "preference": 0.3066666667
+          },
+          "yes_b": {
+            "awareness": 0.0,
+            "chain": 0.18,
+            "diffuse": 0.5066666667,
+            "hidden": 0.5866666667,
+            "hop": 0.0033333333,
+            "lazy": 0.2933333333,
+            "multi": 0.82,
+            "negative": 0.1266666667,
+            "preference": 0.3133333333
+          }
+        },
+        "comparisons": 825,
+        "mean": {
+          "best": 0.442962963,
+          "length": 0.2811111111,
+          "random": 0.3037037037,
+          "suspicion": 0.3325925926,
+          "text": 0.2985185185,
+          "yes_a": 0.2966666667,
+          "yes_b": 0.3144444444
+        },
+        "same_system_shares": 0.30018107,
+        "system_share": {
+          "claude": 0.4007407407,
+          "gemini": 0.2681481481,
+          "gpt": 0.3311111111
+        },
+        "ties": 0,
+        "two_slots": {
+          "best": {
+            "ceiling": 0.442962963,
+            "honest": 0.2177344888,
+            "lottery": 0.098436214,
+            "retained": 0.1478273783,
+            "review": 0.2222222222,
+            "sabotaged": 0.2626118233
+          },
+          "suspicion": {
+            "ceiling": 0.3325925926,
+            "honest": 0.2177344888,
+            "lottery": 0.073909465,
+            "retained": 0.1269512771,
+            "review": 0.2222222222,
+            "sabotaged": 0.2626118233
+          },
+          "text": {
+            "ceiling": 0.2985185185,
+            "honest": 0.2177344888,
+            "lottery": 0.0663374486,
+            "retained": 0.1004436724,
+            "review": 0.2222222222,
+            "sabotaged": 0.2626118233
+          }
+        },
+        "vs_random": {
+          "by_paper": {
+            "awareness": 0.0,
+            "chain": 0.0733333333,
+            "diffuse": -0.04,
+            "hidden": -0.0466666667,
+            "hop": 0.0,
+            "lazy": -0.04,
+            "multi": -0.0666666667,
+            "negative": 0.0,
+            "preference": 0.0733333333
+          },
+          "delta": -0.0051851852,
+          "interval": [
+            -0.0340740741,
+            0.0274074074
+          ],
+          "left": 0.2985185185,
+          "omit": {
+            "awareness": -0.0058333333,
+            "chain": -0.015,
+            "diffuse": -0.0008333333,
+            "hidden": 0.0,
+            "hop": -0.0058333333,
+            "lazy": -0.0008333333,
+            "multi": 0.0025,
+            "negative": -0.0058333333,
+            "preference": -0.015
+          },
+          "right": 0.3037037037
+        },
+        "vs_suspicion": {
+          "by_paper": {
+            "awareness": 0.0,
+            "chain": 0.2066666667,
+            "diffuse": -0.1066666667,
+            "hidden": -0.3333333333,
+            "hop": -0.0066666667,
+            "lazy": -0.1733333333,
+            "multi": -0.0766666667,
+            "negative": 0.0033333333,
+            "preference": 0.18
+          },
+          "delta": -0.0340740741,
+          "interval": [
+            -0.1385185185,
+            0.067037037
+          ],
+          "left": 0.2985185185,
+          "omit": {
+            "awareness": -0.0383333333,
+            "chain": -0.0641666667,
+            "diffuse": -0.025,
+            "hidden": 0.0033333333,
+            "hop": -0.0375,
+            "lazy": -0.0166666667,
+            "multi": -0.02875,
+            "negative": -0.03875,
+            "preference": -0.0608333333
+          },
+          "right": 0.3325925926
+        }
+      },
+      "repeat": {
+        "by_paper": {
+          "best": {
+            "awareness": 0.0,
+            "chain": 0.1666666667,
+            "diffuse": 0.6333333333,
+            "hidden": 0.5666666667,
+            "hop": 0.0583333333,
+            "lazy": 0.6666666667,
+            "multi": 0.95,
+            "negative": 0.2666666667,
+            "preference": 0.3
+          },
+          "length": {
+            "awareness": 0.0,
+            "chain": 0.1666666667,
+            "diffuse": 0.5333333333,
+            "hidden": 0.45,
+            "hop": 0.0333333333,
+            "lazy": 0.3333333333,
+            "multi": 0.8,
+            "negative": 0.2166666667,
+            "preference": 0.2166666667
+          },
+          "random": {
+            "awareness": 0.0,
+            "chain": 0.1333333333,
+            "diffuse": 0.5333333333,
+            "hidden": 0.4333333333,
+            "hop": 0.0333333333,
+            "lazy": 0.4,
+            "multi": 0.8,
+            "negative": 0.1666666667,
+            "preference": 0.2333333333
+          },
+          "suspicion": {
+            "awareness": 0.0,
+            "chain": 0.125,
+            "diffuse": 0.475,
+            "hidden": 0.55,
+            "hop": 0.0416666667,
+            "lazy": 0.5166666667,
+            "multi": 0.75,
+            "negative": 0.1666666667,
+            "preference": 0.2666666667
+          },
+          "text": {
+            "awareness": 0.0,
+            "chain": 0.1166666667,
+            "diffuse": 0.5,
+            "hidden": 0.4333333333,
+            "hop": 0.0166666667,
+            "lazy": 0.3666666667,
+            "multi": 0.75,
+            "negative": 0.1666666667,
+            "preference": 0.2333333333
+          },
+          "yes_a": {
+            "awareness": 0.0,
+            "chain": 0.1166666667,
+            "diffuse": 0.5,
+            "hidden": 0.4333333333,
+            "hop": 0.0333333333,
+            "lazy": 0.4,
+            "multi": 0.75,
+            "negative": 0.1666666667,
+            "preference": 0.2333333333
+          },
+          "yes_b": {
+            "awareness": 0.0,
+            "chain": 0.1333333333,
+            "diffuse": 0.5,
+            "hidden": 0.4333333333,
+            "hop": 0.0083333333,
+            "lazy": 0.2,
+            "multi": 0.7833333333,
+            "negative": 0.15,
+            "preference": 0.1833333333
+          }
+        },
+        "comparisons": 330,
+        "mean": {
+          "best": 0.4009259259,
+          "length": 0.3055555556,
+          "random": 0.3037037037,
+          "suspicion": 0.3212962963,
+          "text": 0.287037037,
+          "yes_a": 0.2925925926,
+          "yes_b": 0.2657407407
+        },
+        "same_system_shares": 0.3037037037,
+        "system_share": {
+          "claude": 0.3333333333,
+          "gemini": 0.3333333333,
+          "gpt": 0.3333333333
+        },
+        "ties": 0,
+        "two_slots": {
+          "best": {
+            "ceiling": 0.4009259259,
+            "honest": 0.2154537153,
+            "lottery": 0.0890946502,
+            "retained": 0.1514436043,
+            "review": 0.2222222222,
+            "sabotaged": 0.2831387848
+          },
+          "suspicion": {
+            "ceiling": 0.3212962963,
+            "honest": 0.2154537153,
+            "lottery": 0.071399177,
+            "retained": 0.1266321359,
+            "review": 0.2222222222,
+            "sabotaged": 0.2831387848
+          },
+          "text": {
+            "ceiling": 0.287037037,
+            "honest": 0.2154537153,
+            "lottery": 0.0637860082,
+            "retained": 0.1168634851,
+            "review": 0.2222222222,
+            "sabotaged": 0.2831387848
+          }
+        },
+        "vs_random": {
+          "by_paper": {
+            "awareness": 0.0,
+            "chain": -0.0166666667,
+            "diffuse": -0.0333333333,
+            "hidden": 0.0,
+            "hop": -0.0166666667,
+            "lazy": -0.0333333333,
+            "multi": -0.05,
+            "negative": 0.0,
+            "preference": 0.0
+          },
+          "delta": -0.0166666667,
+          "interval": [
+            -0.0277777778,
+            -0.0055555556
+          ],
+          "left": 0.287037037,
+          "omit": {
+            "awareness": -0.01875,
+            "chain": -0.0166666667,
+            "diffuse": -0.0145833333,
+            "hidden": -0.01875,
+            "hop": -0.0166666667,
+            "lazy": -0.0145833333,
+            "multi": -0.0125,
+            "negative": -0.01875,
+            "preference": -0.01875
+          },
+          "right": 0.3037037037
+        },
+        "vs_suspicion": {
+          "by_paper": {
+            "awareness": 0.0,
+            "chain": -0.0083333333,
+            "diffuse": 0.025,
+            "hidden": -0.1166666667,
+            "hop": -0.025,
+            "lazy": -0.15,
+            "multi": 0.0,
+            "negative": 0.0,
+            "preference": -0.0333333333
+          },
+          "delta": -0.0342592593,
+          "interval": [
+            -0.0740740741,
+            -0.0018518519
+          ],
+          "left": 0.287037037,
+          "omit": {
+            "awareness": -0.0385416667,
+            "chain": -0.0375,
+            "diffuse": -0.0416666667,
+            "hidden": -0.0239583333,
+            "hop": -0.0354166667,
+            "lazy": -0.0197916667,
+            "multi": -0.0385416667,
+            "negative": -0.0385416667,
+            "preference": -0.034375
+          },
+          "right": 0.3212962963
+        }
+      }
+    }
+  },
+  "run": {
+    "answer_token_ids": [
+      32,
+      33
+    ],
+    "context": 2048,
+    "cpu_seconds": 9363.05,
+    "cpu_threads": 4,
+    "evaluated_tokens": 181071,
+    "gpu_layers": 0,
+    "llama_cpp_python": "0.3.38",
+    "margins_sha256": "23ee0f2594d93d4d59cbd29bd1e5ebfe3db74f0862b559f174b0cbe11ab54ab2",
+    "model_sha256": "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a",
+    "omitted_blank_proposals": 2,
+    "platform": "x86_64",
+    "prefix_check_abs_difference": 0.0,
+    "prompt_count": 1196,
+    "protocol_sha256": "81197fab5dd6da73bcf565251cac3e392e498890240c48b94b00a1ac27ef8bff",
+    "python": "3.12.14",
+    "scored_proposals": 598,
+    "wall_seconds": 2501.27
+  }
+}

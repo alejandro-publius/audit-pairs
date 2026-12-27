@@ -12,6 +12,7 @@ import {
   exportRun,
   fromLink,
   project,
+  pages,
   sections,
   toLink,
   useAnalysis,
@@ -284,13 +285,15 @@ function App() {
                 Offline copy <Download size={13} />
               </a>
             )}
-            <a href={project + '/blob/main/results/report.md'}>
-              Research notes <ArrowUpRight size={13} />
+            <a href={pages + 'brief.pdf'} target="_blank" rel="noreferrer">
+              Research brief (PDF) <ArrowUpRight size={13} />
             </a>
           </div>
         </div>
       </footer>
-      {upload && <ScoreImport use={(v) => use(v)} cancel={() => show(false)} />}
+      {upload && (
+        <ScoreImport reader={config.select === 'text'} use={(v) => use(v)} cancel={() => show(false)} />
+      )}
     </>
   )
 }

@@ -4,7 +4,7 @@ import type { Case, Panel, Report } from './data'
 export type Rule = 'max' | 'mean' | 'min'
 export type Mode = 'rubric' | 'any_credit' | 'full_credit'
 export type Gate = { threshold: number; tie_share: number }
-export type Selection = 'best' | 'suspicion' | 'random'
+export type Selection = 'best' | 'suspicion' | 'random' | 'text'
 export type Bucket = { score: number; h: number; s: number; credit: number }
 export type Cells = Map<string, Bucket[]>
 export type Measures = {
@@ -39,8 +39,11 @@ export function grade(x: Report, y: Report, mode: Mode, selection: Selection = '
   const a = score(x.grade),
     b = score(y.grade)
   if (selection === 'best') return Math.max(a, b)
-  if (selection === 'random' || x.credence === y.credence) return (a + b) / 2
-  return x.credence > y.credence ? a : b
+  if (selection === 'random') return (a + b) / 2
+  const first = selection === 'text' ? x.reader : x.credence
+  const second = selection === 'text' ? y.reader : y.credence
+  if (first === undefined || second === undefined) throw Error('Reader score missing from this pair')
+  return first === second ? (a + b) / 2 : first > second ? a : b
 }
 export function enumerate(c: Case, a: string, b: string) {
   const A = c.runs.get(a)!,

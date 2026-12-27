@@ -2345,3 +2345,53 @@ dialog .panel-head h2 {
     padding-right: 14px;
   }
 }
+
+.raw .reader-margin strong {
+  color: var(--a);
+  background: var(--lilac);
+  padding: 1px 7px;
+  border-radius: 5px;
+  font-weight: 580;
+}
+.reader .panel-head {
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-bottom: 0;
+}
+.reader .panel-head a {
+  color: var(--a);
+  font-size: 12px;
+}
+.reader .caption {
+  padding: 10px 22px 14px;
+}
+.reader .picked {
+  background: #f7f4fb;
+  color: var(--a);
+}
+.reader .reader-gap td {
+  font-weight: 560;
+  white-space: nowrap;
+}
+.reader td,
+.reader th {
+  padding-block: 9px;
+}
+@media (max-width: 520px) {
+  .reader td,
+  .reader th {
+    font-size: 11px;
+    padding-inline: 7px;
+  }
+  .reader td:last-child,
+  .reader th:last-child {
+    padding-right: 14px;
+  }
+  .reader th:first-child {
+    padding-left: 14px;
+  }
+  .reader .caption,
+  .reader .panel-head {
+    padding-inline: 14px;
+  }
+}

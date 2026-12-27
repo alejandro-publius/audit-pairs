@@ -128,10 +128,23 @@ function Upload<T>({
   )
 }
 
-export function ScoreImport({ use, cancel }: { use: (s: Study) => void; cancel: () => void }) {
+export function ScoreImport({
+  use,
+  cancel,
+  reader,
+}: {
+  reader: boolean
+  use: (s: Study) => void
+  cancel: () => void
+}) {
   return (
     <Upload<Study>
       title="Import scored reports"
+      warning={
+        reader
+          ? 'The Qwen3 reader has ratings for the benchmark only. Importing switches to the better proposal in hindsight.'
+          : undefined
+      }
       parse={readStudy}
       use={use}
       cancel={cancel}
