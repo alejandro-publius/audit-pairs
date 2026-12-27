@@ -53,7 +53,7 @@ Against repeating Gemini, the strongest published auditor on this task, the diff
 - [Inspect a pair](https://alejandro-publius.github.io/audit-pairs/#cases?choice=3-5) to trace credit and review probability back to individual trials.
 - [Import a labeled CSV](https://alejandro-publius.github.io/audit-pairs/) to compare policies on a new panel. Export results, settings and data fingerprint as JSON.
 - [Rank ungraded reports](https://alejandro-publius.github.io/audit-pairs/#queue) under a hard cap. Record decisions, then [verify the ledger against separate grades](docs/ledger.md). The practice cases are synthetic.
-- [Try three blind decisions](https://alejandro-publius.github.io/audit-pairs/practice.html) and see your score. For a real pilot, [make a timed offline review](docs/pilot.md) with randomized order, hidden scores and separate grading.
+- [Try three blind decisions](https://alejandro-publius.github.io/audit-pairs/practice.html) or [build a timed review](docs/pilot.md) with your own proposals. To compare your choices with Qwen on the same nine benchmark cases, [generate a private exercise](docs/exercise.md).
 
 These tools run locally in the browser. No account, upload, inference endpoint or API key is required. [CSV formats and offline build](web/README.md)
 

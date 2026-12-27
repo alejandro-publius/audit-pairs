@@ -6,6 +6,8 @@ Two reports can contain a good suggestion even when a reviewer cannot tell which
 
 **No human study has been run here.** The linked exercise uses six invented cases and a fixed example arrangement. Its local scoring table covers all 64 complete response sequences. It contains toy answers so you can practice offline. Real packets generated below contain no answer key.
 
+For a private practice round with the original benchmark, [generate nine pairs and a local debrief](exercise.md). You can compare your decisions with Qwen and higher suspicion on those exact pairs.
+
 ## Run a pilot
 
 Use Python 3.10 or later and the standard library. Start in the repository root.

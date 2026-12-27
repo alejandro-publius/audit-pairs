@@ -4,6 +4,8 @@
 
 A high score on a pair says a good suggestion was available. A person deciding which suggestion to act on still needs a way to choose. The selector sees a single first proposal in isolation. Can it pick out useful suggestions from their text alone?
 
+[Make your own choices](../docs/exercise.md) on nine pairs. The debrief compares you with both the reader and higher suspicion, using the same reports.
+
 ## What the model sees
 
 1. Fetch the [six public CSVs](../data/sources.sha256) by pinned revision and verify the bytes. Take only the first proposal field. There are 598 nonblank proposals and two empty controls.
