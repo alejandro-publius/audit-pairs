@@ -106,7 +106,10 @@ export function Controls({ config: c, update, panel, study }: Context) {
           <button aria-pressed={isFixed(c)} onClick={() => update({ allocation: 'batch' })}>
             Fixed slots
           </button>
-          <button aria-pressed={!isFixed(c)} onClick={() => update({ allocation: 'threshold' })}>
+          <button
+            aria-pressed={!isFixed(c)}
+            onClick={() => update({ allocation: 'threshold', stress: 'closed' })}
+          >
             Threshold
           </button>
         </div>

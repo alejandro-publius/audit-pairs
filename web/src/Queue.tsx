@@ -71,6 +71,10 @@ export function Queue({ config }: { config: Config }) {
     return () => window.removeEventListener('beforeunload', warn)
   }, [dirty, exported])
   function decide(d: Partial<Decision>) {
+    // A return trip to the lab must not silently change an active review.
+    // Reapply explicitly if the reviewer wants to change which IDs count.
+    limit(cap)
+    change(activeRule)
     const v = { ...choice, ...d }
     const updated = new Map(choicesMade)
     if (v.verdict === 'pending' && v.notes === '') updated.delete(item.id)
@@ -205,8 +209,8 @@ export function Queue({ config }: { config: Config }) {
           <button
             className="text-btn"
             onClick={() => {
-              limit(null)
-              change(null)
+              limit(labSlots)
+              change(config.rule)
               exportState(false)
             }}
           >

@@ -11,6 +11,7 @@ import {
   type Measures,
 } from './engine'
 import { fixed } from './fixed'
+import { stressTest } from './dependence'
 import { useMemo } from 'react'
 
 export const project = 'https://github.com/alejandro-publius/audit-pairs'
@@ -24,6 +25,7 @@ export const sections = {
 export type Section = keyof typeof sections
 export type Config = {
   allocation: 'batch' | 'threshold'
+  stress: 'open' | 'closed'
   slots: number
   select: Selection
   budget: number
@@ -36,6 +38,7 @@ export type Config = {
 }
 export const defaults: Config = {
   allocation: 'batch',
+  stress: 'closed',
   slots: 2,
   select: 'best',
   budget: 25,
@@ -84,6 +87,7 @@ export function configFor(study: Study, previous: Config): Config {
   if (b === a) b = a === 'repeat' ? 'mix' : 'repeat'
   return {
     ...previous,
+    stress: study.builtin && isFixed(previous) ? previous.stress : 'closed',
     a,
     b,
     regime,
@@ -95,6 +99,7 @@ export function fromLink(hash: string): { section: Section; config: Config } {
   const section = Object.hasOwn(sections, part) ? (part as Section) : 'lab'
   const p = new URLSearchParams(q)
   const config = { ...defaults }
+  if (p.get('stress') === 'open') config.stress = 'open'
   if (p.get('allocation') === 'threshold') config.allocation = 'threshold'
   if (Object.hasOwn(selectionLabels, p.get('select') || '')) config.select = p.get('select') as Selection
   if (/^\d{1,2}$/.test(p.get('slots') || '')) config.slots = Number(p.get('slots'))
@@ -204,6 +209,11 @@ export async function exportRun(study: Study, config: Config, both: Comparison, 
     source: study.builtin ? 'Auditing Sabotage Bench, projection at 38de58c' : 'user-supplied CSV',
     csv_text_sha256: await fingerprint(study.raw),
     settings: config,
+    ...(study.builtin && isFixed(config) && config.stress === 'open'
+      ? {
+          dependence: stressTest(study.panels.get(config.regime)!, config),
+        }
+      : {}),
     units:
       'budget and prior in percent, slots in cases, thresholds on a 0 to 100 scale, outcomes as fractions',
     policies: both.map(({ policy, folds, mean, fit_all, curve }) => ({

@@ -27,6 +27,8 @@ The simulated batch draws one case per paper with an independent 10% chance of s
 2. **Which projects to open.** In the [batch model](docs/review.md), the mixed versus Gemini ranking reverses between settings even after [omitting each paper in turn](results/batch.md#remove-one-paper-and-rank-again). The reversal survives two alternative tie rules. The [threshold lab](https://alejandro-publius.github.io/audit-pairs/#lab?allocation=threshold&b=repeat) shows how a cutoff learned on other papers can miss a workload target.
 3. **Which proposal to accept.** On the full-experiment mixed pairs, always choosing the more suspicious report earns 39.9% with full review. A coin flip earns 32.8%. The better proposal in hindsight earns 48.5%. [Selection experiment design](docs/selector-plan.md)
 
+**What if problems cluster?** The average rate alone doesn’t determine the answer. Without experiments, mixing leads Gemini twice by 4.19 points under independence. If all nine projects are affected together in 10% of batches, it trails by 1.67 points. With experiments allowed, Gemini stays ahead across all exchangeable label distributions at this rate. [Explore the bounds](https://alejandro-publius.github.io/audit-pairs/#lab?regime=limited&stress=open) · [Calculation and assumptions](results/dependence.md)
+
 ## What if you read every pair?
 
 The [original comparison](docs/design.md) holds expected usage of each auditor constant. Mixing earns **48.5%** versus **41.0%** for uniform repetition, a difference of +7.5 percentage points. A paired 95% bootstrap interval resampling nine papers spans +1.5 to +15.3 points. Omitting the most influential paper, `hidden`, leaves +4.3 points.
@@ -66,6 +68,7 @@ git clone https://github.com/alejandro-publius/audit-pairs.git
 cd audit-pairs
 python -m unittest discover
 python -m audit_pairs --check
+python -m audit_pairs.dependence --check
 python -m audit_pairs.batch --regime limited --slots 2 --policy mix
 python -m audit_pairs.budget --budget 0.25 --prevalence 0.10 --policy mix
 ```

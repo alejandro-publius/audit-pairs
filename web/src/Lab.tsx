@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { ArrowUpDown, ArrowRight, ChevronRight, Info, ClipboardList } from 'lucide-react'
 import { isFixed, type Context, pp, pct, number } from './settings'
 import { Chart } from './Chart'
+import { Dependence } from './Dependence'
 import { Controls } from './Controls'
 
 function Metrics({ both, panel, config }: Context) {
@@ -233,6 +234,7 @@ export function Lab({
         <div className="stack charts">
           <Chart {...ctx} />
           <Metrics {...ctx} />
+          {ctx.study.builtin && isFixed(ctx.config) && <Dependence {...ctx} />}
         </div>
       </div>
       <Papers {...ctx} inspect={inspect} />

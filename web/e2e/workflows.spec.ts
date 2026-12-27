@@ -145,7 +145,7 @@ test('imported proposal text is inert, and a zero cap defers every case', async 
 test('mobile views keep data on screen', async ({ page }) => {
   for (const width of [320, 390, 768, 1024]) {
     await page.setViewportSize({ width, height: 810 })
-    for (const name of ['lab', 'cases', 'queue', 'method']) {
+    for (const name of ['lab', 'lab?stress=open&regime=limited', 'cases', 'queue', 'method']) {
       await page.goto('/#' + name)
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
       await page.evaluate(() => document.fonts.ready)
@@ -222,4 +222,38 @@ test('the Python scorer can verify a browser ledger with a boundary tie', async 
   const { score, routing_verified: verified } = JSON.parse(response)
   expect(verified).toBe(true)
   expect(score.selected_credit).toEqual([0.375, 0.375])
+})
+
+test('vary dependence without changing the marginal risk or headline calculation', async ({ page }) => {
+  await page.goto('/#lab?regime=limited&stress=open')
+  const check = page.locator('#cluster-check')
+  await expect(check).toContainText('Clustering can change the leader')
+  await expect(check.locator('strong')).toHaveText(['+4.19 pp', '−1.67 pp', '+5.17 pp'])
+  await expect(page.locator('.readouts')).toContainText('14.8%')
+  const data = JSON.parse(await download(page, 'Export run'))
+  expect(data.dependence.by_count).toHaveLength(9)
+  expect(data.dependence.bounds.min.high).toBe(9)
+  await page.getByRole('button', { name: /With experiments/ }).click()
+  await expect(check).toContainText('cannot reverse')
+  await page.getByRole('slider', { name: 'Review slots' }).press('End')
+  await expect(check).toContainText('unchanged')
+  await page.getByRole('button', { name: 'Threshold', exact: true }).click()
+  await expect(check).toHaveCount(0)
+  await expect(page).not.toHaveURL(/stress=open/)
+})
+
+test('an active queue changes settings only when explicitly reapplied', async ({ page }) => {
+  await page.goto('/#queue')
+  await page.getByRole('button', { name: 'Prefer B' }).click()
+  await page.getByRole('button', { name: 'Budget lab', exact: true }).click()
+  await page.getByRole('slider', { name: 'Review slots' }).press('End')
+  await page.getByRole('combobox', { name: 'Flag a case using' }).selectOption('min')
+  await page.getByRole('button', { name: 'Review queue', exact: true }).click()
+  await expect(page.getByLabel('Review slots')).toHaveValue('2')
+  await expect(page.getByLabel('Rank using')).toHaveValue('max')
+  await page.getByRole('button', { name: /Apply lab settings/ }).click()
+  await expect(page.getByLabel('Review slots')).toHaveValue('9')
+  await expect(page.getByLabel('Rank using')).toHaveValue('min')
+  await expect(page.getByRole('button', { name: 'Prefer B' })).toHaveAttribute('aria-pressed', 'true')
+  await download(page, 'Export ledger')
 })

@@ -23,6 +23,7 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python -m unittest discover -v
       - run: python -m audit_pairs --check
+      - run: python -m audit_pairs.dependence --check
 
   lab:
     runs-on: ubuntu-latest

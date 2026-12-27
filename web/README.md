@@ -24,6 +24,10 @@ npm run ui
 
 The test suite opens the site and the standalone file, exercises keyboard controls, checks mobile layout, validates imports and exports, and scans the four main views with axe. CI opens the HTML directly from disk with networking disabled. On managed systems where Chromium blocks file URLs, set AUDIT_PAIRS_MANAGED=1 to serve identical bytes through an in-memory Playwright route. AUDIT_PAIRS_CHROMIUM selects a system Chromium executable.
 
+## When problems cluster
+
+With the built-in benchmark and fixed slots, open **What if problems cluster?** to vary the dependence of class labels while holding every project's marginal risk fixed. The browser conditions on each possible affected count and computes lower and upper bounds for the paired credit gap. At a given count every subset is equally likely. The [derivation](../docs/dependence.md) explains the two-count mixtures that attain the bounds. An export with this panel open includes the full conditional table and the mixtures. The main chart and the case explorer continue to use independent labels.
+
 ## Using your own scores
 
 The budget lab simulates two reports per case. It needs a labeled CSV so it can measure the consequences of opening the reports. See [the worked example](../data/scores.csv) and [methods](../docs/review.md).
@@ -55,7 +59,7 @@ unit-03,65,65,Recheck the grading rubric.,Recompute all totals.
 
 1. Choose a slot count, ranking rule and tie seed **before** inspecting outcomes. The initial values come from the lab. A threshold percentage becomes a whole number of slots rounded down.
 2. The queue sorts IDs lexicographically, applies a seeded Fisher–Yates shuffle using xorshift32, then applies a stable descending sort by combined suspicion. The first K cases go to review. This makes results reproducible even if the CSV arrives in another order.
-3. Inspect the proposals and record a preference, reject both or escalate. Decisions follow the case ID when the queue is re-ranked. Only decisions for cases inside the current cap count toward progress.
+3. Inspect the proposals and record a preference, reject both or escalate. The first decision or note freezes the queue’s rule and cap. To adopt later lab changes, select **Apply lab settings**. Decisions follow the case ID when the queue is re-ranked. Only decisions for cases inside the current cap count toward progress.
 4. Export the ledger before reloading. It contains every case’s rank, scores, routing, tie information, seed, cap, choice and notes. Proposal text is excluded. The queue does not execute code, apply proposals or determine whether they work.
 
 The built-in queue is a synthetic example for practicing the workflow. It contains no benchmark text or live model output. Imported data stays in the tab. Browser extensions and the security of your device are outside this guarantee.

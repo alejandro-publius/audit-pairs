@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 
-for (const pageName of ['lab', 'cases', 'queue', 'method'])
+for (const pageName of ['lab', 'lab?stress=open&regime=limited', 'cases', 'queue', 'method'])
   test(pageName + ' has no automated WCAG A/AA findings', async ({ page }) => {
     await page.goto('/#' + pageName)
     await expect(page.locator('h1')).toBeVisible()

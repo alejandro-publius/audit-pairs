@@ -2241,3 +2241,107 @@ dialog .panel-head h2 {
     height: 2px;
   }
 }
+
+.stress {
+  scroll-margin-top: 16px;
+}
+.stress button.panel-head {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  font-weight: 610;
+}
+.stress-indicator {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  font-size: 12px;
+  color: var(--a);
+  font-weight: 560;
+}
+.stress button[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+.stress-copy {
+  padding: 0 22px 18px;
+  font-size: 13px;
+  color: #5e5666;
+}
+.stress-copy:last-child {
+  padding-top: 16px;
+}
+.stress-copy p,
+.stress-copy ul {
+  margin-top: 9px;
+}
+.stress-copy ul {
+  padding-left: 18px;
+}
+.stress-copy b:not(.a, .b) {
+  color: var(--ink);
+}
+.stress .contrast {
+  background: var(--tint);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 14px 0;
+  gap: 4px;
+  padding: 13px 16px;
+  border-radius: 6px;
+}
+.stress .contrast span {
+  display: block;
+  font-size: 12px;
+}
+.stress .contrast strong {
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 580;
+  letter-spacing: -0.04em;
+}
+.stress thead th {
+  white-space: nowrap;
+}
+.stress .bar-cell {
+  text-align: center;
+}
+.stress td,
+.stress th {
+  padding-block: 8px;
+}
+@media (max-width: 650px) {
+  .stress button.panel-head {
+    padding: 16px;
+  }
+  .stress .stress-copy {
+    padding-inline: 16px;
+  }
+  .stress .contrast {
+    padding: 10px 7px;
+    gap: 6px;
+  }
+  .stress .contrast span {
+    font-size: 10px;
+  }
+  .stress .contrast strong {
+    font-size: clamp(11px, 3.65vw, 17px);
+  }
+  .stress .stress-indicator {
+    font-size: 0;
+    gap: 0;
+  }
+  .stress th,
+  .stress td {
+    padding-inline: 6px;
+    font-size: 11px;
+  }
+  .stress th:first-child {
+    padding-left: 14px;
+  }
+  .stress td:last-child,
+  .stress th:last-child {
+    padding-right: 14px;
+  }
+}
