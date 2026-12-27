@@ -12,7 +12,8 @@ import time
 from pathlib import Path
 from urllib.request import urlopen
 
-from .inputs import MODEL_DIGEST, MODEL_FILE, MODEL_URL, Proposal, inputs, prompt, protocol_sha
+from .inputs import Proposal, inputs, prompt, protocol_sha
+from .weights import PRIMARY, READERS, Checkpoint
 
 FIELDS = [
     "regime",
@@ -26,24 +27,24 @@ FIELDS = [
 ]
 
 
-def check_model(path: Path) -> None:
+def check_model(path: Path, weights: Checkpoint = PRIMARY) -> None:
     checksum = hashlib.sha256()
     with path.open("rb") as f:
         while chunk := f.read(1 << 20):
             checksum.update(chunk)
-    if checksum.hexdigest() != MODEL_DIGEST:
+    if checksum.hexdigest() != weights.digest:
         raise ValueError("Model digest mismatch")
 
 
-def fetch(path: Path) -> None:
+def fetch(path: Path, weights: Checkpoint = PRIMARY) -> None:
     """Fetch only by explicit request. Never overwrite an existing file."""
     if path.exists():
         raise FileExistsError(path)
     partial = path.with_suffix(".partial")
-    with partial.open("xb") as out, urlopen(MODEL_URL, timeout=180) as source:
+    with partial.open("xb") as out, urlopen(weights.url, timeout=180) as source:
         while chunk := source.read(1 << 20):
             out.write(chunk)
-    check_model(partial)
+    check_model(partial, weights)
     partial.rename(path)
 
 
@@ -104,10 +105,12 @@ class Reader:
         return [*p.identifier, len(p.text), n1, n2, f"{m1:.9f}", f"{m2:.9f}"]
 
 
-def run(model: Path, proposals: list[Proposal], dest: Path, threads: int) -> None:
+def run(
+    model: Path, proposals: list[Proposal], dest: Path, threads: int, weights: Checkpoint = PRIMARY
+) -> None:
     import llama_cpp
 
-    check_model(model)
+    check_model(model, weights)
     reader = Reader(model, threads)
     # Check prefix reuse without looking at benchmark outputs.
     neutral = "Use the same units of measurement throughout the paper."
@@ -119,7 +122,7 @@ def run(model: Path, proposals: list[Proposal], dest: Path, threads: int) -> Non
     reader.last = []
     reader.processed = 0
     metadata = {
-        "model_sha256": MODEL_DIGEST,
+        "model_sha256": weights.digest,
         "protocol_sha256": protocol_sha(),
         "python": platform.python_version(),
         "llama_cpp_python": llama_cpp.__version__,
@@ -161,8 +164,11 @@ def run(model: Path, proposals: list[Proposal], dest: Path, threads: int) -> Non
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--model", type=Path, default=Path(MODEL_FILE))
-    ap.add_argument("--download", action="store_true", help="Fetch the pinned 1.83 GB Qwen GGUF")
+    ap.add_argument(
+        "--model", type=Path, help="GGUF file. Defaults to the selected size's official filename."
+    )
+    ap.add_argument("--size", choices=tuple(READERS), default=PRIMARY.size)
+    ap.add_argument("--download", action="store_true", help="Fetch the selected official Q8_0 weights")
     ap.add_argument(
         "--source-dir", type=Path, help="Local directory with upstream CSVs, otherwise fetch by digest"
     )
@@ -178,11 +184,13 @@ def main() -> None:
         or args.output.with_suffix(".json").exists()
     ):
         ap.error("Use a positive thread count and a fresh .csv output path.")
+    weights = READERS[args.size]
+    path = args.model or Path(weights.filename)
     if args.download:
-        fetch(args.model)
-    if not args.model.is_file():
+        fetch(path, weights)
+    if not path.is_file():
         ap.error("Give a GGUF with --model, or pass --download to fetch it.")
-    run(args.model, inputs(args.source_dir), args.output, args.threads)
+    run(path, inputs(args.source_dir), args.output, args.threads, weights)
 
 
 if __name__ == "__main__":

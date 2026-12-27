@@ -15,7 +15,7 @@ No fine-tuning, benchmark text publication, hidden chain of thought or model-gen
 
 ## Repeat locally
 
-From the repository root, use Python 3.12 and a C++ compiler. A local rerun downloads about 1.83 GB of model weights, in addition to Python packages and the published CSVs. The model is [Qwen3-1.7B Q8_0](https://huggingface.co/Qwen/Qwen3-1.7B-GGUF/blob/90862c4b9d2787eaed51d12237eafdfe7c5f6077/LICENSE) and its digest is checked in [inputs.py](inputs.py). No commercial model API is called.
+From the repository root, use Python 3.12 and a C++ compiler. A local rerun downloads about 1.83 GB of model weights, in addition to Python packages and the published CSVs. The model is [Qwen3-1.7B Q8_0](https://huggingface.co/Qwen/Qwen3-1.7B-GGUF/blob/90862c4b9d2787eaed51d12237eafdfe7c5f6077/LICENSE) and its digest is checked in [weights.py](weights.py). No commercial model API is called.
 
 ~~~bash
 python3.12 -m venv .venv
@@ -34,3 +34,16 @@ The model uses Qwen3’s non-thinking chat framing, batch size 512 and a 2,048-t
 The primary contrast is pooled across the three distinct system pairs, with equal weights per source paper. Paper resampling describes the sensitivity of that contrast to the nine observed papers. It does not capture grader error or give 825 independent pieces of evidence.
 
 The system-share reference is an additional diagnostic. It keeps how often the selector chooses each auditor and erases specific information about the proposal by using that auditor’s unconditional average grade. The shares are estimated on the same sample. This reference helps distinguish which systems it favors from what it recognizes within a system. It is not a prospective policy.
+
+## Neighboring model sizes
+
+The [secondary check](../docs/size-check.md) runs exactly the same input builder and scoring code with the official Qwen3 0.6B and 4B Q8_0 checkpoints. The primary reader remains the default 1.7B model. The extra downloads total about 4.92 GB. From the same virtual environment, use fresh output paths.
+
+~~~bash
+for size in 0.6B 4B
+do
+  python -m selector.infer --size "$size" --download \
+    --model "local-runs/Qwen3-$size-Q8_0.gguf" \
+    --output "local-runs/reader-$size.csv" --threads 4
+done
+~~~

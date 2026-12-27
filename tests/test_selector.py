@@ -11,8 +11,9 @@ from tempfile import TemporaryDirectory
 from audit_pairs.data import Report, read_scores
 from audit_pairs.extensions import selection
 from selector.infer import FIELDS
-from selector.inputs import MODEL_DIGEST, prompt, protocol_sha, redact
+from selector.inputs import prompt, protocol_sha, redact
 from selector.replay import Candidate, Rating, load, lookup, prefer, summarize
+from selector.weights import PRIMARY, READERS
 
 
 class SelectorTests(unittest.TestCase):
@@ -84,7 +85,7 @@ class SelectorTests(unittest.TestCase):
             data.with_suffix(".json").write_text(
                 json.dumps(
                     {
-                        "model_sha256": MODEL_DIGEST,
+                        "model_sha256": PRIMARY.digest,
                         "protocol_sha256": protocol_sha(),
                         "prompt_count": 1196,
                         "margins_sha256": hashlib.sha256(data.read_bytes()).hexdigest(),
@@ -92,6 +93,8 @@ class SelectorTests(unittest.TestCase):
                 ),
                 encoding="utf-8",
             )
+            with self.assertRaisesRegex(ValueError, "Model or protocol"):
+                load(data, weights=READERS["0.6B"])
             valid, _ = load(data)
             self.assertEqual(len(valid), 600)
             data.write_bytes(data.read_bytes() + data.read_bytes().splitlines(keepends=True)[1])

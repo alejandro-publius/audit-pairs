@@ -20,7 +20,8 @@ from audit_pairs.stats import by_paper, contrast, mean
 
 from .index import HEADER, INDEX
 from .infer import FIELDS
-from .inputs import MODEL_DIGEST, protocol_sha
+from .inputs import protocol_sha
+from .weights import PRIMARY, Checkpoint
 
 MARGINS = Path(__file__).with_name("margins.csv")
 RULES = ("random", "length", "suspicion", "yes_a", "yes_b", "text", "best")
@@ -76,10 +77,10 @@ def lookup() -> dict[tuple[str, str, int], Key]:
     return index
 
 
-def load(path: Path = MARGINS, verify=True) -> tuple[Ratings, dict]:
+def load(path: Path = MARGINS, verify=True, *, weights: Checkpoint = PRIMARY) -> tuple[Ratings, dict]:
     info = json.loads(path.with_suffix(".json").read_text(encoding="utf-8"))
     if verify:
-        if info["model_sha256"] != MODEL_DIGEST or info["protocol_sha256"] != protocol_sha():
+        if info["model_sha256"] != weights.digest or info["protocol_sha256"] != protocol_sha():
             raise ValueError("Model or protocol mismatch")
         if hashlib.sha256(path.read_bytes()).hexdigest() != info["margins_sha256"]:
             raise ValueError("Margin file differs from inference manifest")
@@ -238,8 +239,8 @@ def flips(ratings: list[Rating]) -> dict:
     }
 
 
-def analyze(path: Path = MARGINS) -> dict:
-    ratings, metadata = load(path)
+def analyze(path: Path = MARGINS, *, weights: Checkpoint = PRIMARY) -> dict:
+    ratings, metadata = load(path, weights=weights)
     outputs = {
         "run": metadata,
         "input_tokens": sum(v.tokens for v in ratings.values()),
