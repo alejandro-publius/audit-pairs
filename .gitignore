@@ -10,3 +10,8 @@ dist/
 playwright-report/
 test-results/
 .vite/
+*.gguf
+*.partial
+*.eval
+raw_inputs/
+local-runs/
