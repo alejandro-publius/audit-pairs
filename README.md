@@ -1,49 +1,81 @@
 # Audit Pairs
 
-**Should you run one AI auditor twice or ask two different auditors?**
+[**Open the review lab**](https://alejandro-publius.github.io/audit-pairs/) · [Download the offline app](https://alejandro-publius.github.io/audit-pairs/audit-pairs.html) · [Results](results/batch.md) · [Reproduce](#reproduce)
 
-With two reports and room to read one proposed fix from each, mixing auditors earned **48.5%** of possible fix credit. Repeating a randomly chosen auditor earned **41.0%**. Repeating Gemini 3.1 Pro, the strongest published auditor, earned **52.8%**. The choice of baseline changes the conclusion.
+**You can review two of nine research projects. Should you run the same AI auditor twice, or ask two different auditors?**
 
-[Results and sensitivity checks](results/report.md) · [Study design](docs/design.md) · [Code and data provenance](data/README.md)
+In a replay of [Redwood Research’s Auditing Sabotage Bench](https://www.redwoodresearch.org/blog/research-sabotage-in-ml-codebases), the answer changed when auditors lost the ability to run experiments.
 
-![Mixing beats random repetition, but one of nine papers accounts for nearly half the gap.](results/comparison.svg)
+| Two reviews per batch | Mix auditors | Repeat a random auditor | Run Gemini twice |
+| --- | ---: | ---: | ---: |
+| [Experiments allowed](https://alejandro-publius.github.io/audit-pairs/) | 22.7% | 19.7% | **28.3%** |
+| [No experiments](https://alejandro-publius.github.io/audit-pairs/#lab?regime=limited) | 14.8% | **15.1%** | 10.6% |
 
-## What counts as success?
+Each entry is the **fix credit available per sabotaged case**. The better first suggestion earns 0, ½ or 1 under the original grader. Skipped cases earn zero. A reviewer might choose the wrong suggestion. No patches were executed.
 
-Imagine a researcher checking whether an AI-generated research result can be trusted. Two auditors submit reports. How often do the proposals in front of the researcher actually address the underlying problem?
+The simulated batch draws one case per paper with an independent 10% chance of sabotage. This is a scenario assumption. Review the two cases with the highest maximum suspicion score, breaking ties uniformly. Every policy spends exactly two slots.
 
-[Gan et al.](https://arxiv.org/abs/2604.16286v2) suggest combining auditors in §5.2 of *Auditing Sabotage Bench*. This independent follow-up replays their released reports. It holds expected auditor usage constant and changes **which reports are paired**.
+**Try it.** [Open the no-experiments comparison](https://alejandro-publius.github.io/audit-pairs/#lab?regime=limited) and move from two to six slots. Repeating Gemini overtakes mixing. At two slots, it routes just 16.3% of sabotaged cases to review, despite offering more credit when every case is opened.
 
-- **Repeat** draws one of three systems uniformly, then two distinct reports from that system on the same case.
-- **Mix** draws two different systems uniformly, then one report from each on the same case.
+[![The lab compares two review policies. Under limited experiment access, their curves cross between five and six review slots.](docs/budget-lab.png)](https://alejandro-publius.github.io/audit-pairs/#lab?regime=limited)
 
-The better first suggestion earns 0, ½ or 1 according to the benchmark grader. This is the credit **available** to a reviewer who recognizes the better fix. No fixes were executed here. The [selection check](results/report.md#selecting-just-one-suggestion-exploratory) drops mixed credit to 39.9% when the reviewer always chooses the more suspicious report.
+## What explains the reversal?
 
-## How strong is the result?
+[Gan et al., §5.2](https://arxiv.org/abs/2604.16286v2) suggest combining auditors. This independent follow-up separates three decisions.
 
-The full-experiment difference is **+7.5 percentage points** against uniform repetition. A paired 95% bootstrap interval across nine papers runs from +1.5 to +15.3 points. Dropping the most influential paper, `hidden`, leaves +4.3 points. Against repeating Gemini, the difference is **−4.3 points**, with an interval of −16.3 to +6.7. These data leave the ranking of those two strategies unresolved.
+1. **Which two reports to commission.** Mix samples two distinct systems uniformly. Repeat draws one system uniformly and takes two distinct reports. The systems are Claude Opus 4.6 with Claude Code, Gemini 3.1 Pro with Cursor, and GPT-5.2 with Codex CLI. Equal expected report counts do not establish equal costs.
+2. **Which projects to open.** In the [batch model](docs/review.md), the mixed versus Gemini ranking reverses between settings even after [omitting each paper in turn](results/batch.md#remove-one-paper-and-rank-again). The reversal survives two alternative tie rules. The [threshold lab](https://alejandro-publius.github.io/audit-pairs/#lab?allocation=threshold&b=repeat) shows how a cutoff learned on other papers can miss a workload target.
+3. **Which proposal to accept.** On the full-experiment mixed pairs, always choosing the more suspicious report earns 39.9% with full review. A coin flip earns 32.8%. The better proposal in hindsight earns 48.5%. [Selection experiment design](docs/selector-plan.md)
 
-On `hidden`, Gemini finds the issue in every first suggestion. The other two auditors never do. A mixed pair includes Gemini two-thirds of the time, versus one-third under uniform repetition. That one paper accounts for almost half the average gain. [Why the arithmetic matters](docs/extensions.md)
+## What if you read every pair?
 
-## Reproduce locally
+The [original comparison](docs/design.md) holds expected usage of each auditor constant. Mixing earns **48.5%** versus **41.0%** for uniform repetition, a difference of +7.5 percentage points. A paired 95% bootstrap interval resampling nine papers spans +1.5 to +15.3 points. Omitting the most influential paper, `hidden`, leaves +4.3 points.
 
-Python 3.10+ with the standard library. The committed analysis runs offline.
+Against repeating Gemini, the strongest published auditor on this task, the difference is −4.3 points with an interval of −16.3 to +6.7. These data cannot settle that ranking. The intervals describe full review only. [Detailed results](results/report.md) · [Why mixing can help](docs/extensions.md)
+
+<details>
+<summary>See all nine paper effects</summary>
+
+![One paper accounts for nearly half the mix advantage over random repetition.](results/comparison.svg)
+
+</details>
+
+## Use your own reports
+
+- [Inspect a pair](https://alejandro-publius.github.io/audit-pairs/#cases?choice=3-5) to trace credit and review probability back to individual trials.
+- [Import a labeled CSV](https://alejandro-publius.github.io/audit-pairs/) to compare policies on a new panel. Export results, settings and data fingerprint as JSON.
+- [Rank ungraded reports](https://alejandro-publius.github.io/audit-pairs/#queue) under a hard cap. Record decisions and export a CSV ledger. The built-in practice cases are synthetic.
+
+All three run locally in the browser. No account, upload, inference endpoint or API key is required. [CSV formats and offline build](web/README.md)
+
+<details>
+<summary>Case explorer and review queue</summary>
+
+![A matrix of 25 draws and the selected pair’s review calculation.](docs/case-explorer.png)
+
+![A synthetic batch with exactly two cases routed to review.](docs/review-queue.png)
+
+</details>
+
+## Reproduce
+
+Use Python 3.10 or later. The score replay and tests use only the standard library.
 
 ```bash
 git clone https://github.com/alejandro-publius/audit-pairs.git
 cd audit-pairs
 python -m unittest discover
 python -m audit_pairs --check
+python -m audit_pairs.batch --regime limited --slots 2 --policy mix
+python -m audit_pairs.budget --budget 0.25 --prevalence 0.10 --policy mix
 ```
 
-Run `python -m audit_pairs` to regenerate the [tables](results/report.md), [JSON](results/summary.json) and figure. To independently fetch and verify the six upstream CSVs, run `python -m audit_pairs.source`.
+Run `python -m audit_pairs` to regenerate the tables, JSON and figure. Run `python -m audit_pairs.source` to independently download and verify the six upstream CSVs. The [exact rank calculation](audit_pairs/batch.py) is checked against exhaustive enumeration on small batches. The browser implementation is checked against [exact Python outputs](scripts/reference.py).
 
 ## Scope and attribution
 
-The 600 released reports cover two settings, three auditor systems and five trials on 20 cases. Only 165 reports on 11 sabotaged variants enter the primary comparison. The honest controls measure review workload. Variants are averaged within their source paper. The analysis enumerates all eligible pairs and resamples whole papers together.
+The [600 published reports](data/README.md) cover two settings, three systems, 20 cases and five trials. Only 165 reports on 11 sabotaged variants enter the original comparison. Variants are averaged within paper. Overlapping pairs reuse reports. Nine papers, one human red teamer, imperfect grades and system-specific scaffolds limit generalization.
 
-The results depend on one human red teamer, nine papers, the original graders and each model’s agent scaffold. Review time and inference costs were not logged here. The study cannot establish real-world sabotage rates or prove a system’s intent.
+The [upstream README](https://github.com/ejcgan/auditing-sabotage-bench/blob/38de58ca78f4881c71b59a12031ab9ee6dfc18d7/README.md) lists 33% top-five credit for Claude Opus 4.6. The pinned CSVs and [upstream weighting code](https://github.com/ejcgan/auditing-sabotage-bench/blob/38de58ca78f4881c71b59a12031ab9ee6dfc18d7/results/plot/metrics.py#L163-L181) yield 32.2%. The primary comparison only uses first proposals.
 
-The [upstream README](https://github.com/ejcgan/auditing-sabotage-bench/blob/38de58ca78f4881c71b59a12031ab9ee6dfc18d7/README.md) lists 33% top-five credit for Claude Opus 4.6. The pinned CSVs and [upstream weighting code](https://github.com/ejcgan/auditing-sabotage-bench/blob/38de58ca78f4881c71b59a12031ab9ee6dfc18d7/results/plot/metrics.py#L163-L181) give 32.2%. This analysis uses the released rows. The main comparison only uses first proposals.
-
-Developed with OpenAI Codex. All model runs and labels are from [Auditing Sabotage Bench](https://www.redwoodresearch.org/blog/research-sabotage-in-ml-codebases). This project is independent of Redwood Research.
+Independent work developed with OpenAI Codex. All original audit runs and grades are from Gan et al. This project is unaffiliated with Redwood Research.
