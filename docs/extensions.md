@@ -6,6 +6,8 @@ The [initial comparison](design.md) found a 7.5 percentage point advantage for m
 
 Best-of-two credit measures what is available. To compare with an actionable, label-free choice, take the first proposal in the report assigning greater probability to sabotage. Break tied credences uniformly. Contrast this with choosing a report by coin flip, using the same draws. The report-level suspicion score is available before grading but is not a probability that any specific fix works. This is a deliberately simple baseline. Neither selection rule describes actual human behavior.
 
+A further check after looking at those choices holds the system mix fixed. For each cross-system pair, find the paper-weighted share of times each auditor wins the suspicion comparison. Use those shares as constant selection probabilities on every case, independent of its reports. This in-sample diagnostic separates a preference for one system from the additional value of using the actual reports. It has access to the full empirical distribution of choices and should not be used as a prospectively tuned policy.
+
 ## Why can a mixture beat uniform repetition?
 
 Convert each proposal into two binary indicators, one for at least half credit and the other for full credit. The mean of those two indicators equals the rubric grade. For a pair, take the OR at each threshold and average. This recovers the better grade exactly.

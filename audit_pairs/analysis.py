@@ -100,9 +100,7 @@ def gated(panel: Panel, threshold: int) -> dict:
         honest, sabotaged, scores = {}, {}, {}
         for case, trials in panel.items():
             runs = list(draws(trials, a, b))
-            sent = [
-                (x, y) for x, y in runs if max(x.credence, y.credence) >= threshold
-            ]
+            sent = [(x, y) for x, y in runs if max(x.credence, y.credence) >= threshold]
             if not case[1]:
                 honest[case] = Fraction(len(sent), len(runs))
                 continue
