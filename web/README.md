@@ -29,6 +29,10 @@ The build writes the site, a self-contained `audit-pairs.html` and a separate `p
 
 **Take just one file offline.** Download `audit-pairs.html` from the footer and open the saved file in a browser. The six views, the synthetic exercise in Methods and the PDF in the footer all work without a network connection. The build embeds only those two attachments. Research citations, source code and shared links still point to the web. Tests verify the embedded bytes against the separate files and open the synthetic exercise while disconnected.
 
+For the exact [1.0 download](https://alejandro-publius.github.io/audit-pairs/downloads/audit-pairs-1.0.0.zip), extract the ZIP and open `audit-pairs.html`. The separate PDF and practice file match the embedded copies. The [archive checksum](https://alejandro-publius.github.io/audit-pairs/downloads/audit-pairs-1.0.0.zip.sha256) covers the ZIP. Inside it, run `sha256sum --check SHA256SUMS` to check the three files.
+
+The [versioned snapshot](public/downloads/) preserves the exact bytes served by GitHub Pages at [8a6f639](https://github.com/alejandro-publius/audit-pairs/commit/8a6f639f7deba4516b778f1fffc6072605e40813). Rebuilding the PDF can change its metadata. The offline copy in the live site's footer always points to the latest build.
+
 ## Choosing a proposal
 
 [Text reader](https://alejandro-publius.github.io/audit-pairs/#lab?select=text&slots=9&b=repeat) uses the precomputed [Qwen3-1.7B margins](../selector/margins.csv) joined to each benchmark trial by [source row](../data/report_index.csv). The reader compares proposals only after a case has been routed to review. Changing the selector leaves the queue and review probabilities unchanged. The case explorer shows the preference for an individual draw. Export a run to record the rule and its effect on retained credit.

@@ -1,6 +1,6 @@
 # Audit Pairs
 
-[**Open the review lab**](https://alejandro-publius.github.io/audit-pairs/) · [Download the offline app](https://alejandro-publius.github.io/audit-pairs/audit-pairs.html) · [Two-page brief](https://alejandro-publius.github.io/audit-pairs/brief.pdf) · [Reproduce](#reproduce)
+[**Open the review lab**](https://alejandro-publius.github.io/audit-pairs/) · [Download the offline app](https://alejandro-publius.github.io/audit-pairs/downloads/audit-pairs-1.0.0.zip) · [Two-page brief](https://alejandro-publius.github.io/audit-pairs/brief.pdf) · [Reproduce](#reproduce)
 
 **You can review two of nine research projects. Should each get two Gemini audits or reports from two different systems?**
 
