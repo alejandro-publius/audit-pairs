@@ -25,6 +25,7 @@ jobs:
       - run: python -m audit_pairs --check
       - run: python -m audit_pairs.dependence --check
       - run: python -m selector --check
+      - run: python -m selector.cutoff --check
       - run: python -m audit_pairs.timing --check
 
   lab:

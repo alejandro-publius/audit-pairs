@@ -15,13 +15,8 @@ from .data import read_scores
 from .stats import mean
 
 
-def inclusion(others: Iterable[tuple[F, F, F]]) -> tuple[F, ...]:
-    """Focal draw's inclusion probability for every cap, from zero through all.
-
-    Each competitor independently scores higher, ties, or scores lower. Retain
-    the joint count of strictly higher and equally ranked cases. Conditional on
-    these counts the focal draw's rank is uniform on h+1 through h+t+1.
-    """
+def rank_counts(others: Iterable[tuple[F, F, F]]) -> tuple[int, dict[tuple[int, int], F]]:
+    """Field size and joint distribution of (strictly higher, tied) rival counts."""
     counts = {(0, 0): F(1)}
     n = 1
     for higher, equal, lower in others:
@@ -37,6 +32,17 @@ def inclusion(others: Iterable[tuple[F, F, F]]) -> tuple[F, ...]:
                 nxt[h, t] += w * lower
         counts = dict(nxt)
         n += 1
+    return n, counts
+
+
+def inclusion(others: Iterable[tuple[F, F, F]]) -> tuple[F, ...]:
+    """Focal draw's inclusion probability for every cap, from zero through all.
+
+    Each competitor independently scores higher, ties, or scores lower. Retain
+    the joint count of strictly higher and equally ranked cases. Conditional on
+    these counts the focal draw's rank is uniform on h+1 through h+t+1.
+    """
+    n, counts = rank_counts(others)
     ranks = [F(0)] * (n + 1)
     for (h, t), w in counts.items():
         for rank in range(h + 1, h + t + 2):

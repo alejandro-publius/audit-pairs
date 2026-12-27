@@ -40,6 +40,15 @@ The primary contrast is pooled across the three distinct system pairs, with equa
 
 The system-share reference is an additional diagnostic. It keeps how often the selector chooses each auditor and erases specific information about the proposal by using that auditor’s unconditional average grade. The shares are estimated on the same sample. This reference helps distinguish which systems it favors from what it recognizes within a system. It is not a prospective policy.
 
+## Where to spend model calls
+
+The [cutoff experiment](../results/cutoff.md) holds the report budget fixed. The same saved text ratings can resolve ties for the last slot, choose a proposal after opening a project or do both. The cost calculation charges for losing a contested tie too. [Derivation and assumptions](../docs/cutoff.md).
+
+~~~bash
+python -m selector.cutoff --check
+python -m selector.cutoff --margins local-runs/margins.csv --out local-runs/results
+~~~
+
 ## Neighboring model sizes
 
 The [secondary check](../docs/size-check.md) runs exactly the same input builder and scoring code with the official Qwen3 0.6B and 4B Q8_0 checkpoints. The primary reader remains the default 1.7B model. The extra downloads total about 4.92 GB. From the same virtual environment, use fresh output paths.

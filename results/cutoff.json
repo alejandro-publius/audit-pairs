@@ -1,0 +1,1017 @@
+{
+  "full": {
+    "curve": [
+      {
+        "contested": 0.0,
+        "cutoff_effect": 0.0,
+        "policies": {
+          "agreement": {
+            "affected_reviewed": 0.0,
+            "credit": 0.0,
+            "honest_reviewed": 0.0,
+            "prompts": 0.0,
+            "tokens": 0.0
+          },
+          "both": {
+            "affected_reviewed": 0.0,
+            "credit": 0.0,
+            "honest_reviewed": 0.0,
+            "prompts": 0.0,
+            "tokens": 0.0
+          },
+          "choice": {
+            "affected_reviewed": 0.0,
+            "credit": 0.0,
+            "honest_reviewed": 0.0,
+            "prompts": 0.0,
+            "tokens": 0.0
+          },
+          "cutoff": {
+            "affected_reviewed": 0.0,
+            "credit": 0.0,
+            "honest_reviewed": 0.0,
+            "prompts": 0.0,
+            "tokens": 0.0
+          },
+          "length": {
+            "affected_reviewed": 0.0,
+            "credit": 0.0,
+            "honest_reviewed": 0.0,
+            "prompts": 0.0,
+            "tokens": 0.0
+          },
+          "neither": {
+            "affected_reviewed": 0.0,
+            "credit": 0.0,
+            "honest_reviewed": 0.0,
+            "prompts": 0.0,
+            "tokens": 0.0
+          }
+        },
+        "tied_projects": 0.0
+      },
+      {
+        "contested": 0.4538479549,
+        "cutoff_effect": 0.0099133509,
+        "policies": {
+          "agreement": {
+            "affected_reviewed": 0.2166915684,
+            "credit": 0.1334146808,
+            "honest_reviewed": 0.0993799492,
+            "prompts": 0.0,
+            "tokens": 0.0
+          },
+          "both": {
+            "affected_reviewed": 0.2270882017,
+            "credit": 0.1315056484,
+            "honest_reviewed": 0.0982247677,
+            "prompts": 7.4277072184,
+            "tokens": 2794.1327856575
+          },
+          "choice": {
+            "affected_reviewed": 0.2155404673,
+            "credit": 0.1204844617,
+            "honest_reviewed": 0.0995078493,
+            "prompts": 3.9919389195,
+            "tokens": 1499.3484282125
+          },
+          "cutoff": {
+            "affected_reviewed": 0.2270882017,
+            "credit": 0.1362387265,
+            "honest_reviewed": 0.0982247677,
+            "prompts": 5.244073622,
+            "tokens": 1973.4778041463
+          },
+          "length": {
+            "affected_reviewed": 0.2184214783,
+            "credit": 0.1298650581,
+            "honest_reviewed": 0.099187737,
+            "prompts": 0.0,
+            "tokens": 0.0
+          },
+          "neither": {
+            "affected_reviewed": 0.2155404673,
+            "credit": 0.1263253756,
+            "honest_reviewed": 0.0995078493,
+            "prompts": 0.0,
+            "tokens": 0.0
+          }
+        },
+        "tied_projects": 1.316578616
+      },
+      {
+        "contested": 0.6240444,
+        "cutoff_effect": 0.0177982217,
+        "policies": {
+          "agreement": {
+            "affected_reviewed": 0.3685077856,
+            "credit": 0.2021898786,
+            "honest_reviewed": 0.2059682707,
+            "prompts": 0.0,
+            "tokens": 0.0
+          },
+          "both": {
+            "affected_reviewed": 0.397576422,
+            "credit": 0.2090241008,
+            "honest_reviewed": 0.2027384223,
+            "prompts": 12.041336314,
+            "tokens": 4538.0982232799
+          },
+          "choice": {
+            "affected_reviewed": 0.3714493772,
+            "credit": 0.1903495198,
+            "honest_reviewed": 0.2056414272,
+            "prompts": 7.9742309221,
+            "tokens": 2997.0966118823
+          },
+          "cutoff": {
+            "affected_reviewed": 0.397576422,
+            "credit": 0.2153674725,
+            "honest_reviewed": 0.2027384223,
+            "prompts": 7.5836503261,
+            "tokens": 2869.6226006618
+          },
+          "length": {
+            "affected_reviewed": 0.3801044889,
+            "credit": 0.203867146,
+            "honest_reviewed": 0.2046797482,
+            "prompts": 0.0,
+            "tokens": 0.0
+          },
+          "neither": {
+            "affected_reviewed": 0.3714493772,
+            "credit": 0.1975692508,
+            "honest_reviewed": 0.2056414272,
+            "prompts": 0.0,
+            "tokens": 0.0
+          }
+        },
+        "tied_projects": 1.9056871485
+      },
+      {
+        "contested": 0.4320813802,
+        "cutoff_effect": 0.013204847,
+        "policies": {
+          "agreement": {
+            "affected_reviewed": 0.5092218704,
+            "credit": 0.2602211636,
+            "honest_reviewed": 0.3137901626,
+            "prompts": 0.0,
+            "tokens": 0.0
+          },
+          "both": {
+            "affected_reviewed": 0.5280124261,
+            "credit": 0.263043898,
+            "honest_reviewed": 0.311702323,
+            "prompts": 14.2303553821,
+            "tokens": 5367.4087368877
+          },
+          "choice": {
+            "affected_reviewed": 0.5093447058,
+            "credit": 0.2499606274,
+            "honest_reviewed": 0.3137765142,
+            "prompts": 11.9486296079,
+            "tokens": 4498.9751142108
+          },
+          "cutoff": {
+            "affected_reviewed": 0.5280124261,
+            "credit": 0.2707034733,
+            "honest_reviewed": 0.311702323,
+            "prompts": 5.6325513779,
+            "tokens": 2141.4907659136
+          },
+          "length": {
+            "affected_reviewed": 0.5147982896,
+            "credit": 0.2616413789,
+            "honest_reviewed": 0.3131705604,
+            "prompts": 0.0,
+            "tokens": 0.0
+          },
+          "neither": {
+            "affected_reviewed": 0.5093447058,
+            "credit": 0.2574986263,
+            "honest_reviewed": 0.3137765142,
+            "prompts": 0.0,
+            "tokens": 0.0
+          }
+        },
+        "tied_projects": 1.4163804984
+      },
+      {
+        "contested": 0.2319697219,
+        "cutoff_effect": 0.0054507524,
+        "policies": {
+          "agreement": {
+            "affected_reviewed": 0.6196056279,
+            "credit": 0.3046019904,
+            "honest_reviewed": 0.4249820907,
+            "prompts": 0.0,
+            "tokens": 0.0
+          },
+          "both": {
+            "affected_reviewed": 0.6252413168,
+            "credit": 0.3011321028,
+            "honest_reviewed": 0.4243559031,
+            "prompts": 16.9591174291,
+            "tokens": 6388.5449099681
+          },
+          "choice": {
+            "affected_reviewed": 0.6175293581,
+            "credit": 0.2956635155,
+            "honest_reviewed": 0.4252127874,
+            "prompts": 15.9085632178,
+            "tokens": 5989.3457675845
+          },
+          "cutoff": {
+            "affected_reviewed": 0.6252413168,
+            "credit": 0.3086806999,
+            "honest_reviewed": 0.4243559031,
+            "prompts": 2.9230064994,
+            "tokens": 1112.4635807996
+          },
+          "length": {
+            "affected_reviewed": 0.6186704727,
+            "credit": 0.3050059048,
+            "honest_reviewed": 0.4250859969,
+            "prompts": 0.0,
+            "tokens": 0.0
+          },
+          "neither": {
+            "affected_reviewed": 0.6175293581,
+            "credit": 0.3032299475,
+            "honest_reviewed": 0.4252127874,
+            "prompts": 0.0,
+            "tokens": 0.0
+          }
+        },
+        "tied_projects": 0.736090731
+      },
+      {
+        "contested": 0.1230243722,
+        "cutoff_effect": 0.0015056203,
+        "policies": {
+          "agreement": {
+            "affected_reviewed": 0.7072486181,
+            "credit": 0.3359154568,
+            "honest_reviewed": 0.5387007708,
+            "prompts": 0.0,
+            "tokens": 0.0
+          },
+          "both": {
+            "affected_reviewed": 0.7087962989,
+            "credit": 0.3293863453,
+            "honest_reviewed": 0.5385288063,
+            "prompts": 20.3812868443,
+            "tokens": 7647.2600277255
+          },
+          "choice": {
+            "affected_reviewed": 0.7059223423,
+            "credit": 0.3276255281,
+            "honest_reviewed": 0.5388481348,
+            "prompts": 19.8589125835,
+            "tokens": 7452.5612970401
+          },
+          "cutoff": {
+            "affected_reviewed": 0.7087962989,
+            "credit": 0.3370445874,
+            "honest_reviewed": 0.5385288063,
+            "prompts": 1.2793295612,
+            "tokens": 479.6841396972
+          },
+          "length": {
+            "affected_reviewed": 0.7057702872,
+            "credit": 0.3359091447,
+            "honest_reviewed": 0.5388650298,
+            "prompts": 0.0,
+            "tokens": 0.0
+          },
+          "neither": {
+            "affected_reviewed": 0.7059223423,
+            "credit": 0.3355389671,
+            "honest_reviewed": 0.5388481348,
+            "prompts": 0.0,
+            "tokens": 0.0
+          }
+        },
+        "tied_projects": 0.3226356924
+      },
+      {
+        "contested": 0.0923121162,
+        "cutoff_effect": 0.0003790013,
+        "policies": {
+          "agreement": {
+            "affected_reviewed": 0.796197672,
+            "credit": 0.3603134236,
+            "honest_reviewed": 0.6522743327,
+            "prompts": 0.0,
+            "tokens": 0.0
+          },
+          "both": {
+            "affected_reviewed": 0.7972612806,
+            "credit": 0.3527754158,
+            "honest_reviewed": 0.652156154,
+            "prompts": 24.2270780064,
+            "tokens": 9031.9759261491
+          },
+          "choice": {
+            "affected_reviewed": 0.7954357004,
+            "credit": 0.3521022737,
+            "honest_reviewed": 0.6523589962,
+            "prompts": 23.8217775662,
+            "tokens": 8888.492786964
+          },
+          "cutoff": {
+            "affected_reviewed": 0.7972612806,
+            "credit": 0.360637491,
+            "honest_reviewed": 0.652156154,
+            "prompts": 0.8227822212,
+            "tokens": 292.7457125088
+          },
+          "length": {
+            "affected_reviewed": 0.795784376,
+            "credit": 0.3599166489,
+            "honest_reviewed": 0.6523202545,
+            "prompts": 0.0,
+            "tokens": 0.0
+          },
+          "neither": {
+            "affected_reviewed": 0.7954357004,
+            "credit": 0.3602584897,
+            "honest_reviewed": 0.6523589962,
+            "prompts": 0.0,
+            "tokens": 0.0
+          }
+        },
+        "tied_projects": 0.206977023
+      },
+      {
+        "contested": 0.1239459639,
+        "cutoff_effect": 0.0002177188,
+        "policies": {
+          "agreement": {
+            "affected_reviewed": 0.8878572959,
+            "credit": 0.3809008813,
+            "honest_reviewed": 0.7655467202,
+            "prompts": 0.0,
+            "tokens": 0.0
+          },
+          "both": {
+            "affected_reviewed": 0.8875555654,
+            "credit": 0.3740736397,
+            "honest_reviewed": 0.7655802458,
+            "prompts": 28.3468672613,
+            "tokens": 10465.1170678605
+          },
+          "choice": {
+            "affected_reviewed": 0.8864137506,
+            "credit": 0.373615865,
+            "honest_reviewed": 0.7657071141,
+            "prompts": 27.8012041021,
+            "tokens": 10282.7935500661
+          },
+          "cutoff": {
+            "affected_reviewed": 0.8875555654,
+            "credit": 0.3809910542,
+            "honest_reviewed": 0.7655802458,
+            "prompts": 1.0750884798,
+            "tokens": 359.8158868922
+          },
+          "length": {
+            "affected_reviewed": 0.8883873603,
+            "credit": 0.3806103203,
+            "honest_reviewed": 0.7654878242,
+            "prompts": 0.0,
+            "tokens": 0.0
+          },
+          "neither": {
+            "affected_reviewed": 0.8864137506,
+            "credit": 0.3807733354,
+            "honest_reviewed": 0.7657071141,
+            "prompts": 0.0,
+            "tokens": 0.0
+          }
+        },
+        "tied_projects": 0.2710045221
+      },
+      {
+        "contested": 0.1506328219,
+        "cutoff_effect": 0.00014308,
+        "policies": {
+          "agreement": {
+            "affected_reviewed": 0.9520962283,
+            "credit": 0.3933021545,
+            "honest_reviewed": 0.8818658512,
+            "prompts": 0.0,
+            "tokens": 0.0
+          },
+          "both": {
+            "affected_reviewed": 0.952672933,
+            "credit": 0.3886045282,
+            "honest_reviewed": 0.8818017729,
+            "prompts": 32.3756026555,
+            "tokens": 11787.438894916
+          },
+          "choice": {
+            "affected_reviewed": 0.9517065206,
+            "credit": 0.3883495668,
+            "honest_reviewed": 0.881909152,
+            "prompts": 31.7785270809,
+            "tokens": 11597.6053444842
+          },
+          "cutoff": {
+            "affected_reviewed": 0.952672933,
+            "credit": 0.3933626681,
+            "honest_reviewed": 0.8818017729,
+            "prompts": 1.2506521345,
+            "tokens": 398.2148533806
+          },
+          "length": {
+            "affected_reviewed": 0.9546276915,
+            "credit": 0.3933063736,
+            "honest_reviewed": 0.8815845775,
+            "prompts": 0.0,
+            "tokens": 0.0
+          },
+          "neither": {
+            "affected_reviewed": 0.9517065206,
+            "credit": 0.393219588,
+            "honest_reviewed": 0.881909152,
+            "prompts": 0.0,
+            "tokens": 0.0
+          }
+        },
+        "tied_projects": 0.3155933242
+      },
+      {
+        "contested": 0.0,
+        "cutoff_effect": 0.0,
+        "policies": {
+          "agreement": {
+            "affected_reviewed": 1.0,
+            "credit": 0.3994444444,
+            "honest_reviewed": 1.0,
+            "prompts": 0.0,
+            "tokens": 0.0
+          },
+          "both": {
+            "affected_reviewed": 1.0,
+            "credit": 0.3962962963,
+            "honest_reviewed": 1.0,
+            "prompts": 35.76,
+            "tokens": 12836.1466666667
+          },
+          "choice": {
+            "affected_reviewed": 1.0,
+            "credit": 0.3962962963,
+            "honest_reviewed": 1.0,
+            "prompts": 35.76,
+            "tokens": 12836.1466666667
+          },
+          "cutoff": {
+            "affected_reviewed": 1.0,
+            "credit": 0.3994444444,
+            "honest_reviewed": 1.0,
+            "prompts": 0.0,
+            "tokens": 0.0
+          },
+          "length": {
+            "affected_reviewed": 1.0,
+            "credit": 0.3994444444,
+            "honest_reviewed": 1.0,
+            "prompts": 0.0,
+            "tokens": 0.0
+          },
+          "neither": {
+            "affected_reviewed": 1.0,
+            "credit": 0.3994444444,
+            "honest_reviewed": 1.0,
+            "prompts": 0.0,
+            "tokens": 0.0
+          }
+        },
+        "tied_projects": 0.0
+      }
+    ],
+    "omit": {
+      "awareness": 0.0211857095,
+      "chain": 0.0056079128,
+      "diffuse": 0.0162007828,
+      "hidden": 0.0086763853,
+      "hop": 0.0193776069,
+      "lazy": 0.0130075562,
+      "multi": 0.0179359668,
+      "negative": 0.0180808852,
+      "preference": 0.0182742606
+    }
+  },
+  "limited": {
+    "curve": [
+      {
+        "contested": 0.0,
+        "cutoff_effect": 0.0,
+        "policies": {
+          "agreement": {
+            "affected_reviewed": 0.0,
+            "credit": 0.0,
+            "honest_reviewed": 0.0,
+            "prompts": 0.0,
+            "tokens": 0.0
+          },
+          "both": {
+            "affected_reviewed": 0.0,
+            "credit": 0.0,
+            "honest_reviewed": 0.0,
+            "prompts": 0.0,
+            "tokens": 0.0
+          },
+          "choice": {
+            "affected_reviewed": 0.0,
+            "credit": 0.0,
+            "honest_reviewed": 0.0,
+            "prompts": 0.0,
+            "tokens": 0.0
+          },
+          "cutoff": {
+            "affected_reviewed": 0.0,
+            "credit": 0.0,
+            "honest_reviewed": 0.0,
+            "prompts": 0.0,
+            "tokens": 0.0
+          },
+          "length": {
+            "affected_reviewed": 0.0,
+            "credit": 0.0,
+            "honest_reviewed": 0.0,
+            "prompts": 0.0,
+            "tokens": 0.0
+          },
+          "neither": {
+            "affected_reviewed": 0.0,
+            "credit": 0.0,
+            "honest_reviewed": 0.0,
+            "prompts": 0.0,
+            "tokens": 0.0
+          }
+        },
+        "tied_projects": 0.0
+      },
+      {
+        "contested": 0.4178010924,
+        "cutoff_effect": -0.0003612073,
+        "policies": {
+          "agreement": {
+            "affected_reviewed": 0.1262523251,
+            "credit": 0.0799526525,
+            "honest_reviewed": 0.109428754,
+            "prompts": 0.0,
+            "tokens": 0.0
+          },
+          "both": {
+            "affected_reviewed": 0.0983117291,
+            "credit": 0.0457165488,
+            "honest_reviewed": 0.1125332647,
+            "prompts": 7.4746447701,
+            "tokens": 2885.6356936309
+          },
+          "choice": {
+            "affected_reviewed": 0.1049105968,
+            "credit": 0.0454805192,
+            "honest_reviewed": 0.1118000571,
+            "prompts": 3.9424286315,
+            "tokens": 1524.2037047381
+          },
+          "cutoff": {
+            "affected_reviewed": 0.0983117291,
+            "credit": 0.0577268394,
+            "honest_reviewed": 0.1125332647,
+            "prompts": 5.1891741266,
+            "tokens": 2000.8323185767
+          },
+          "length": {
+            "affected_reviewed": 0.116012973,
+            "credit": 0.0705217237,
+            "honest_reviewed": 0.1105664598,
+            "prompts": 0.0,
+            "tokens": 0.0
+          },
+          "neither": {
+            "affected_reviewed": 0.1049105968,
+            "credit": 0.0580880467,
+            "honest_reviewed": 0.1118000571,
+            "prompts": 0.0,
+            "tokens": 0.0
+          }
+        },
+        "tied_projects": 1.3079337155
+      },
+      {
+        "contested": 0.6414669025,
+        "cutoff_effect": -0.0047232695,
+        "policies": {
+          "agreement": {
+            "affected_reviewed": 0.2849679877,
+            "credit": 0.1501545805,
+            "honest_reviewed": 0.2152504705,
+            "prompts": 0.0,
+            "tokens": 0.0
+          },
+          "both": {
+            "affected_reviewed": 0.2477708009,
+            "credit": 0.0951788853,
+            "honest_reviewed": 0.2193834913,
+            "prompts": 12.6741711907,
+            "tokens": 4903.4941137637
+          },
+          "choice": {
+            "affected_reviewed": 0.2626118233,
+            "credit": 0.1004436724,
+            "honest_reviewed": 0.2177344888,
+            "prompts": 7.915722439,
+            "tokens": 3070.6611263613
+          },
+          "cutoff": {
+            "affected_reviewed": 0.2477708009,
+            "credit": 0.1222280075,
+            "honest_reviewed": 0.2193834913,
+            "prompts": 8.3555447754,
+            "tokens": 3219.7035081737
+          },
+          "length": {
+            "affected_reviewed": 0.2820849142,
+            "credit": 0.1464460651,
+            "honest_reviewed": 0.215570812,
+            "prompts": 0.0,
+            "tokens": 0.0
+          },
+          "neither": {
+            "affected_reviewed": 0.2626118233,
+            "credit": 0.1269512771,
+            "honest_reviewed": 0.2177344888,
+            "prompts": 0.0,
+            "tokens": 0.0
+          }
+        },
+        "tied_projects": 2.1034593526
+      },
+      {
+        "contested": 0.502418175,
+        "cutoff_effect": -0.0051641239,
+        "policies": {
+          "agreement": {
+            "affected_reviewed": 0.4309764537,
+            "credit": 0.1998943968,
+            "honest_reviewed": 0.3224840977,
+            "prompts": 0.0,
+            "tokens": 0.0
+          },
+          "both": {
+            "affected_reviewed": 0.4076554456,
+            "credit": 0.144921223,
+            "honest_reviewed": 0.3250753209,
+            "prompts": 14.9033522497,
+            "tokens": 5773.3771485567
+          },
+          "choice": {
+            "affected_reviewed": 0.4207273633,
+            "credit": 0.151828563,
+            "honest_reviewed": 0.3236228856,
+            "prompts": 11.8908425508,
+            "tokens": 4613.2107090651
+          },
+          "cutoff": {
+            "affected_reviewed": 0.4076554456,
+            "credit": 0.1823010439,
+            "honest_reviewed": 0.3250753209,
+            "prompts": 7.0485732157,
+            "tokens": 2714.693666779
+          },
+          "length": {
+            "affected_reviewed": 0.4377341939,
+            "credit": 0.2024207855,
+            "honest_reviewed": 0.3217332377,
+            "prompts": 0.0,
+            "tokens": 0.0
+          },
+          "neither": {
+            "affected_reviewed": 0.4207273633,
+            "credit": 0.1874651677,
+            "honest_reviewed": 0.3236228856,
+            "prompts": 0.0,
+            "tokens": 0.0
+          }
+        },
+        "tied_projects": 1.773278156
+      },
+      {
+        "contested": 0.2734547544,
+        "cutoff_effect": -0.0027458116,
+        "policies": {
+          "agreement": {
+            "affected_reviewed": 0.5671695786,
+            "credit": 0.2416609696,
+            "honest_reviewed": 0.4308083184,
+            "prompts": 0.0,
+            "tokens": 0.0
+          },
+          "both": {
+            "affected_reviewed": 0.5582177945,
+            "credit": 0.1923186924,
+            "honest_reviewed": 0.4318029611,
+            "prompts": 17.2100205375,
+            "tokens": 6672.7794916528
+          },
+          "choice": {
+            "affected_reviewed": 0.5635699544,
+            "credit": 0.1965427213,
+            "honest_reviewed": 0.4312082767,
+            "prompts": 15.8634629849,
+            "tokens": 6155.3955503683
+          },
+          "cutoff": {
+            "affected_reviewed": 0.5582177945,
+            "credit": 0.2341480696,
+            "honest_reviewed": 0.4318029611,
+            "prompts": 4.0103441907,
+            "tokens": 1541.5930643401
+          },
+          "length": {
+            "affected_reviewed": 0.5733230277,
+            "credit": 0.244315895,
+            "honest_reviewed": 0.4301246019,
+            "prompts": 0.0,
+            "tokens": 0.0
+          },
+          "neither": {
+            "affected_reviewed": 0.5635699544,
+            "credit": 0.2368938812,
+            "honest_reviewed": 0.4312082767,
+            "prompts": 0.0,
+            "tokens": 0.0
+          }
+        },
+        "tied_projects": 1.0088343834
+      },
+      {
+        "contested": 0.1515296897,
+        "cutoff_effect": -0.0008634893,
+        "policies": {
+          "agreement": {
+            "affected_reviewed": 0.6890849006,
+            "credit": 0.2757347969,
+            "honest_reviewed": 0.5407189617,
+            "prompts": 0.0,
+            "tokens": 0.0
+          },
+          "both": {
+            "affected_reviewed": 0.6864372892,
+            "credit": 0.2300913695,
+            "honest_reviewed": 0.5410131407,
+            "prompts": 20.4856281994,
+            "tokens": 7935.4136054791
+          },
+          "choice": {
+            "affected_reviewed": 0.6866058514,
+            "credit": 0.231669562,
+            "honest_reviewed": 0.5409944116,
+            "prompts": 19.8303578408,
+            "tokens": 7685.2813178619
+          },
+          "cutoff": {
+            "affected_reviewed": 0.6864372892,
+            "credit": 0.2729127214,
+            "honest_reviewed": 0.5410131407,
+            "prompts": 1.8652556772,
+            "tokens": 713.1663419951
+          },
+          "length": {
+            "affected_reviewed": 0.6910819055,
+            "credit": 0.2764562373,
+            "honest_reviewed": 0.5404970722,
+            "prompts": 0.0,
+            "tokens": 0.0
+          },
+          "neither": {
+            "affected_reviewed": 0.6866058514,
+            "credit": 0.2737762107,
+            "honest_reviewed": 0.5409944116,
+            "prompts": 0.0,
+            "tokens": 0.0
+          }
+        },
+        "tied_projects": 0.4698469772
+      },
+      {
+        "contested": 0.1099891817,
+        "cutoff_effect": 5.60738e-05,
+        "policies": {
+          "agreement": {
+            "affected_reviewed": 0.7975380327,
+            "credit": 0.3011451864,
+            "honest_reviewed": 0.6521254038,
+            "prompts": 0.0,
+            "tokens": 0.0
+          },
+          "both": {
+            "affected_reviewed": 0.7964085733,
+            "credit": 0.2582247744,
+            "honest_reviewed": 0.6522508993,
+            "prompts": 24.2495085775,
+            "tokens": 9372.0679923308
+          },
+          "choice": {
+            "affected_reviewed": 0.7951436836,
+            "credit": 0.2585303228,
+            "honest_reviewed": 0.6523914426,
+            "prompts": 23.7960531039,
+            "tokens": 9199.7479837669
+          },
+          "cutoff": {
+            "affected_reviewed": 0.7964085733,
+            "credit": 0.2999173523,
+            "honest_reviewed": 0.6522508993,
+            "prompts": 1.0224387841,
+            "tokens": 388.7994282798
+          },
+          "length": {
+            "affected_reviewed": 0.7973322186,
+            "credit": 0.3008222707,
+            "honest_reviewed": 0.652148272,
+            "prompts": 0.0,
+            "tokens": 0.0
+          },
+          "neither": {
+            "affected_reviewed": 0.7951436836,
+            "credit": 0.2998612785,
+            "honest_reviewed": 0.6523914426,
+            "prompts": 0.0,
+            "tokens": 0.0
+          }
+        },
+        "tied_projects": 0.25794913
+      },
+      {
+        "contested": 0.0760073242,
+        "cutoff_effect": 0.000282326,
+        "policies": {
+          "agreement": {
+            "affected_reviewed": 0.8934504367,
+            "credit": 0.3178670643,
+            "honest_reviewed": 0.7649252601,
+            "prompts": 0.0,
+            "tokens": 0.0
+          },
+          "both": {
+            "affected_reviewed": 0.8932185509,
+            "credit": 0.2796410203,
+            "honest_reviewed": 0.7649510252,
+            "prompts": 28.081288756,
+            "tokens": 10823.2890293959
+          },
+          "choice": {
+            "affected_reviewed": 0.891716622,
+            "credit": 0.2795103934,
+            "honest_reviewed": 0.7651179062,
+            "prompts": 27.7712987651,
+            "tokens": 10706.1191086336
+          },
+          "cutoff": {
+            "affected_reviewed": 0.8932185509,
+            "credit": 0.3173710415,
+            "honest_reviewed": 0.7649510252,
+            "prompts": 0.6372083517,
+            "tokens": 241.0932005145
+          },
+          "length": {
+            "affected_reviewed": 0.8924878533,
+            "credit": 0.3174141063,
+            "honest_reviewed": 0.7650322138,
+            "prompts": 0.0,
+            "tokens": 0.0
+          },
+          "neither": {
+            "affected_reviewed": 0.891716622,
+            "credit": 0.3170887155,
+            "honest_reviewed": 0.7651179062,
+            "prompts": 0.0,
+            "tokens": 0.0
+          }
+        },
+        "tied_projects": 0.1603944968
+      },
+      {
+        "contested": 0.0671203532,
+        "cutoff_effect": 0.0003074032,
+        "policies": {
+          "agreement": {
+            "affected_reviewed": 0.9617736183,
+            "credit": 0.3269449209,
+            "honest_reviewed": 0.8807905856,
+            "prompts": 0.0,
+            "tokens": 0.0
+          },
+          "both": {
+            "affected_reviewed": 0.9633131499,
+            "credit": 0.2932381036,
+            "honest_reviewed": 0.8806195266,
+            "prompts": 32.0294888302,
+            "tokens": 12254.1164878567
+          },
+          "choice": {
+            "affected_reviewed": 0.9609229941,
+            "credit": 0.2930496782,
+            "honest_reviewed": 0.8808850994,
+            "prompts": 31.7613296839,
+            "tokens": 12161.6960325381
+          },
+          "cutoff": {
+            "affected_reviewed": 0.9633131499,
+            "credit": 0.3271265294,
+            "honest_reviewed": 0.8806195266,
+            "prompts": 0.5446751008,
+            "tokens": 187.8345300078
+          },
+          "length": {
+            "affected_reviewed": 0.9614006917,
+            "credit": 0.3267611879,
+            "honest_reviewed": 0.8808320219,
+            "prompts": 0.0,
+            "tokens": 0.0
+          },
+          "neither": {
+            "affected_reviewed": 0.9609229941,
+            "credit": 0.3268191262,
+            "honest_reviewed": 0.8808850994,
+            "prompts": 0.0,
+            "tokens": 0.0
+          }
+        },
+        "tied_projects": 0.136339344
+      },
+      {
+        "contested": 0.0,
+        "cutoff_effect": 0.0,
+        "policies": {
+          "agreement": {
+            "affected_reviewed": 1.0,
+            "credit": 0.3325925926,
+            "honest_reviewed": 1.0,
+            "prompts": 0.0,
+            "tokens": 0.0
+          },
+          "both": {
+            "affected_reviewed": 1.0,
+            "credit": 0.2985185185,
+            "honest_reviewed": 1.0,
+            "prompts": 35.76,
+            "tokens": 13485.9066666667
+          },
+          "choice": {
+            "affected_reviewed": 1.0,
+            "credit": 0.2985185185,
+            "honest_reviewed": 1.0,
+            "prompts": 35.76,
+            "tokens": 13485.9066666667
+          },
+          "cutoff": {
+            "affected_reviewed": 1.0,
+            "credit": 0.3325925926,
+            "honest_reviewed": 1.0,
+            "prompts": 0.0,
+            "tokens": 0.0
+          },
+          "length": {
+            "affected_reviewed": 1.0,
+            "credit": 0.3325925926,
+            "honest_reviewed": 1.0,
+            "prompts": 0.0,
+            "tokens": 0.0
+          },
+          "neither": {
+            "affected_reviewed": 1.0,
+            "credit": 0.3325925926,
+            "honest_reviewed": 1.0,
+            "prompts": 0.0,
+            "tokens": 0.0
+          }
+        },
+        "tied_projects": 0.0
+      }
+    ],
+    "omit": {
+      "awareness": 0.0033234522,
+      "chain": -0.0095536335,
+      "diffuse": -0.0001694775,
+      "hidden": -0.0049974099,
+      "hop": -0.0077019965,
+      "lazy": -0.000594672,
+      "multi": -0.0075727477,
+      "negative": -0.0032877722,
+      "preference": -0.005093055
+    }
+  },
+  "margins_sha256": "23ee0f2594d93d4d59cbd29bd1e5ebfe3db74f0862b559f174b0cbe11ab54ab2",
+  "model": "Qwen3-1.7B Q8_0",
+  "papers": 9,
+  "policy": "mix",
+  "prior": 0.1
+}
