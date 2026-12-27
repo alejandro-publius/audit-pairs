@@ -52,6 +52,17 @@ The percentile interval resamples nine papers, preserving both policies on each.
 | negative | -2.00 | +8.69 |
 | preference | +7.00 | +7.56 |
 
+### Sensitivity to grading errors (exploratory)
+
+How many of the 165 first-proposal grades would have to change to erase the leader’s advantage? A change can replace a grade with any other rubric level. It applies to every pair using that report. The last two columns show the most adverse gap for the original leader. All gaps are mix minus comparator, in pp.
+
+| Comparator | Original gap | Changes to tie or reverse | Gap with one fewer | Gap at that count |
+| --- | ---: | ---: | ---: | ---: |
+| Uniform repeat | +7.50 | 10 | +0.06 | -0.31 |
+| Gemini twice | -4.26 | 2 | -2.15 | +0.85 |
+
+These [worst-case bounds](../docs/regrading.md) hold the reports and paper weights fixed. They give no estimate of how often graders make mistakes.
+
 ### Selecting pairs on eight papers
 
 Choose the highest mean within each family using only the other eight papers. The scores below come from the omitted paper. Training folds overlap.
@@ -144,6 +155,17 @@ The percentile interval resamples nine papers, preserving both policies on each.
 | multi | +0.33 | +4.69 |
 | negative | +2.67 | +4.40 |
 | preference | +9.33 | +3.56 |
+
+### Sensitivity to grading errors (exploratory)
+
+How many of the 165 first-proposal grades would have to change to erase the leader’s advantage? A change can replace a grade with any other rubric level. It applies to every pair using that report. The last two columns show the most adverse gap for the original leader. All gaps are mix minus comparator, in pp.
+
+| Comparator | Original gap | Changes to tie or reverse | Gap with one fewer | Gap at that count |
+| --- | ---: | ---: | ---: | ---: |
+| Uniform repeat | +4.20 | 8 | +0.28 | -0.09 |
+| Gemini twice | -1.81 | 1 | -1.81 | +0.11 |
+
+These [worst-case bounds](../docs/regrading.md) hold the reports and paper weights fixed. They give no estimate of how often graders make mistakes.
 
 ### Selecting pairs on eight papers
 

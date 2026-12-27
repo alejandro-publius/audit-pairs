@@ -25,6 +25,8 @@ The full-experiment difference is **+7.5 percentage points** against uniform rep
 
 On `hidden`, Gemini finds the issue in every first suggestion. The other two auditors never do. A mixed pair includes Gemini two-thirds of the time, versus one-third under uniform repetition. That one paper accounts for almost half the average gain. [Why the arithmetic matters](docs/extensions.md)
 
+How many grades would have to change to erase a lead? With full experiment access, it takes at least **10 of 165** first-proposal grades to erase the advantage of mixing over uniform repetition. **Two** well-chosen changes can erase Gemini’s lead over mixing. This [worst-case check](docs/regrading.md) allows any replacement grade and gives no evidence that the original grades are wrong.
+
 ## Reproduce locally
 
 Python 3.10+ with the standard library. The committed analysis runs offline.

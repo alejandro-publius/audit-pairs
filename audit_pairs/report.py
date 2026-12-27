@@ -7,6 +7,7 @@ from fractions import Fraction
 from .analysis import THRESHOLDS, analyze
 from .data import PAPERS, Panel
 from .extensions import decompose, selection
+from .regrading import grade_sensitivity
 from .stats import mean
 
 NAMES = {"claude": "Claude Opus 4.6", "gemini": "Gemini 3.1 Pro", "gpt": "GPT-5.2"}
@@ -22,6 +23,13 @@ def calculate(panels: dict[str, Panel]) -> dict:
         for mode, parts in r["decomposition"].items():
             if parts["total"] != r["mix_minus_repeat"][mode]["delta"]:
                 raise ArithmeticError("Pair enumeration and variance identity disagree")
+        r["regrading"] = grade_sensitivity(panel)
+        for comparator, reference in (
+            ("repeat", r["mix_minus_repeat"]["rubric"]),
+            ("gemini+gemini", r["mix_minus_gemini_repeat"]),
+        ):
+            if r["regrading"][comparator]["bounds"]["0"] != (reference["delta"],) * 2:
+                raise ArithmeticError("Regrading without changes must reproduce the published gap")
         result[name] = r
     return result
 
@@ -44,6 +52,33 @@ def effect(title: str, result: dict) -> str:
         f"| {title} | {pct(result['left'])} | {pct(result['right'])} | "
         f"{pp(result['delta'])} | [{pp(lo)}, {pp(hi)}] |"
     )
+
+
+def regrading_table(result: dict) -> list[str]:
+    lines = [
+        "### Sensitivity to grading errors (exploratory)",
+        "",
+        f"How many of the {result['reports']} first-proposal grades would have to change to erase "
+        "the leader’s advantage? A change can replace a grade with any other rubric level. It applies "
+        "to every pair using that report. The last two columns show the most adverse gap for the "
+        "original leader. All gaps are mix minus comparator, in pp.",
+        "",
+        "| Comparator | Original gap | Changes to tie or reverse | Gap with one fewer | Gap at that count |",
+        "| --- | ---: | ---: | ---: | ---: |",
+    ]
+    for key, name in (("repeat", "Uniform repeat"), ("gemini+gemini", "Gemini twice")):
+        row = result[key]
+        k = row["changes_to_tie_or_reverse"]
+        original = row["bounds"]["0"][0]
+        adverse = min if original > 0 else max
+        previous = pp(adverse(row["bounds"][str(k - 1)]), 2) if k else "—"
+        lines.append(f"| {name} | {pp(original, 2)} | {k} | {previous} | {pp(row['example_gap'], 2)} |")
+    return lines + [
+        "",
+        "These [worst-case bounds](../docs/regrading.md) hold the reports and paper weights fixed. "
+        "They give no estimate of how often graders make mistakes.",
+        "",
+    ]
 
 
 def tables(results: dict) -> str:
@@ -113,6 +148,7 @@ def tables(results: dict) -> str:
             body.append(f"| {p} | {pp(main['by_paper'][p], 2)} | {pp(main['omit'][p], 2)} |")
         body += [
             "",
+            *regrading_table(r["regrading"]),
             "### Selecting pairs on eight papers",
             "",
             "Choose the highest mean within each family using only the other eight papers. "
